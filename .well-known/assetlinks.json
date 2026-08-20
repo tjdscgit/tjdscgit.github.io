@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "au.com.roseberrygrowers.planner",
+    "sha256_cert_fingerprints": [
+      "EC:EC:61:7B:CF:FD:17:6B:46:8D:2D:C1:66:DB:A7:52:BC:7B:18:B7:DA:23:D5:01:B7:5B:30:47:39:D3:9E:4A"
+    ]
+  }
+}]
