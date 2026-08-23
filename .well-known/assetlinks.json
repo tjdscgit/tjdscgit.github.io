@@ -7,4 +7,13 @@
       "EC:EC:61:7B:CF:FD:17:6B:46:8D:2D:C1:66:DB:A7:52:BC:7B:18:B7:DA:23:D5:01:B7:5B:30:47:39:D3:9E:4A"
     ]
   }
+}, {
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "au.com.roseberrygrowers.ops",
+    "sha256_cert_fingerprints": [
+      "A5:61:03:8B:08:4E:7F:BB:B9:FA:BD:8D:DD:3D:E2:EB:5A:86:9C:41:48:26:A8:14:A0:9C:13:DF:CE:62:B0:A9"
+    ]
+  }
 }]
