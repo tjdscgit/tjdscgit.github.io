@@ -1280,12 +1280,16 @@ function trouble(e) {
 /* ---------- Sending sprays ---------- */
 // Each spray is stored here first and only let go once the planner has it. Ids are made on this device, so sending one twice can't log it twice.
 const post = (table, body) => rest(table + '?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' }, body: JSON.stringify(body) });
+// Finds the planner's own row for a product, and adds one only when the planner has never heard of it.
+// Names are compared here, not in the address, and a row with a category wins over a bare one of the same name.
 const productId = async (n, unit) => {
-  const find = async () => (await (await rest('spray_products?select=id,Active&Name=eq.' + encodeURIComponent('"' + n.replace(/"/g, '\\"') + '"'))).json())[0];
-  const got = await find();
+  const key = (x) => String(x || '').trim().toLowerCase();
+  const same = (await rows('spray_products')).filter((p) => key(p.Name) === key(n));
+  const got = same.find((p) => p.Category) || same[0];
   if (got) return got.id;
-  await rest('spray_products', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ Name: n, Unit: unit, 'Organic status': 'Check', Active: true }) });
-  return (await find()).id;
+  const id = crypto.randomUUID();
+  await post('spray_products', { id, Name: n, Unit: unit, 'Organic status': 'Check', Active: true });
+  return id;
 };
 let flushing = null;
 const flush = () => flushing || (flushing = (async () => {
