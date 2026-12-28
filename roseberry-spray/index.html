@@ -1333,7 +1333,11 @@ window.addEventListener('mouseup', () => { drag = null; });
 document.addEventListener('focusout', () => setTimeout(draw)); // tidies a box left half typed
 window.addEventListener('storage', (e) => { if (e.key === 'roseberry_theme') theme(); if (e.key === OUTBOX_KEY) draw(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && session().access_token && (outbox().length || Date.now() - loadedAt > 60000)) sync(); });
-setInterval(() => { if (outbox().length && session().access_token) flush(); }, 60000);
+setInterval(() => {
+  if (!session().access_token) return;
+  if (outbox().length) flush();
+  if (stored(SOIL_OUT_KEY, []).length) flushSoil().then(() => { if (!stored(SOIL_OUT_KEY, []).length) load(); });
+}, 60000);
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch((e) => console.error(e)));
 </script>
 </body>
