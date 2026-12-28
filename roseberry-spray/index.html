@@ -21,6 +21,9 @@
 html[data-theme="light"]{--paper:#F7F5EF;--paper-2:#EFEBE0;--paper-3:#E7E2D4;--ink:#14181B;--ink-2:#39413D;--ink-3:#444C47;--line:#CBC5B4;--line-2:#8F8975;--steel:#1F4E5F;--steel-tint:rgba(31,78,95,.10);--clay:#9F3B25;--clay-tint:rgba(198,74,46,.10);--amber:#785313;--amber-tint:rgba(168,116,26,.12);--ok:#336539;--ok-tint:rgba(63,125,70,.12);--ok-ink:#FFFFFF;--empty-bed:#D5CFBF;color-scheme:light}
 html, body { height: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--sans); }
+.flow { display: contents; }
+.flow-desk { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); border-top: 1px solid var(--line); }
+.flow-desk > div + div { border-left: 1px solid var(--line); }
 .app { width: 100%; height: 100vh; height: 100dvh; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
 button { touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--steel); outline-offset: 2px; }
@@ -50,11 +53,34 @@ button { touch-action: manipulation; }
 <sc-if value="{{ canBack }}"><button onClick="{{ back }}" aria-label="Back" style="width: 44px; height: 44px; margin: -6px 0; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-size: 18px; cursor: pointer">←</button></sc-if>
 <h1 style="margin: 0; flex: 1; font-family: var(--serif); font-size: 26px; line-height: 1.15; font-weight: 650">{{ title }}</h1>
 <span style="font-size: 16px; color: var(--ink-2)">{{ sub }}</span>
+<sc-if value="{{ desk }}"><div style="display: flex; gap: 24px"><label style="display: flex; align-items: center; gap: 10px"><span style="color: var(--ink-2)">Date</span><input id="spray-date" type="date" max="{{ today }}" value="{{ date }}" onChange="{{ setDate }}" style="box-sizing: border-box; width: 180px; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans)"></label><label style="display: flex; align-items: center; gap: 10px"><span style="color: var(--ink-2)">Sprayed by</span><input id="spray-by" type="text" autocomplete="off" value="{{ by }}" onChange="{{ setBy }}" style="box-sizing: border-box; width: 180px; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans)"></label></div></sc-if>
 </div></sc-if>
 <sc-if value="{{ notice }}"><div role="status" style="{{ noticeStyle }}">{{ notice }}</div></sc-if>
 
+<!-- The phone shows one of these at a time. A computer shows Where, Build and Finish side by side, for logging a spray afterwards. -->
+<div class="{{ flowClass }}">
+<sc-if value="{{ isWhere }}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 16px">
+<sc-if value="{{ desk }}"><h2 style="margin: 0 0 14px; font: 650 20px/1.2 var(--serif)">Where</h2></sc-if>
+<sc-if value="{{ wholeFarm }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px"><sc-for list="{{ jobs }}" as="j"><button onClick="{{ j.pick }}" aria-pressed="{{ j.on }}" style="{{ j.style }}">{{ j.n }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px"><sc-for list="{{ crops }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.n }}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px">
+<sc-for list="{{ blocks }}" as="b">
+<button onClick="{{ b.open }}" aria-label="{{ b.aria }}" style="{{ b.style }}"><span style="display: flex; justify-content: space-between; font-size: 14px; line-height: 17px; font-weight: 650"><span style="font-family: var(--serif); font-weight: 650">{{ b.label }}</span><span style="color: var(--steel)">{{ b.shown }}</span></span><span style="display: flex; gap: 2px; height: 22px; margin-top: 4px"><sc-for list="{{ b.beds }}" as="d"><span style="{{ d.style }}"></span></sc-for></span></button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ oneBlock }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button onClick="{{ toggleAll }}" style="min-height: 48px; border: 1px solid var(--steel); border-radius: 12px; background: transparent; color: var(--steel); font: 500 17px var(--sans); cursor: pointer">{{ allText }}</button><button onClick="{{ closeBlock }}" style="min-height: 48px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 17px var(--sans); cursor: pointer">Whole farm</button></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px"><sc-for list="{{ bedButtons }}" as="d"><button onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="{{ d.style }}"><span style="font-family: var(--serif); font-size: 20px; font-weight: 650">{{ d.id }}</span><span style="font-size: 16px">{{ d.crop }}</span></button></sc-for></div>
+</sc-if>
+</div>
+</sc-if>
+
 <sc-if value="{{ isBuild }}">
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 20px">
+<sc-if value="{{ desk }}"><h2 style="margin: 0 0 14px; font: 650 20px/1.2 var(--serif)">What was in the tank</h2></sc-if>
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Sprayer</div>
@@ -68,10 +94,10 @@ button { touch-action: manipulation; }
 </div>
 </div>
 </div>
-<sc-if value="{{ notBait }}">
+<sc-if value="{{ askTanks }}">
 <div style="margin-top: 18px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Coverage, with metres of row per tank</div>
 <sc-for list="{{ groups }}" as="g"><div style="margin-top: 10px"><div style="display: flex; justify-content: space-between; gap: 10px"><span>{{ g.n }}</span><span style="color: var(--ink-2)">{{ g.m }}</span></div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px"><sc-for list="{{ g.covers }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" aria-label="{{ c.aria }}" style="{{ c.style }}"><span style="display: block; font-size: 18px; font-weight: 650">{{ c.n }}</span><span style="display: block; font-size: 16px; font-weight: 650">{{ c.m }}</span></button></sc-for></div></div></sc-for>
-<div style="margin-top: 18px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">How many tanks for this job?</div>
+<div style="margin-top: 18px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">{{ tanksAsk }}</div>
 <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; text-align: center; margin-top: 8px"><button onClick="{{ fewer }}" aria-label="Fewer tanks" style="width: 56px; height: 56px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-size: 24px; cursor: pointer">−</button><span style="font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 32px; line-height: 1; font-weight: 650">{{ jobText }}</span><button onClick="{{ extra }}" aria-label="More tanks" style="width: 56px; height: 56px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-size: 24px; cursor: pointer">+</button></div>
 <div style="margin-top: 8px; font-size: 16px; color: var(--ink-2)">{{ jobFrom }}</div>
 </sc-if>
@@ -83,11 +109,11 @@ button { touch-action: manipulation; }
 <sc-for list="{{ warnings }}" as="c"><div style="{{ c.style }}">{{ c.t }}</div></sc-for>
 <div style="display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 4px"><h2 style="margin: 0; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">In this order</h2><span style="font-size: 16px; color: var(--ink-2)">{{ perText }}</span></div>
 <sc-for list="{{ items }}" as="i">
-<div style="border-bottom: 1px solid var(--line)">
+<div data-key="{{ i.n }}" style="border-bottom: 1px solid var(--line)">
 <button onClick="{{ i.toggle }}" aria-expanded="{{ i.open }}" style="width: 100%; padding: 11px 0; border: 0; background: transparent; color: var(--ink); display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left; font: 400 17px/1.3 var(--sans); cursor: pointer"><span style="{{ i.badge }}">{{ i.k }}</span><span><span style="display: block; font-size: 18px; font-weight: 650">{{ i.n }}</span><span style="{{ i.tagStyle }}">{{ i.tag }}</span></span><span style="text-align: right"><span style="display: block; font-size: 18px; font-weight: 650">{{ i.amount }}</span><span style="font-size: 16px; color: var(--ink-2)">{{ i.ha }}</span></span></button>
 <sc-if value="{{ i.open }}">
 <div style="padding: 2px 0 16px 36px">
-<div style="display: flex; align-items: center; justify-content: space-between"><span style="display: flex; align-items: center"><button onClick="{{ i.less }}" aria-label="{{ i.lessLabel }}" style="width: 48px; height: 48px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-size: 24px; cursor: pointer">−</button><span style="width: 78px; text-align: center; font-weight: 650">{{ i.amount }}</span><button onClick="{{ i.more }}" aria-label="{{ i.moreLabel }}" style="width: 48px; height: 48px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-size: 24px; cursor: pointer">+</button></span><button onClick="{{ i.remove }}" aria-label="{{ i.removeLabel }}" style="min-height: 48px; padding: 0 4px; border: 0; background: transparent; color: var(--clay); font: 500 17px var(--sans); cursor: pointer">Remove</button></div>
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="display: flex; align-items: center"><button onClick="{{ i.less }}" aria-label="{{ i.lessLabel }}" style="width: 48px; height: 48px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-size: 24px; cursor: pointer">−</button><sc-if value="{{ notDesk }}"><span style="width: 78px; text-align: center; font-weight: 650">{{ i.amount }}</span></sc-if><sc-if value="{{ desk }}"><input id="{{ i.inputId }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ i.inputLabel }}" value="{{ i.typed }}" onChange="{{ i.type }}" style="box-sizing: border-box; width: 68px; height: 48px; margin: 0 6px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); text-align: center; font: 650 18px var(--sans)"></sc-if><button onClick="{{ i.more }}" aria-label="{{ i.moreLabel }}" style="width: 48px; height: 48px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-size: 24px; cursor: pointer">+</button><sc-if value="{{ desk }}"><span style="margin-left: 8px">{{ i.u }}</span></sc-if></span><button onClick="{{ i.remove }}" aria-label="{{ i.removeLabel }}" style="min-height: 48px; padding: 0 4px; border: 0; background: transparent; color: var(--clay); font: 500 17px var(--sans); cursor: pointer">Remove</button></div>
 <div style="{{ i.chipGrid }}"><sc-for list="{{ i.chips }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}"><span style="display: block; font-size: 18px; font-weight: 650">{{ c.n }}</span><span style="display: block; font-size: 16px; font-weight: 650">{{ c.m }}</span></button></sc-for></div>
 <div style="margin-top: 10px; font-size: 16px"><sc-if value="{{ i.reason }}"><b style="font-weight: 650; display: block">{{ i.reason }}</b></sc-if><span style="display: block">{{ i.why }}</span></div>
 <div style="margin-top: 10px; font-size: 16px"><sc-if value="{{ i.run }}"><b style="font-weight: 650; display: block">{{ i.run }}</b></sc-if>{{ i.label }}</div>
@@ -114,6 +140,7 @@ button { touch-action: manipulation; }
 
 <sc-if value="{{ isBait }}">
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 20px">
+<sc-if value="{{ desk }}"><h2 style="margin: 0 0 14px; font: 650 20px/1.2 var(--serif)">The bait</h2></sc-if>
 <h2 style="margin: 0 0 2px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">{{ baitHead }}</h2>
 <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 18px; font-size: 24px"><span>Naturalure</span><b style="font-weight: 650">{{ baitProduct }}</b></div>
 <div style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 18px; font-size: 24px"><span>Water</span><b style="font-weight: 650">{{ baitWater }}</b></div>
@@ -134,24 +161,6 @@ button { touch-action: manipulation; }
 </div>
 </sc-if>
 
-<sc-if value="{{ isWhere }}">
-<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 16px">
-<sc-if value="{{ wholeFarm }}">
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px"><sc-for list="{{ jobs }}" as="j"><button onClick="{{ j.pick }}" aria-pressed="{{ j.on }}" style="{{ j.style }}">{{ j.n }}</button></sc-for></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px"><sc-for list="{{ crops }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.n }}</button></sc-for></div>
-<div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px">
-<sc-for list="{{ blocks }}" as="b">
-<button onClick="{{ b.open }}" aria-label="{{ b.aria }}" style="{{ b.style }}"><span style="display: flex; justify-content: space-between; font-size: 14px; line-height: 17px; font-weight: 650"><span style="font-family: var(--serif); font-weight: 650">{{ b.label }}</span><span style="color: var(--steel)">{{ b.shown }}</span></span><span style="display: flex; gap: 2px; height: 22px; margin-top: 4px"><sc-for list="{{ b.beds }}" as="d"><span style="{{ d.style }}"></span></sc-for></span></button>
-</sc-for>
-</div>
-</sc-if>
-<sc-if value="{{ oneBlock }}">
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button onClick="{{ toggleAll }}" style="min-height: 48px; border: 1px solid var(--steel); border-radius: 12px; background: transparent; color: var(--steel); font: 500 17px var(--sans); cursor: pointer">{{ allText }}</button><button onClick="{{ closeBlock }}" style="min-height: 48px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 17px var(--sans); cursor: pointer">Whole farm</button></div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px"><sc-for list="{{ bedButtons }}" as="d"><button onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" style="{{ d.style }}"><span style="font-family: var(--serif); font-size: 20px; font-weight: 650">{{ d.id }}</span><span style="font-size: 16px">{{ d.crop }}</span></button></sc-for></div>
-</sc-if>
-</div>
-</sc-if>
-
 <sc-if value="{{ isGo }}">
 <button onClick="{{ addTank }}" aria-label="{{ addTankLabel }}" style="flex: 1; min-height: 0; border: 0; background: var(--paper-2); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font-family: var(--sans)">
 <span style="font-family: var(--sans); font-variant-numeric: tabular-nums; font-size: 200px; line-height: 0.88; font-weight: 650">{{ tanks }}</span>
@@ -167,16 +176,20 @@ button { touch-action: manipulation; }
 
 <sc-if value="{{ isEnd }}">
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 20px 16px">
+<sc-if value="{{ desk }}"><h2 style="margin: -6px 0 14px; font: 650 20px/1.2 var(--serif)">What gets logged</h2></sc-if>
+<sc-if value="{{ nothingYet }}"><p style="margin: 0; color: var(--ink-2)">Pick the beds and the products, and what gets logged shows here.</p></sc-if>
+<sc-if value="{{ summary }}">
 <div style="font-family: var(--serif); font-size: 24px; line-height: 1.2; font-weight: 650">{{ endHead }}</div>
 <p style="margin: 8px 0 0; font-size: 18px">{{ endWhere }}</p>
 <sc-for list="{{ endBeds }}" as="b"><div style="margin-top: 4px; font-size: 18px">{{ b.t }}</div></sc-for>
-<sc-if value="{{ notBait }}"><div style="margin: 24px 0 8px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">How much of the last tank did you use?</div>
+<sc-if value="{{ askLast }}"><div style="margin: 24px 0 8px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">How much of the last tank did you use?</div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ lasts }}" as="l"><button onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="{{ l.style }}">{{ l.n }}</button></sc-for></div>
 </sc-if>
 <div style="margin: 24px 0 2px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">What went on</div>
 <div style="font-size: 16px; color: var(--ink-2); margin-bottom: 4px">{{ wentWater }}</div>
 <sc-for list="{{ went }}" as="w"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(70px, auto); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line)"><span><span style="display: block">{{ w.n }}</span><sc-if value="{{ w.over }}"><span style="{{ w.tagStyle }}">{{ w.tag }}</span></sc-if></span><b style="font-weight: 650">{{ w.v }}</b><span style="text-align: right">{{ w.ha }}</span></div></sc-for>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px"><label><span style="display: block; margin-bottom: 8px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Date</span><input id="spray-date" type="date" max="{{ today }}" value="{{ date }}" onChange="{{ setDate }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans)"></label><label><span style="display: block; margin-bottom: 8px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Sprayed by</span><input id="spray-by" type="text" autocomplete="off" value="{{ by }}" onChange="{{ setBy }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans)"></label></div>
+</sc-if>
+<sc-if value="{{ notDesk }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px"><label><span style="display: block; margin-bottom: 8px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Date</span><input id="spray-date" type="date" max="{{ today }}" value="{{ date }}" onChange="{{ setDate }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans)"></label><label><span style="display: block; margin-bottom: 8px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Sprayed by</span><input id="spray-by" type="text" autocomplete="off" value="{{ by }}" onChange="{{ setBy }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans)"></label></div></sc-if>
 <div style="margin: 24px 0 8px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">What was it for?</div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ reasons }}" as="l"><button onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="{{ l.style }}">{{ l.n }}</button></sc-for></div>
 <sc-if value="{{ hasWaits }}">
@@ -190,6 +203,7 @@ button { touch-action: manipulation; }
 </sc-if>
 </div>
 </sc-if>
+</div>
 
 <sc-if value="{{ deskRecords }}"><div style="flex: 1; min-height: 0; overflow-y: auto">
 <div style="box-sizing: border-box; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.4">
@@ -304,7 +318,7 @@ button { touch-action: manipulation; }
 </sc-if>
 
 <sc-if value="{{ hasFoot }}">
-<div style="flex: none; padding: 12px 16px; background: var(--paper-2); border-top: 1px solid var(--line); display: grid; gap: 10px">
+<div style="{{ footStyle }}">
 <sc-if value="{{ footNote }}"><div style="display: flex; justify-content: space-between; gap: 12px"><b style="font-weight: 650">{{ footNote }}</b><span style="flex: none; color: var(--ink-2)">{{ footCount }}</span></div></sc-if>
 <button onClick="{{ next }}" style="{{ nextStyle }}">{{ nextText }}</button>
 </div>
@@ -504,7 +518,7 @@ class SprayApp {
   records() { return [...outbox().map((e) => recordFrom(e.app, e.items.map((i) => ({ n: i.n, rate: i.row.Rate, unit: i.row.Unit, used: i.row['Amount used'] })), true)).reverse(), ...FARM.records.filter((r) => !outbox().some((e) => e.app.id === r.id))].sort((a, b) => b.date.localeCompare(a.date)); }
   // Everything around the flow: which layout, the notice strip, and the computer versions of Records and Rates.
   shell(step, wide, rec) {
-    const s = this.state, deskRecords = step === 'records' && wide, deskRates = step === 'rates' && wide, bad = !!STATUS.problem;
+    const s = this.state, deskRecords = step === 'records' && wide, deskRates = step === 'rates' && wide, desk = wide && !deskRecords && !deskRates, bad = !!STATUS.problem;
     let picked = null;
     if (deskRecords) {
       const rows = rec.months.flatMap((m) => m.rows.map((r) => ({ r, m }))), at = rows.find((x) => x.r.open) || rows[0];
@@ -513,15 +527,15 @@ class SprayApp {
     }
     const waiting = outbox().length, notice = [waiting ? (waiting === 1 ? '1 spray is' : waiting + ' sprays are') + ' saved on this device and will send when it can.' : '', STATUS.problem || (STATUS.offline ? 'No signal. Using the beds from ' + (FARM.at ? new Date(FARM.at).toLocaleDateString('en-AU', { day: 'numeric', month: 'long' }) : 'last time') + '.' : '')].filter(Boolean).join(' ');
     return {
-      screenKey: step + (wide ? '-wide' : '') + (s.block || ''), isPhone: !deskRecords && !deskRates, deskRecords, deskRates, picked, notice,
-      rootStyle: { maxWidth: deskRecords || deskRates ? '1240px' : wide ? '480px' : 'none' },
+      screenKey: desk ? 'log' : step + (wide ? '-wide' : '') + (s.block || ''), isPhone: !deskRecords && !deskRates, deskRecords, deskRates, picked, notice,
+      rootStyle: { maxWidth: desk ? '1440px' : wide ? '1240px' : 'none' },
       noticeStyle: { flex: 'none', padding: '10px 16px', fontSize: '16px', fontWeight: 500, background: bad ? 'var(--clay-tint)' : 'var(--amber-tint)', color: 'var(--ink)' },
       deskRateGroups: !deskRates ? [] : rateGroups(s.rates, (rates) => this.setState({ rates })).map((g) => ({ ...g, meansHead: { 'By area': 'Per 28 m bed', 'By strength': 'Per 15 L tank' }[g.name] || '', rows: g.rows.map((r) => ({ ...r, means: (r.bed || r.tank).replace(/ per (28 m bed|15 L tank)$/, ''), from: r.has ? r.short : r.src, fieldGrid: { display: 'grid', gridTemplateColumns: r.one ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))', gap: '8px' } })) }))
     };
   }
   renderVals() {
     const s = { ...this.state }, set = (x) => this.setState(x), act = (x) => () => this.setState(x);
-    const step = s.step || 'where', wide = window.innerWidth >= 1000;
+    const step = s.step || 'where', wide = window.innerWidth >= 1000, desk = wide && step !== 'records' && step !== 'rates';
     const area = s.sel.reduce((t, i) => t + AREA[i], 0), bait = s.items.length === 1 && s.items[0].n === 'Naturalure', zuc = bait && s.zucOn && !CROP[ZUC] ? s.zucBeds : 0, baitArea = area * CENTRES / 0.75 + zuc * ZUC_M * CENTRES;
     const known = { ...USED, ...s.learnt }, cropsIn = [...new Set(s.sel.map((i) => CROP_OF[i] || 'Empty beds'))];
     const kindOf = (i) => s.covs[groupOf(i)] || (known[CROP_OF[i]] || NEW).c, useOf = (i) => s.covs[groupOf(i)] ? COVER[s.covs[groupOf(i)]] : known[CROP_OF[i]] || NEW;
@@ -531,7 +545,9 @@ class SprayApp {
     const tank = SPRAYERS[s.sprayer], planned = s.job || Math.max(0.5, Math.ceil(guess / tank * 2 - 0.05) / 2), most = Math.max(0, ...s.sel.map((i) => useOf(i).l)), k = area && guess ? most / (guess / (area / BED)) : 1, top = kinds[0] || '', water = area ? planned * tank / area * 1e4 * k : 1225;
     // An item is a level (low, med, high) or an amount set by hand. r is that as product per hectare at this job's water.
     const whyNow = s.why || guessWhy(s.items);
-    s.items = s.items.map((it) => { const c = cfg(it.n, s.rates), v = it.lv ? c[it.lv] : it.v || 0, r = c.by === 'mix' ? v * water / 100 : v; return { ...it, r: it.lv && c.by === 'ha' && !bait && c.p[3] ? Math.min(r, c.p[3] * water / 100) : r }; });
+    // t is an amount per tank typed on a computer. It stays put when the tanks change, because it is what was really poured in.
+    const perUnit = bait ? baitArea / 1e4 : tank / water;
+    s.items = s.items.map((it) => { const c = cfg(it.n, s.rates); if (it.t !== undefined) { const r = perUnit ? num(it.t) / perUnit : 0; return { ...it, r, v: c.by === 'mix' ? r / water * 100 : r }; } const v = it.lv ? c[it.lv] : it.v || 0, r = c.by === 'mix' ? v * water / 100 : v; return { ...it, r: it.lv && c.by === 'ha' && !bait && c.p[3] ? Math.min(r, c.p[3] * water / 100) : r }; });
     const baitMix = bait ? s.items[0].r * baitArea / 1e4 * 7.5 : 0;
     const need = planned * tank * (area ? 1 : 0), part = need > 0 && need < tank, amt = (r) => bait ? r * baitArea / 1e4 : r * tank / water, L = tank;
     const cap = (n) => { const c = cfg(n, s.rates), byHa = c.by === 'ha' && c.max ? amt(c.max) : 1e9, str = c.by === 'mix' ? c.max : c.p[3], byMix = !bait && str ? str * tank / 100 : 1e9, m = Math.min(byHa, byMix); return m > 1e8 ? null : { m, r: bait ? c.max : m * water / tank, mix: byMix < byHa }; };
@@ -541,13 +557,13 @@ class SprayApp {
     const box = (n, on, pick) => ({ n, on, pick, style: { minHeight: '52px', borderRadius: '12px', border: '1px solid ' + (on ? 'var(--ink)' : 'var(--line-2)'), background: on ? 'var(--ink)' : 'var(--paper-2)', color: on ? 'var(--paper)' : 'var(--ink)', font: '500 18px var(--sans)', cursor: 'pointer' } });
     const sorted = s.items.slice().sort((a, b) => PROD[a.n][0] - PROD[b.n][0]);
     const items = sorted.map((it, i) => {
-      const p = PROD[it.n], u = p[1], now = fine(amt(it.r)), d = now < 10 ? 0.5 : u === 'g' || bait || now < 30 ? 1 : 5, c = cap(it.n);
-      const g = cfg(it.n, s.rates), swap = (x) => () => set({ mix: s.mix, items: s.items.map((y) => y.n === it.n ? { n: y.n, ...x } : y) }), put = (v) => { const r = Math.max(0, v) / amt(1); return swap({ v: g.by === 'mix' ? r / water * 100 : r }); };
+      const p = PROD[it.n], u = p[1], now = it.t !== undefined ? num(it.t) : fine(amt(it.r)), d = now < 10 ? 0.5 : u === 'g' || bait || now < 30 ? 1 : 5, c = cap(it.n);
+      const g = cfg(it.n, s.rates), swap = (x) => () => set({ mix: s.mix, items: s.items.map((y) => y.n === it.n ? { n: y.n, ...x } : y) }), put = (v) => desk ? swap({ t: String(Math.max(0, Math.round(v * 10) / 10)) }) : (() => { const r = Math.max(0, v) / amt(1); return swap({ v: g.by === 'mix' ? r / water * 100 : r }); })();
       const badge = (w) => ({ width: w + 'px', height: w + 'px', borderRadius: '6px', display: 'grid', placeItems: 'center', background: COL[i % COL.length], color: '#ffffff', fontSize: '17px', fontWeight: 500 });
       const j = judge(it.n, it.r, c && c.r), rOf = (v) => g.by === 'mix' ? v * water / 100 : !bait && p[3] ? Math.min(v, p[3] * water / 100) : v;
       const opt = !g.set ? [] : g.one ? [['low', 'Label rate']] : LEVELS.filter(([k]) => g[k] > 0), src = g.src;
       const reason = !g.set ? '' : it.lv ? levelWhy(g, it.lv) : 'Set by hand.';
-      return { n: it.n, k: i + 1, now, r: it.r, u, amount: now ? qty(now, u) : 'Set it', ha: !now ? '' : g.by === 'mix' ? qty(it.r / water * 100, u) + ' per 100 L' : bait ? perHa(it.r, u) : bedOf(it.r, u) + ' a bed', badge: badge(26), badgeSmall: badge(22), tag: j[0], tagStyle: tagSt(j), open: s.openItem === it.n, toggle: act({ openItem: s.openItem === it.n ? '' : it.n }),
+      return { n: it.n, inputId: 'amount-' + it.n.replace(/\W+/g, '-'), inputLabel: it.n + ', ' + u + ' per tank', typed: it.t !== undefined ? it.t : now || '', type: (e) => swap({ t: e.target.value })(), k: i + 1, now, r: it.r, u, amount: now ? qty(now, u) : 'Set it', ha: !now ? '' : g.by === 'mix' ? qty(it.r / water * 100, u) + ' per 100 L' : bait ? perHa(it.r, u) : bedOf(it.r, u) + ' a bed', badge: badge(26), badgeSmall: badge(22), tag: j[0], tagStyle: tagSt(j), open: s.openItem === it.n, toggle: act({ openItem: s.openItem === it.n ? '' : it.n }),
         less: put(now - d), lessLabel: 'Less ' + it.n, more: put(now + d), moreLabel: 'More ' + it.n, remove: () => set({ items: s.items.filter((x) => x.n !== it.n) }), removeLabel: 'Remove ' + it.n,
         chipGrid: { display: 'grid', gridTemplateColumns: 'repeat(' + Math.max(1, opt.length) + ', minmax(0, 1fr))', gap: '8px', marginTop: '10px' }, chips: opt.map(([k, n]) => { const b = box(n, it.lv === k, swap({ lv: k })); return { ...b, m: qty(amt(rOf(g[k])), u), style: { ...b.style, minHeight: '56px', padding: '4px' } }; }), reason, why: g.why,
         run: bait || !area || !now ? '' : 'This run: ' + qty(amt(it.r) * planned, u) + ' for ' + metres + ' m',
@@ -586,14 +602,14 @@ class SprayApp {
     const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
     // What gets logged: the exact beds, crop by crop.
     const bedLines = [...(zuc ? [ZUC + ', ' + pl(zuc, 'bed') + ' of ' + ZUC_M + ' m'] : []), ...cropsIn.map((c) => (c === 'Empty beds' ? 'No crop' : c) + ', ' + bedRange(s.sel.filter((i) => (CROP_OF[i] || 'Empty beds') === c)))];
-    const total = bait ? 1 : s.half ? s.tanks - 0.5 : s.tanks;
+    const total = bait ? 1 : desk ? planned : s.half ? s.tanks - 0.5 : s.tanks;
     const missing = s.items.map((i) => i.n).filter((n) => !LABEL_WAIT[n] && WHP[n] == null && s.waits[n] === undefined);
     const waitCrops = [...cropsIn, ...(zuc ? [ZUC] : [])], timedBy = s.items.map((i) => i.n).filter((n) => LABEL_WAIT[n]);
     const waitOf = (c) => Math.max(s.wait || 0, ...s.items.map((i) => LABEL_WAIT[i.n] ? 0 : WHP[i.n] != null ? WHP[i.n] : s.waits[i.n] || 0), ...timedBy.map((n) => LABEL_WAIT[n](c))), dayText = (n) => n === 0 ? 'no wait' : n + (n === 1 ? ' day' : ' days');
     const waitRows = !timedBy.length ? [] : waitCrops.map((c) => ({ n: c === 'Empty beds' ? 'Anywhere else' : c, v: dayText(waitOf(c)) })), waits = waitRows.length ? waitRows.map((w) => w.n + ' ' + w.v).join(', ') : '';
     const real = (i) => bait ? i.r : area ? i.now * total / area * 1e4 * k : 0;
     const went = items.map((i) => { const j = area || bait ? judge(i.n, real(i), cfg(i.n, s.rates).by === 'ha' ? cfg(i.n, s.rates).max : null) : ['']; return { n: i.n, v: qty(i.now * total, i.u), ha: !real(i) ? '' : cfg(i.n, s.rates).by === 'mix' ? qty(i.r / water * 100, i.u) + ' per 100 L' : bait ? perHa(real(i), i.u) : bedOf(real(i), i.u) + ' a bed', over: j[0] === 'Over label', tag: j[0], tagStyle: tagSt(j) }; });
-    const ready = { build: items.length > 0 && items.every((i) => i.now > 0), where: !!whereText, go: true, end: true }[step];
+    const filled = items.length > 0 && items.every((i) => i.now > 0), ready = desk ? filled && !!whereText : { build: filled, where: !!whereText, go: true, end: true }[step];
     const inMix = s.mixes[s.mix], edited = !!inMix && !sameMix(inMix, s.items), typed = s.newName.trim(), clash = Object.keys(s.mixes).find((n) => n.toLowerCase() === typed.toLowerCase());
     const name = (inMix && sameProducts(inMix, s.items) && s.mix) || (items.length ? items.map((i) => i.n).slice(0, 2).join(' + ') + (items.length > 2 ? ' + ' + (items.length - 2) + ' more' : '') : '');
     // Writes the same rows the planner's own spray form writes. Rate is per tank, or the whole amount for a bait; Amount used is the total.
@@ -623,17 +639,19 @@ class SprayApp {
     const flow = { where: 'build', build: bait ? 'end' : 'go', go: 'end' }, prev = { build: 'where', go: 'build', end: bait ? 'build' : 'go' }, tidy = (n) => Math.round(n * 10) / 10;
     return {
       ...rec, ...this.shell(step, wide, rec), date: s.date || todayISO(), today: todayISO(), setDate: (e) => set({ date: e.target.value }), by: s.by, setBy: (e) => set({ by: e.target.value }), blockRows: rec.blocks, flipView: () => set({ view: rec.byBlock ? 'By date' : 'By block' }), flipText: rec.byBlock ? 'By date' : 'By block',
-      title: { build: bait ? 'Fruit fly bait' : 'Build the spray', where: 'Where to?', go: name, end: 'Finish up', records: 'Records', rates: 'Rates' }[step],
-      sub: { build: nb ? pl(nb, 'bed') : whereText, where: '', go: s.sprayer, end: '', records: rec.byBlock ? 'Last 8 weeks' : '', rates: '' }[step],
-      isBuild: step === 'build' && !bait, isBait: step === 'build' && bait, baitHead: bottles > 1 ? 'Mix ' + bottles + ' bottles, each with' : 'Mix in your 1 L bottle', baitProduct: perBottle(baitNow), baitWater: perBottle(baitMix - baitNow), baitTotal: (bottles > 1 ? qty(baitMix, 'mL') + ' of mix in all, for ' : 'Makes ' + Math.round(baitMix) + ' mL, for ') + Math.round(baitArea) + ' m² of beds and paths.', baitAreas: baitList, baitSpots: pl(spotCount, 'spot') + ' in all', zucText: pl(s.zucBeds, 'bed'), fewerZuc: act({ zucBeds: Math.max(1, s.zucBeds - 1) }), moreZuc: act({ zucBeds: s.zucBeds + 1 }),
-      jobs: [box('Tank spray', !bait, act({ mix: bait ? '' : s.mix, items: bait ? [] : this.state.items, why: null })), box('Fruit fly bait', bait, act(bait ? {} : { mix: 'Fruit fly bait', items: lvl(['Naturalure']), why: null, job: null, openItem: '' }))], isWhere: step === 'where', isGo: step === 'go', isEnd: step === 'end', phoneRates: step === 'rates' && !wide, phoneRecords: step === 'records' && !wide,
+      desk, notDesk: !desk, flowClass: desk ? 'flow-desk' : 'flow', tanksAsk: desk ? 'How many tanks did you use?' : 'How many tanks for this job?', nothingYet: desk && !ready, summary: !desk || ready, askLast: !bait && !desk, askTanks: !bait && (!desk || area > 0),
+      footStyle: { flex: 'none', padding: '12px 16px', background: 'var(--paper-2)', borderTop: '1px solid var(--line)', display: 'grid', gap: desk ? '24px' : '10px', ...(desk ? { gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr)', alignItems: 'center' } : {}) },
+      title: desk ? 'Log a spray' : { build: bait ? 'Fruit fly bait' : 'Build the spray', where: 'Where to?', go: name, end: 'Finish up', records: 'Records', rates: 'Rates' }[step],
+      sub: desk ? '' : { build: nb ? pl(nb, 'bed') : whereText, where: '', go: s.sprayer, end: '', records: rec.byBlock ? 'Last 8 weeks' : '', rates: '' }[step],
+      isBuild: (desk || step === 'build') && !bait, isBait: (desk || step === 'build') && bait, baitHead: bottles > 1 ? 'Mix ' + bottles + ' bottles, each with' : 'Mix in your 1 L bottle', baitProduct: perBottle(baitNow), baitWater: perBottle(baitMix - baitNow), baitTotal: (bottles > 1 ? qty(baitMix, 'mL') + ' of mix in all, for ' : 'Makes ' + Math.round(baitMix) + ' mL, for ') + Math.round(baitArea) + ' m² of beds and paths.', baitAreas: baitList, baitSpots: pl(spotCount, 'spot') + ' in all', zucText: pl(s.zucBeds, 'bed'), fewerZuc: act({ zucBeds: Math.max(1, s.zucBeds - 1) }), moreZuc: act({ zucBeds: s.zucBeds + 1 }),
+      jobs: [box('Tank spray', !bait, act({ mix: bait ? '' : s.mix, items: bait ? [] : this.state.items, why: null })), box('Fruit fly bait', bait, act(bait ? {} : { mix: 'Fruit fly bait', items: lvl(['Naturalure']), why: null, job: null, openItem: '' }))], isWhere: desk || step === 'where', isGo: !desk && step === 'go', isEnd: desk || step === 'end', phoneRates: step === 'rates' && !wide, phoneRecords: step === 'records' && !wide,
       rateGroups: step !== 'rates' ? [] : rateGroups(s.rates, (rates) => set({ rates })).map((g) => ({ ...g, rows: g.rows.map((r) => ({ ...r, open: s.openRate === r.n, toggle: act({ openRate: s.openRate === r.n ? '' : r.n }), unitText: 'All in ' + r.unit + '.', means: r.bed || r.tank, from: r.src + (r.split ? '. ' + r.split : '.') })) })),
-      canBack: !!prev[step] || (step === 'where' && !!cur), notBait: !bait, jobText: area ? tk(planned) : 'No beds', fewer: act({ job: Math.max(0.5, planned - 0.5) }), extra: act({ job: planned + 0.5 }),
-      groups: [...new Set(s.sel.map(groupOf))].map((g) => { const beds = s.sel.filter((i) => groupOf(i) === g), now = kindOf(beds[0]); return { n: g, m: Math.round(beds.reduce((t, i) => t + AREA[i], 0) / 0.75) + ' m', covers: Object.entries(COVER).map(([n, v]) => { const b = box(n, now === n, act({ covs: { ...s.covs, [g]: n }, job: null })); return { ...b, aria: g + ': ' + n, m: (n === 'Ground' ? 'about ' : '') + Math.round(tank / v.l * 28 / 5) * 5 + ' m', style: { ...b.style, minHeight: '62px', padding: '6px 4px' } }; }) }; }),
+      canBack: !desk && (!!prev[step] || (step === 'where' && !!cur)), notBait: !bait, jobText: area ? tk(planned) : 'No beds', fewer: act({ job: Math.max(0.5, planned - 0.5) }), extra: act({ job: planned + 0.5 }),
+      groups: [...new Set(s.sel.map(groupOf))].map((g) => { const beds = s.sel.filter((i) => groupOf(i) === g), now = kindOf(beds[0]); return { n: g, m: Math.round(beds.reduce((t, i) => t + AREA[i], 0) / 0.75) + ' m', covers: Object.entries(COVER).map(([n, v]) => { const b = box(n, now === n, act({ covs: { ...s.covs, [g]: n }, job: desk ? s.job : null })); return { ...b, aria: g + ': ' + n, m: (n === 'Ground' ? 'about ' : '') + Math.round(tank / v.l * 28 / 5) * 5 + ' m', style: { ...b.style, minHeight: '62px', padding: '6px 4px' } }; }) }; }),
       mixNote: !bait && kinds.length > 1 ? top + ' gets the most spray per metre, so the amounts and label checks below are for those beds. The rest get less.' : '',
-      jobFrom: !area ? 'Pick beds on the map so it can work this out.' : !cover ? 'Added up from the coverage of each one above.' : one && !changed && known[one] && known[one].t ? known[one].t : cover === 'Ground' ? 'Ground is a rough guess until you have sprayed some.' : 'From your own figures. Change it if it looks wrong.',
+      jobFrom: desk && s.job ? 'Your own count.' : !area ? 'Pick beds on the map so it can work this out.' : !cover ? 'Added up from the coverage of each one above.' : one && !changed && known[one] && known[one].t ? known[one].t : cover === 'Ground' ? 'Ground is a rough guess until you have sprayed some.' : 'From your own figures. Change it if it looks wrong.',
       runText: !area ? 'No beds picked, so there is no total for this run.' : bait ? Math.round(baitMix) + ' mL of bait for ' + Math.round(baitArea) + ' m²: ' + items[0].now + ' mL Naturalure, ' + Math.round(baitMix - items[0].now) + ' mL water' : tidy(need) + ' L over ' + metres + ' m' + (timed ? ', about ' + Math.round(need * mins) + ' min of spraying' : '') + '. The amounts below are split across ' + (planned === 0.5 ? 'half a tank' : tk(planned)) + '.', perText: bait ? 'for this run' : 'per ' + tank + ' L tank',
-      went, wentWater: bait ? pl(spotCount, 'spot') + ' over ' + Math.round(baitArea) + ' m².' : area ? 'You used ' + tk(total).toLowerCase() + ' and planned ' + tk(planned).toLowerCase() + '.' + (one && cover ? ' Next time ' + cropsIn[0].toLowerCase() + ' will start from this.' : '') + (kinds.length > 1 ? ' Amounts per bed are for the ' + top.toLowerCase() + ' beds, which got the most.' : '') : 'No beds picked, so no amount per bed.', waitHint: missing.length === 1 && missing[0] === 'Naturalure' ? 'Your fruit fly note says the label has no wait.' : "Check the label. You'll only be asked once.", back: () => set(step === 'where' && cur ? { block: null } : { step: prev[step] }),
+      went, wentWater: bait ? pl(spotCount, 'spot') + ' over ' + Math.round(baitArea) + ' m².' : area ? (desk ? '' : 'You used ' + tk(total).toLowerCase() + ' and planned ' + tk(planned).toLowerCase() + '.') + (one && cover ? ' Next time ' + cropsIn[0].toLowerCase() + ' will start from this.' : '') + (kinds.length > 1 ? ' Amounts per bed are for the ' + top.toLowerCase() + ' beds, which got the most.' : '') : 'No beds picked, so no amount per bed.', waitHint: missing.length === 1 && missing[0] === 'Naturalure' ? 'Your fruit fly note says the label has no wait.' : "Check the label. You'll only be asked once.", back: () => set(step === 'where' && cur ? { block: null } : { step: prev[step] }),
       sprayers: Object.keys(SPRAYERS).map((n) => { const b = box(n, n === s.sprayer, act({ sprayer: n, job: null })); return { ...b, l: SPRAYERS[n], style: { ...b.style, minHeight: '46px', padding: '0 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' } }; }),
       litres: L, litreText: bait ? Math.round(baitMix) + ' mL' : L + ' L', tankLabel: (bait ? Math.round(baitMix) + ' mL bait mix' : L + ' litre tank')+ ' with ' + items.length + ' products', waterStyle: { flex: 1, minHeight: 0, marginTop: '14px', background: 'var(--steel-tint)', color: 'var(--ink)', display: 'grid', placeItems: 'center', fontFamily: 'var(--sans)', fontSize: '26px', fontWeight: 500 },
       bands: items.slice().reverse().map((i) => ({ k: i.k, style: { flex: 'none', height: bandH + 'px', background: COL[(i.k - 1) % COL.length], color: '#ffffff', display: 'grid', placeItems: 'center', fontSize: '16px', lineHeight: 1, fontWeight: 500 } })),
@@ -653,15 +671,15 @@ class SprayApp {
       tanks: s.tanks, tankSub: (s.tanks === 1 ? 'tank, ' : 'tanks, ') + s.tanks * L + ' L', addTank: act({ tanks: s.tanks + 1, half: false }), addTankLabel: pl(s.tanks, 'tank') + '. Tap to add a refill', removeTank: act({ tanks: Math.max(1, s.tanks - 1) }),
       endHead: bait ? 'Naturalure bait' : name + ', ' + pl(total, 'tank'), endBeds: bedLines.map((t) => ({ t })), endWhere: (bait ? Math.round(baitMix) + ' mL of mix.' : total * L + ' L from the ' + s.sprayer.toLowerCase() + ' sprayer.'),
       lasts: [['All of it', false], ['About half', true]].map(([n, v]) => box(n, s.half === v, act({ half: v }))),
-      reasons: ['Deficiency', 'Pest', 'Disease', 'Fungal', 'Routine feed'].map((n) => pill(n, n === whyNow, act({ why: n }))),
+      reasons: ['Deficiency', 'Pest', 'Disease', 'Fungal', 'Routine feed'].map((n) => pill(n, n === whyNow && items.length > 0, act({ why: n }))),
       hasWaits: waitRows.length > 0, waitRows, waitFrom: 'From the ' + timedBy.map((n) => SRC[n].replace(' label', '').replace(', NSW vegetables', '')).join(', ').replace(/, ([^,]*)$/, ' and $1') + (timedBy.length > 1 ? ' labels.' : ' label.'),
       askWait: missing.length > 0, waitAsk: 'How many days before picking after ' + missing.join(' or ') + '?', waitText: s.wait === null ? 'Not set' : pl(s.wait, 'day'), waitLess: act({ wait: Math.max(0, (s.wait ?? 0) - 1) }), waitMore: act({ wait: (s.wait ?? 0) + 1 }),
-      hasFoot: step !== 'records' && step !== 'rates', footNote: step === 'where' ? whereText || 'Tap a crop or block' : '', footCount: step === 'where' && nb ? pl(nb, 'bed') : '',
-      nextText: cur && step === 'where' ? 'Done with ' + cur.label : { build: ready ? (bait ? 'Bait is out' : 'Start spraying') : items.length ? 'Set the amounts first' : 'Add a product first', where: bait ? 'Next: work out the bait' : 'Next: build the spray', go: 'Finished spraying', end: 'Save spray' }[step],
-      next: () => { if (step === 'where' && cur) set({ block: null }); else if (!ready) return; else if (step === 'end') save(); else set({ step: flow[step], ...(step === 'where' ? { job: null } : {}), ...(step === 'build' ? { tanks: 1, half: planned === 0.5 } : {}) }); }, halfNote: planned === 0.5 ? 'This job only needs half a tank, so halve these.' : planned % 1 ? 'The last tank is only a half, so halve these for it.' : '',
-      nextStyle: { height: '52px', border: 0, borderRadius: '14px', font: '650 18px var(--sans)', cursor: 'pointer', background: ready || cur ? 'var(--ok)' : 'var(--line)', color: ready || cur ? 'var(--ok-ink)' : 'var(--ink-3)' },
-      hasTabs: (step === 'where' && !cur) || step === 'records' || step === 'rates',
-      tabs: [['New spray', 'where'], ['Records', 'records'], ['Rates', 'rates']].map(([n, k]) => ({ n, on: step === k, pick: act({ step: k }), style: { minHeight: '52px', border: 0, borderTop: '3px solid ' + (step === k ? 'var(--steel)' : 'transparent'), background: 'transparent', color: step === k ? 'var(--steel)' : 'var(--ink-2)', font: '500 18px var(--sans)', cursor: 'pointer' } }))
+      hasFoot: step !== 'records' && step !== 'rates', footNote: desk || step === 'where' ? whereText || (desk ? 'Pick a crop or block' : 'Tap a crop or block') : '', footCount: (desk || step === 'where') && nb ? pl(nb, 'bed') : '',
+      nextText: desk ? (!whereText ? 'Pick the beds first' : ready ? 'Save spray' : items.length ? 'Set the amounts first' : 'Add a product first') : cur && step === 'where' ? 'Done with ' + cur.label : { build: ready ? (bait ? 'Bait is out' : 'Start spraying') : items.length ? 'Set the amounts first' : 'Add a product first', where: bait ? 'Next: work out the bait' : 'Next: build the spray', go: 'Finished spraying', end: 'Save spray' }[step],
+      next: () => { if (desk) { if (ready) save(); } else if (step === 'where' && cur) set({ block: null }); else if (!ready) return; else if (step === 'end') save(); else set({ step: flow[step], ...(step === 'where' ? { job: null } : {}), ...(step === 'build' ? { tanks: 1, half: planned === 0.5 } : {}) }); }, halfNote: planned === 0.5 ? 'This job only needs half a tank, so halve these.' : planned % 1 ? 'The last tank is only a half, so halve these for it.' : '',
+      nextStyle: { height: '52px', border: 0, borderRadius: '14px', font: '650 18px var(--sans)', cursor: 'pointer', background: ready || (cur && !desk) ? 'var(--ok)' : 'var(--line)', color: ready || (cur && !desk) ? 'var(--ok-ink)' : 'var(--ink-3)' },
+      hasTabs: desk || (step === 'where' && !cur) || step === 'records' || step === 'rates',
+      tabs: [['New spray', 'where'], ['Records', 'records'], ['Rates', 'rates']].map(([n, k]) => ({ n, on: step === k || (desk && k === 'where'), pick: act({ step: k }), style: { minHeight: '52px', border: 0, borderTop: '3px solid ' + (step === k || (desk && k === 'where') ? 'var(--steel)' : 'transparent'), background: 'transparent', color: step === k || (desk && k === 'where') ? 'var(--steel)' : 'var(--ink-2)', font: '500 18px var(--sans)', cursor: 'pointer' } }))
     };
   }
 }
@@ -693,20 +711,30 @@ function fill(from, scope, into) {
     into.append(el);
   }
 }
+// Nodes with a key or an id are matched by it, so a warning appearing above a box being typed in doesn't replace the box.
+const keyOf = (n) => (n && n.nodeType === 1 ? n.dataset.key || n.id : '');
 function patch(old, next) {
-  const a = [...old.childNodes], b = [...next.childNodes];
-  b.forEach((n, i) => {
-    const o = a[i];
-    if (!o) { old.append(n); return; }
-    if (o.nodeType !== n.nodeType || o.nodeName !== n.nodeName || (o.nodeType === 1 && (o.dataset.key !== n.dataset.key || o.id !== n.id))) { o.replaceWith(n); return; }
-    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
-    for (const { name } of [...o.attributes]) if (!n.hasAttribute(name)) o.removeAttribute(name);
-    for (const { name, value } of n.attributes) if (o.getAttribute(name) !== value) o.setAttribute(name, value);
-    o.onclick = n.onclick; o.oninput = n.oninput;
-    if (o.localName === 'input' && o.value !== n.value) o.value = n.value;
-    patch(o, n);
-  });
-  a.slice(b.length).forEach((n) => n.remove());
+  let o = old.firstChild;
+  for (const n of [...next.childNodes]) {
+    const key = keyOf(n);
+    if (keyOf(o) !== key) {
+      let same = null;
+      if (key) for (same = o; same && keyOf(same) !== key; ) same = same.nextSibling;
+      if (!same) { old.insertBefore(n, o); continue; }
+      while (o !== same) { const gone = o; o = o.nextSibling; gone.remove(); }
+    }
+    if (!o) { old.append(n); continue; }
+    const at = o;
+    o = o.nextSibling;
+    if (at.nodeName !== n.nodeName) { at.replaceWith(n); continue; }
+    if (at.nodeType === 3) { if (at.data !== n.data) at.data = n.data; continue; }
+    for (const { name } of [...at.attributes]) if (!n.hasAttribute(name)) at.removeAttribute(name);
+    for (const { name, value } of n.attributes) if (at.getAttribute(name) !== value) at.setAttribute(name, value);
+    at.onclick = n.onclick; at.oninput = n.oninput;
+    if (at.localName === 'input' && at.value !== n.value) at.value = n.value;
+    patch(at, n);
+  }
+  while (o) { const gone = o; o = o.nextSibling; gone.remove(); }
 }
 let app = null;
 function draw() {
