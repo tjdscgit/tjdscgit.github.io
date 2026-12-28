@@ -99,6 +99,60 @@ select.in { cursor: pointer; }
 .save { flex: none; height: 42px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--ok); color: var(--ok-ink); font: 650 17px var(--sans); cursor: pointer; }
 .save:hover { filter: brightness(1.08); }
 .save[aria-disabled="true"] { background: var(--line); color: var(--ink-2); cursor: default; filter: none; }
+/* Soil checks */
+.sl { flex: 1; min-height: 0; display: flex; flex-direction: column; font-size: 17px; }
+.sl-wide { display: grid; grid-template-columns: 400px minmax(0, 720px); }
+.sl-wide .sl-list { border-right: 1px solid var(--line); }
+.sl-list, .sl-body { flex: 1; min-height: 0; overflow-y: auto; }
+.sl-list { padding: 4px 0 16px; }
+.sl-one { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.sl-body { padding: 14px 16px 24px; }
+.sl-row { width: 100%; box-sizing: border-box; display: grid; gap: 3px; padding: 14px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: 400 17px/1.35 var(--sans); text-align: left; cursor: pointer; }
+.sl-row b { font: 650 20px/1.2 var(--serif); }
+.sl-wide .sl-row.on { background: var(--steel-tint); }
+.sl-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sl-dim { color: var(--ink-2); }
+p.sl-dim { margin: 6px 0 0; }
+.sl-do { font-weight: 500; }
+.sl-h1 { margin: 0; font: 650 24px/1.2 var(--serif); }
+.sl h3 { margin: 26px 0 10px; font: 650 18px/1.3 var(--serif); }
+.sl-step { display: grid; gap: 3px; margin-top: 8px; padding: 12px 14px; border-radius: 12px; background: var(--paper-2); }
+.sl-step.go { background: var(--amber-tint); }
+.sl-step b { font-size: 18px; font-weight: 650; line-height: 1.25; }
+.sl-flag { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.sl-num { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--steel); color: var(--paper); font-weight: 650; }
+.sl-ec { font-size: 26px; line-height: 1.1; font-weight: 650; font-variant-numeric: tabular-nums; }
+.sl-line { position: relative; height: 56px; margin-top: 10px; border-bottom: 1px solid var(--line-2); }
+.sl-band { position: absolute; left: 0; right: 0; background: var(--ok-tint); }
+.sl-dot { position: absolute; width: 10px; height: 10px; margin: 0 0 -5px -5px; border-radius: 50%; }
+.sl-map { max-width: 420px; }
+.sl-end { margin-left: 44px; padding: 5px 0; text-align: center; font-size: 15px; color: var(--ink-2); }
+.sl-plan { position: relative; height: 300px; }
+.sl-map.small { margin-top: 18px; } .sl-map.small .sl-plan { height: 230px; }
+.sl-mark { position: absolute; left: 0; font-size: 14px; line-height: 1; margin-top: -7px; color: var(--ink-2); }
+.sl-beds { position: absolute; inset: 0 0 0 44px; display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--line-2); border-radius: 4px; }
+.sl-beds > span { margin: 5px; border-radius: 3px; background: var(--paper-3); display: flex; align-items: flex-start; justify-content: center; padding-top: 4px; font-size: 15px; color: var(--ink-2); }
+.sl-pin { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; border: 2px solid var(--paper); box-sizing: border-box; display: grid; place-items: center; color: var(--paper); font: 650 16px var(--sans); }
+.sl-link { min-height: 48px; padding: 0; border: 0; background: none; color: var(--steel); font: 500 17px var(--sans); cursor: pointer; text-align: left; }
+.sl-pair { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; } .sl-pair b { font-weight: 500; text-align: right; }
+.sl-feeds { margin-top: 8px; font-size: 16px; color: var(--ink-2); }
+.sl-feeds div { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.sl-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.sl-picks.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; } .sl-picks.one { grid-template-columns: minmax(0, 1fr); }
+.sl-pick { min-height: 52px; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 17px/1.25 var(--sans); cursor: pointer; }
+.sl-picks.one .sl-pick { text-align: left; }
+.sl-pick.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.sl-pokes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.sl-pokes span { display: block; margin-bottom: 4px; font-size: 15px; color: var(--ink-2); }
+.sl-pokes input { box-sizing: border-box; width: 100%; height: 60px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 650 24px var(--sans); text-align: center; }
+.sl-ol { margin: 0; padding-left: 22px; } .sl-ol li { margin: 6px 0; }
+.sl-note { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--amber-tint); }
+.sl-edit { display: grid; grid-template-columns: 30px 1fr 1fr; gap: 10px; align-items: center; padding: 10px 0; }
+.sl-stepper { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line-2); border-radius: 12px; } .sl-stepper b { font-weight: 500; white-space: nowrap; }
+.sl-stepper button { width: 44px; height: 48px; border: 0; background: none; color: var(--ink); font-size: 24px; cursor: pointer; }
+.sl-foot { flex: none; padding: 12px 16px; background: var(--paper-2); border-top: 1px solid var(--line); }
+.sl-go { width: 100%; height: 52px; border: 0; border-radius: 14px; background: var(--ok); color: var(--ok-ink); font: 650 18px var(--sans); cursor: pointer; }
+.sl-go[aria-disabled="true"] { background: var(--line); color: var(--ink-3); }
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -429,6 +483,71 @@ select.in { cursor: pointer; }
 </div>
 </sc-if>
 
+<sc-if value="{{ isSoil }}">
+<div class="{{ soilCls }}">
+<sc-if value="{{ soilHome }}">
+<div class="sl-list" data-key="soil-list">
+<sc-for list="{{ soilList }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.open }}"><span class="sl-top"><b>{{ t.n }}</b><span style="{{ t.tagStyle }}">{{ t.tag }}</span></span><span class="sl-dim">{{ t.crop }}. {{ t.when }}</span><sc-if value="{{ t.step }}"><span class="sl-do">{{ t.step }}</span></sc-if></button></sc-for>
+<!--soil-home-end-->
+</div>
+</sc-if>
+<sc-if value="{{ soilOpen }}">
+<div class="sl-one" data-key="soil-one">
+<sc-if value="{{ mainView }}">
+<div class="sl-body" data-key="soil-main">
+<div class="sl-top"><h2 class="sl-h1">{{ tCrop }}</h2><span style="{{ tTagStyle }}">{{ tTag }}</span></div>
+<sc-if value="{{ askCrop }}"><p class="sl-dim">The planner has nothing planted here. What is growing?</p><div class="sl-picks"><sc-for list="{{ cropPicks }}" as="c"><button class="{{ c.cls }}" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}">{{ c.n }}</button></sc-for></div></sc-if>
+<sc-if value="{{ hasLast }}">
+<p class="sl-dim">{{ lastWhen }}</p>
+<h3>What to do next</h3>
+<sc-for list="{{ steps }}" as="x"><div class="{{ x.cls }}"><b>{{ x.t }}</b><span>{{ x.why }}</span></div></sc-for>
+<sc-if value="{{ hasSeen }}"><p class="sl-dim">{{ seen }}</p></sc-if>
+<h3>Readings, mS/cm</h3>
+<sc-for list="{{ flags }}" as="g"><div class="sl-flag"><span class="sl-num">{{ g.n }}</span><div><div class="sl-top"><b class="sl-ec">{{ g.ec }}</b><span style="{{ g.tagStyle }}">{{ g.tag }}</span></div><div>{{ g.expect }}</div><div class="sl-dim">{{ g.where }}</div><sc-if value="{{ g.note }}"><div>{{ g.note }}</div></sc-if><sc-if value="{{ g.hasLine }}"><div class="sl-line"><span class="sl-band" style="{{ g.band }}"></span><sc-for list="{{ g.dots }}" as="d"><span class="sl-dot" title="{{ d.title }}" style="{{ d.style }}"></span></sc-for></div></sc-if></div></div></sc-for>
+</sc-if>
+<h3>Where the flags are</h3>
+<div class="sl-map"><div class="sl-end">Water end</div><div class="sl-plan"><sc-for list="{{ tMap.marks }}" as="m"><span class="sl-mark" style="{{ m.style }}">{{ m.t }}</span></sc-for><div class="sl-beds"><sc-for list="{{ tMap.beds }}" as="b"><span>{{ b.n }}</span></sc-for><sc-for list="{{ tMap.flags }}" as="p"><i class="sl-pin" style="{{ p.style }}">{{ p.n }}</i></sc-for></div></div><div class="sl-end">Far end</div></div>
+<button class="sl-link" onClick="{{ openFlags }}">How to place them, or move one</button>
+<h3>Feeds in the log</h3>
+<div class="sl-pair"><span>Nitrogen</span><b>{{ feedN }}</b></div><div class="sl-pair"><span>Potassium</span><b>{{ feedK }}</b></div><div class="sl-pair"><span>Manganese</span><b>{{ feedMn }}</b></div>
+<sc-if value="{{ hasFeeds }}"><div class="sl-feeds"><sc-for list="{{ feeds }}" as="x"><div><span>{{ x.d }}</span><span>{{ x.t }}</span><span>{{ x.via }}</span></div></sc-for></div></sc-if>
+<sc-if value="{{ changeCrop }}"><h3>What is growing</h3><p class="sl-dim">The planner has nothing planted here, so this is set by hand.</p><div class="sl-picks"><sc-for list="{{ cropPicks }}" as="c"><button class="{{ c.cls }}" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}">{{ c.n }}</button></sc-for></div></sc-if>
+<sc-if value="{{ canReset }}"><button class="sl-link" onClick="{{ reset }}">{{ resetText }}</button></sc-if>
+</div>
+<div class="sl-foot"><sc-if value="{{ canCheck }}"><button class="sl-go" onClick="{{ startCheck }}">Check this tunnel</button></sc-if><sc-if value="{{ idle }}"><span class="sl-dim">Set a crop above to start checking this tunnel.</span></sc-if></div>
+</sc-if>
+<sc-if value="{{ flagView }}">
+<div class="sl-body" data-key="soil-flags">
+<div class="sl-map"><div class="sl-end">Water end</div><div class="sl-plan"><sc-for list="{{ tMap.marks }}" as="m"><span class="sl-mark" style="{{ m.style }}">{{ m.t }}</span></sc-for><div class="sl-beds"><sc-for list="{{ tMap.beds }}" as="b"><span>{{ b.n }}</span></sc-for><sc-for list="{{ tMap.flags }}" as="p"><i class="sl-pin" style="{{ p.style }}">{{ p.n }}</i></sc-for></div></div><div class="sl-end">Far end</div></div>
+<h3>Placing a flag</h3>
+<ol class="sl-ol"><li>Walk to the bed and measure from the end where the water comes in.</li><li>Find the nearest dripper on one of the two inside lines.</li><li>Put the flag 10 cm out from that dripper, between two plants.</li><li>Read around the flag, always the same distance from the dripper, with the probe pushed right in.</li></ol>
+<sc-if value="{{ creek }}"><p class="sl-note">Keep off the creek side of these beds. The November side dressing was banded there and will read high.</p></sc-if>
+<h3>If one has to move</h3>
+<p class="sl-dim">Move a flag that lands on a wet patch, a leak or a missing plant. A moved flag learns its normal again.</p>
+<sc-for list="{{ spotEdit }}" as="p"><div class="sl-edit"><span class="sl-num">{{ p.n }}</span><span class="sl-stepper"><button onClick="{{ p.bedDown }}" aria-label="Bed down">−</button><b>{{ p.bed }}</b><button onClick="{{ p.bedUp }}" aria-label="Bed up">+</button></span><span class="sl-stepper"><button onClick="{{ p.mDown }}" aria-label="Closer to the water end">−</button><b>{{ p.m }}</b><button onClick="{{ p.mUp }}" aria-label="Further from the water end">+</button></span></div></sc-for>
+</div>
+<div class="sl-foot"><button class="sl-go" onClick="{{ closeFlags }}">Done</button></div>
+</sc-if>
+<sc-if value="{{ checkView }}">
+<div class="sl-body" data-key="{{ stepText }}">
+<h2 class="sl-h1">{{ stepText }}</h2>
+<sc-if value="{{ onFlag }}">
+<p style="margin: 4px 0 0; font-size: 18px">{{ flagWhere }}</p><p class="sl-dim" style="margin: 2px 0 0">{{ expectText }}</p>
+<div class="sl-pokes"><sc-for list="{{ pokes }}" as="p"><label><span>{{ p.label }}</span><input id="{{ p.id }}" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" value="{{ p.v }}" onChange="{{ p.type }}"></label></sc-for></div>
+<p style="margin: 8px 0 0">{{ meanText }}</p>
+<h3>The soil is</h3><div class="sl-picks three"><sc-for list="{{ wets }}" as="w"><button class="{{ w.cls }}" onClick="{{ w.pick }}" aria-pressed="{{ w.on }}">{{ w.n }}</button></sc-for></div>
+<p class="sl-dim">Best about 15 minutes after a plain watering, before you feed.</p>
+<div class="sl-map small"><div class="sl-end">Water end</div><div class="sl-plan"><sc-for list="{{ tMap.marks }}" as="m"><span class="sl-mark" style="{{ m.style }}">{{ m.t }}</span></sc-for><div class="sl-beds"><sc-for list="{{ tMap.beds }}" as="b"><span>{{ b.n }}</span></sc-for><sc-for list="{{ tMap.flags }}" as="p"><i class="sl-pin" style="{{ p.style }}">{{ p.n }}</i></sc-for></div></div></div>
+</sc-if>
+<sc-if value="{{ onSigns }}"><p style="margin: 4px 0 12px">Tap anything you can see in this tunnel. If it all looks healthy, just save.</p><div class="sl-picks one"><sc-for list="{{ signs }}" as="w"><button class="{{ w.cls }}" onClick="{{ w.pick }}" aria-pressed="{{ w.on }}">{{ w.n }}</button></sc-for></div></sc-if>
+</div>
+<div class="sl-foot"><button class="sl-go" onClick="{{ checkNext }}" aria-disabled="{{ checkOff }}">{{ checkText }}</button></div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
 <sc-if value="{{ hasFoot }}">
 <div style="flex: none; padding: 12px 16px; background: var(--paper-2); border-top: 1px solid var(--line); display: grid; gap: 10px">
 <sc-if value="{{ footNote }}"><div style="display: flex; justify-content: space-between; gap: 12px"><b style="font-weight: 650">{{ footNote }}</b><span style="flex: none; color: var(--ink-2)">{{ footCount }}</span></div></sc-if>
@@ -436,7 +555,7 @@ select.in { cursor: pointer; }
 </div>
 </sc-if>
 <sc-if value="{{ hasTabs }}">
-<div style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--paper-2); border-top: 1px solid var(--line)"><sc-for list="{{ tabs }}" as="t"><button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.n }}</button></sc-for></div>
+<div style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--paper-2); border-top: 1px solid var(--line)"><sc-for list="{{ tabs }}" as="t"><button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.n }}</button></sc-for></div>
 </sc-if>
 </div>
 </template>
@@ -448,7 +567,7 @@ select.in { cursor: pointer; }
 const SESSION_KEY = 'roseberry_sb_session', BY_KEY = 'roseberry_spray_by'; // both shared with the planner
 const PREFS_KEY = 'roseberry_spray_prefs', DRAFT_KEY = 'roseberry_spray_draft', FARM_KEY = 'roseberry_spray_farm', OUTBOX_KEY = 'roseberry_spray_outbox';
 const PREFS = ['mixes', 'rates', 'learnt', 'waits', 'zucBeds'];
-const DRAFT = ['step', 'mix', 'items', 'sprayer', 'sel', 'job', 'covs', 'tanks', 'half', 'why', 'wait', 'date', 'zucOn', 'by'];
+const DRAFT = ['step', 'mix', 'items', 'sprayer', 'sel', 'job', 'covs', 'tanks', 'half', 'why', 'wait', 'date', 'zucOn', 'by', 'soilBlock', 'soilMode', 'soilAt', 'soilDraft'];
 const stored = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
 const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
 const outbox = () => stored(OUTBOX_KEY, []);
@@ -621,7 +740,7 @@ class SprayApp {
     };
   }
   // A job in progress survives the phone closing the page, for the rest of the day.
-  draft() { const d = stored(DRAFT_KEY, null); return d && Date.now() - d.at < 16 * 36e5 ? { ...d.state, step: ['build', 'go', 'end'].includes(d.state.step) ? d.state.step : 'where' } : {}; }
+  draft() { const d = stored(DRAFT_KEY, null); return d && Date.now() - d.at < 16 * 36e5 ? { ...d.state, step: ['build', 'go', 'end', 'soil'].includes(d.state.step) ? d.state.step : 'where' } : {}; }
   setState(x) {
     const before = this.state;
     this.state = { ...before, ...x };
@@ -633,7 +752,7 @@ class SprayApp {
   records() { return [...outbox().map((e) => recordFrom(e.app, e.items.map((i) => ({ n: i.n, rate: i.row.Rate, unit: i.row.Unit, used: i.row['Amount used'] })), true)).reverse(), ...FARM.records.filter((r) => !outbox().some((e) => e.app.id === r.id))].sort((a, b) => b.date.localeCompare(a.date)); }
   // Everything around the flow: which layout, the notice strip, and the computer versions of Records and Rates.
   shell(step, wide, rec) {
-    const s = this.state, deskRecords = step === 'records' && wide, deskRates = step === 'rates' && wide, desk = wide && !deskRecords && !deskRates, bad = !!STATUS.problem;
+    const s = this.state, deskRecords = step === 'records' && wide, deskRates = step === 'rates' && wide, desk = wide && !deskRecords && !deskRates && step !== 'soil', bad = !!STATUS.problem;
     let picked = null;
     if (deskRecords) {
       const rows = rec.months.flatMap((m) => m.rows.map((r) => ({ r, m }))), at = rows.find((x) => x.r.open) || rows[0];
@@ -648,9 +767,10 @@ class SprayApp {
       deskRateGroups: !deskRates ? [] : rateGroups(s.rates, (rates) => this.setState({ rates })).map((g) => ({ ...g, meansHead: { 'By area': 'Per 28 m bed', 'By strength': 'Per 15 L tank' }[g.name] || '', rows: g.rows.map((r) => ({ ...r, means: (r.bed || r.tank).replace(/ per (28 m bed|15 L tank)$/, ''), from: r.has ? r.short : r.src, fieldGrid: { display: 'grid', gridTemplateColumns: r.one ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))', gap: '8px' } })) }))
     };
   }
-  renderVals() {
+  renderVals() { const v = this.sprayVals(); return this.state.step === 'soil' ? { ...v, ...soilVals(this, window.innerWidth >= WIDE) } : v; }
+  sprayVals() {
     const s = { ...this.state }, set = (x) => this.setState(x), act = (x) => () => this.setState(x);
-    const step = s.step || 'where', wide = window.innerWidth >= WIDE, desk = wide && step !== 'records' && step !== 'rates';
+    const step = s.step || 'where', wide = window.innerWidth >= WIDE, desk = wide && step !== 'records' && step !== 'rates' && step !== 'soil';
     const area = s.sel.reduce((t, i) => t + AREA[i], 0), bait = s.items.length === 1 && s.items[0].n === 'Naturalure', zuc = bait && s.zucOn && !CROP[ZUC] ? s.zucBeds : 0, baitArea = area * CENTRES / 0.75 + zuc * ZUC_M * CENTRES;
     const known = { ...USED, ...s.learnt }, cropsIn = [...new Set(s.sel.map((i) => CROP_OF[i] || 'Empty beds'))];
     const kindOf = (i) => s.covs[groupOf(i)] || (known[CROP_OF[i]] || NEW).c, useOf = (i) => s.covs[groupOf(i)] ? COVER[s.covs[groupOf(i)]] : known[CROP_OF[i]] || NEW;
@@ -818,9 +938,156 @@ class SprayApp {
       next: () => { if (desk) { if (ready) save(); } else if (step === 'where' && cur) set({ block: null }); else if (!ready) return; else if (step === 'end') save(); else set({ step: flow[step], ...(step === 'where' ? { job: null } : {}), ...(step === 'build' ? { tanks: 1, half: planned === 0.5 } : {}) }); }, halfNote: planned === 0.5 ? 'This job only needs half a tank, so halve these.' : planned % 1 ? 'The last tank is only a half, so halve these for it.' : '',
       nextStyle: { height: '52px', border: 0, borderRadius: '14px', font: '650 18px var(--sans)', cursor: 'pointer', background: ready || cur ? 'var(--ok)' : 'var(--line)', color: ready || cur ? 'var(--ok-ink)' : 'var(--ink-3)' },
       hasTabs: !wide && ((step === 'where' && !cur) || step === 'records' || step === 'rates'),
-      tabs: [['New spray', 'where'], ['Records', 'records'], ['Rates', 'rates']].map(([n, k]) => ({ n, on: step === k || (desk && k === 'where'), cls: step === k || (desk && k === 'where') ? 'on' : '', pick: act({ step: k }), style: { minHeight: '52px', border: 0, borderTop: '3px solid ' + (step === k ? 'var(--steel)' : 'transparent'), background: 'transparent', color: step === k ? 'var(--steel)' : 'var(--ink-2)', font: '500 18px var(--sans)', cursor: 'pointer' } }))
+      tabs: [['New spray', 'where'], ['Records', 'records'], ['Rates', 'rates'], ['Soil', 'soil']].map(([n, k]) => ({ n, on: step === k || (desk && k === 'where'), cls: step === k || (desk && k === 'where') ? 'on' : '', pick: act({ step: k }), style: { minHeight: '52px', border: 0, borderTop: '3px solid ' + (step === k ? 'var(--steel)' : 'transparent'), background: 'transparent', color: step === k ? 'var(--steel)' : 'var(--ink-2)', font: '500 17px var(--sans)', padding: '0 2px', whiteSpace: 'nowrap', cursor: 'pointer' } }))
     };
   }
+}
+
+/* ---------- Soil checks ---------- */
+// Three flags a tunnel, read with the Hanna HI98331. Each flag learns its own normal, because no published figure fits this clay with this probe.
+const TUNNELS = ['GH-1', 'GH-2', 'GH-3', 'GH-4', 'GH-5'], SOIL_KEY = 'roseberry_soil_checks', SPOTS_KEY = 'roseberry_soil_spots', SOIL_OUT_KEY = 'roseberry_soil_outbox';
+const SPOT_PLAN = [[2, 0.2], [4, 0.5], [5, 0.8]]; // bed, and how far down the tunnel: a diagonal that misses the outside beds and the ends
+const LEARN = 3, SPREAD = 0.25, SALTY = 1.5, FAINT = 0.1, CHECK_EVERY = 14, N_EVERY = 7, K_EVERY = 14; // N_EVERY and K_EVERY are the farm's own drip rotation
+const SOIL_CROPS = ['Tomatoes', 'Cucumbers', 'Capsicums', 'Nothing'];
+const SIGNS = [['edge', 'Old leaves: yellow or burnt edges'], ['newveins', 'New leaves: yellow between green veins'], ['oldveins', 'Old leaves: yellow between green veins'], ['pale', 'Pale all over, slowing down'], ['ber', 'Blossom end rot'], ['soft', 'Dark, soft and leafy, few fruit'], ['wilt', 'Wilting or stunted patches']];
+const FEEDS = { n: /nutri.?sea|amino|protein meal|feather|organic life/i, k: /supa.?k|k.?rich|potassium sulphate|sulphate of potash|\bsop\b/i, mn: /mangan/i };
+const daysTo = (iso, from) => Math.round((day(iso) - day(from)) / 864e5);
+const mid = (list) => { const l = [...list].sort((a, b) => a - b), h = l.length >> 1; return l.length % 2 ? l[h] : (l[h - 1] + l[h]) / 2; };
+const ec2 = (v) => (Math.round(v * 100) / 100).toFixed(2);
+const daysAgo = (n) => n <= 0 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago';
+const soilSpots = (block, len, kept) => (kept && kept.spots) || SPOT_PLAN.map(([bed, at]) => ({ bed, m: Math.round(len * at) }));
+// What one flag's readings say. checks are one tunnel's, for one crop, oldest first.
+function flagStory(checks, n, spot) {
+  const all = checks.map((c) => ({ date: c.date, ...c.flags[n] })).filter((f) => f.ec != null && f.bed === spot.bed && f.m === spot.m);
+  const fair = all.filter((f) => f.wet === 'Moist'), learnt = fair.filter((f) => f.ec <= SALTY && f.ec >= FAINT).slice(0, LEARN);
+  const normal = learnt.length === LEARN ? mid(learnt.map((f) => f.ec)) : null, give = normal ? Math.max(normal * SPREAD, 0.1) : 0, lo = normal && Math.max(0, normal - give), hi = normal && normal + give;
+  const say = (f) => !f ? 'none' : f.wet !== 'Moist' ? 'skip' : f.ec > SALTY ? 'high' : f.ec < FAINT ? 'low' : !normal ? 'learning' : f.ec < lo ? 'low' : f.ec > hi ? 'high' : 'ok';
+  const last = all[all.length - 1], prior = fair.filter((f) => f !== last).pop();
+  return { all, last, normal, lo, hi, learnt: learnt.length, state: say(last), was: say(prior) };
+}
+function tunnelState(stories) {
+  const now = stories.map((s) => s.state), count = (x) => now.filter((s) => s === x).length, running = (x) => stories.some((s) => s.state === x && s.was === x);
+  if (now.every((s) => s === 'none')) return 'none';
+  if (now.every((s) => s === 'skip' || s === 'none')) return 'skip';
+  for (const x of ['high', 'low']) if (count(x) >= 2 || running(x)) return x;
+  if (count('high') || count('low')) return 'spot';
+  return count('learning') ? 'learning' : 'ok';
+}
+// What has gone on, from both logs. Drip and side dressings feed the soil. Leaf sprays only count for potassium and manganese.
+function lastFeeds(feeds, block, today) {
+  const here = feeds.filter((f) => f.where.includes(block) && f.date <= today).sort((a, b) => b.date.localeCompare(a.date));
+  const last = (what, leafToo) => { const f = here.find((x) => (leafToo || x.via !== 'leaf') && x.items.some((i) => FEEDS[what].test(i))); return f ? { ...f, days: daysTo(today, f.date) } : null; };
+  const dress = here.find((f) => f.via === 'dressing'), soil = here.find((f) => f.via !== 'leaf');
+  return { here, n: last('n'), k: last('k'), kAny: last('k', true), mn: last('mn', true), mnLeaf: here.filter((x) => x.via === 'leaf' && x.items.some((i) => FEEDS.mn.test(i))).map((x) => ({ ...x, days: daysTo(today, x.date) }))[0] || null, dress: dress ? { ...dress, days: daysTo(today, dress.date) } : null, soil: soil ? { ...soil, days: daysTo(today, soil.date) } : null };
+}
+function nextSteps(state, stories, signs, fed) {
+  const out = [], has = (s) => signs.includes(s), add = (t, why, bad) => { if (!out.some((o) => o.t === t)) out.push({ t, why, bad: !!bad }); };
+  const nDue = !fed.n || fed.n.days >= N_EVERY, kDue = !fed.k || fed.k.days >= K_EVERY, soft = has('soft'), high = state === 'high';
+  const nSaid = fed.n ? 'The last nitrogen feed in the log was ' + daysAgo(fed.n.days) + '.' : 'There is no nitrogen feed in the log for this tunnel.', kSaid = fed.k ? 'The last potassium feed in the log was ' + daysAgo(fed.k.days) + '.' : 'There is no potassium feed in the log for this tunnel.';
+  const repeat = stories.some((s) => s.state === 'low' && s.was === 'low'), wet = stories.some((s) => s.last && s.last.wet === 'Soggy');
+  if (state === 'skip') add('Read it again when the soil is moist', wet ? 'Soggy soil reads wrong. Let it drain first.' : 'Dry soil reads low whatever is in it. Water, wait 15 minutes, then read.');
+  if (high) {
+    if (fed.dress && fed.dress.days <= 28) add('Hold the next feed', 'The reading is above normal and a side dressing went on ' + daysAgo(fed.dress.days) + ', which is the likely cause. Check again in a week.', 1);
+    else if (fed.soil && fed.soil.days <= 3) add('Check again in 4 or 5 days', 'It was fed ' + daysAgo(fed.soil.days) + ', so some of this may be that feed. Change nothing yet.');
+    else add('Hold the next feed', 'Salts are building up' + (fed.soil ? ', and the last feed was ' + daysAgo(fed.soil.days) : '') + '. Check the drippers are all running. If the bed drains well, one longer plain watering will move some down.', 1);
+  }
+  if (state === 'low') {
+    if (nDue && !soft) add('Run Nutri-Sea now', 'The reading is below normal. ' + nSaid, 1);
+    if (kDue) add('Run Supa K' + (nDue && !soft ? ' on another day this week' : ' now'), kSaid, 1);
+    if (!nDue && !kDue) {
+      if (repeat) add('Bring the next feed forward and take a leaf test', 'It has been low two checks running, even though it was fed ' + daysAgo(fed.soil.days) + '.', 1);
+      else add('Check the watering before adding more', 'It was fed ' + daysAgo(fed.soil.days) + ' and still reads low. Either the crop is using it fast or water is washing it past the roots. Check again in a week.');
+    }
+  }
+  if (state === 'spot') { const n = stories.findIndex((s) => s.state === 'low' || s.state === 'high'); add('Look at the dripper by flag ' + (n + 1), 'Only that flag is ' + stories[n].state + ', so it is more likely a blocked or leaking dripper than the feed.'); }
+  if (has('edge')) {
+    if (high) add('Treat the burnt edges as salt first', 'Too much salt burns leaf edges just like a potassium shortage. Get the reading down before adding potassium.', 1);
+    else if (kDue) add('Run Supa K now', 'Yellow edges on old leaves point to potassium. ' + kSaid, 1);
+    else add('Put potassium on the leaf and take a leaf test', 'Supa K went on ' + daysAgo(fed.k.days) + ', so the roots may not be taking it up. The high magnesium in your soil does that. Use the K-Rich rate in Rates.', 1);
+  }
+  if (has('newveins')) {
+    if (!fed.mnLeaf || fed.mnLeaf.days >= 14) add('Spray manganese on the leaf', 'Your soil pH locks it up, so the leaf is the way in. ' + (fed.mnLeaf ? 'The last leaf spray was ' + daysAgo(fed.mnLeaf.days) + '. ' : fed.mn ? 'The dose through the drip ' + daysAgo(fed.mn.days) + ' may not have reached the plant. ' : 'None is in the log here. ') + 'Use the rate in Rates, on its own from calcium. ACO wants a documented need, so back it with a leaf test.', 1);
+    else add('Give the manganese time', 'It was sprayed ' + daysAgo(fed.mnLeaf.days) + '. If the newest leaves are still yellow in a week, take a leaf test, because iron looks much the same.');
+  }
+  if (has('oldveins')) add('Take a leaf test before treating it', "It looks like a magnesium shortage, but your soil already has too much. Don't use Epsom salts. Check the roots and look for mites under the leaves.");
+  if (has('pale')) {
+    if (wet) add('Check the drainage and the roots', 'Roots in soggy soil stop feeding, and more feed will not fix that.', 1);
+    else if (nDue && !high && !soft) add('Run Nutri-Sea now', 'Pale all over points to nitrogen. ' + nSaid, 1);
+    else add('Dig up one plant and look at the roots', high ? 'The soil has plenty in it, so the roots may not be working.' : nSaid + ' If the roots are white and healthy, take a leaf test.');
+  }
+  if (has('ber')) add('Even out the watering', 'Your soil has plenty of calcium, but it only gets to the fruit with steady water. Keep the pulses regular, with no dry spells.', 1);
+  if (soft) add('Leave Nutri-Sea out of the next run', 'Dark, soft growth with few fruit means too much nitrogen, and aphids love it.', 1);
+  if (has('wilt')) add('Check drippers and roots in the bad patch', 'Patches are usually water or root trouble, not a shortage across the tunnel.', 1);
+  if (state === 'learning') { const left = LEARN - Math.min(...stories.map((s) => s.learnt)); if (left > 0) add('Keep feeding as planned', left + (left === 1 ? ' more check' : ' more checks') + ' and it will know what normal is at every flag.'); }
+  if (state === 'ok' && !signs.length) add('Keep to the feed plan', 'All readings are in their normal range.');
+  return out;
+}
+const feedDue = (f, every) => !f ? 'none in the log' : daysAgo(f.days) + (f.days >= every ? ', due now' : ', due in ' + (every - f.days) + (every - f.days === 1 ? ' day' : ' days'));
+const TONE = { none: ['Not checked', 'var(--ink-2)', 'var(--paper-3)'], skip: ['Read again', 'var(--amber)', 'var(--amber-tint)'], learning: ['Learning', 'var(--steel)', 'var(--steel-tint)'], ok: ['Normal', 'var(--ok)', 'var(--ok-tint)'], low: ['Low', 'var(--amber)', 'var(--amber-tint)'], high: ['High', 'var(--clay)', 'var(--clay-tint)'], spot: ['One spot off', 'var(--amber)', 'var(--amber-tint)'] };
+const toneTag = (s) => ({ display: 'inline-block', flex: 'none', padding: '2px 10px', borderRadius: '6px', fontSize: '16px', fontWeight: 500, color: TONE[s][1], background: TONE[s][2] });
+const freshSoil = () => ({ flags: [0, 1, 2].map(() => ({ p: ['', '', ''], wet: 'Moist' })), signs: [] });
+const pokeMean = (p) => { const l = p.map((v) => parseFloat(v)).filter((v) => isFinite(v) && v >= 0); return l.length ? l.reduce((a, b) => a + b, 0) / l.length : null; };
+const soilKept = () => stored(SPOTS_KEY, {});
+const soilChecks = () => { const mine = stored(SOIL_KEY, []), ids = new Set(mine.map((c) => c.id)); return [...(FARM.soil || []).filter((c) => !ids.has(c.id)), ...mine].sort((a, b) => a.date.localeCompare(b.date) || (a.at || 0) - (b.at || 0)); };
+const keepSpots = (block, x) => { const all = soilKept(); all[block] = { ...all[block], ...x }; store(SPOTS_KEY, all); soilSend('soil_spots', { id: block, Spots: all[block].spots || null, Crop: all[block].crop || null, 'Start from': all[block].from || null }); };
+const soilSend = (table, row) => { store(SOIL_OUT_KEY, [...stored(SOIL_OUT_KEY, []).filter((e) => e.table !== table || e.row.id !== row.id), { table, row }]); flushSoil(); };
+let sendingSoil = null;
+const flushSoil = () => sendingSoil || (sendingSoil = (async () => {
+  for (let e; (e = stored(SOIL_OUT_KEY, [])[0]); ) {
+    await rest(e.table + '?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(e.row) });
+    store(SOIL_OUT_KEY, stored(SOIL_OUT_KEY, []).filter((x) => JSON.stringify(x) !== JSON.stringify(e)));
+  }
+})().catch(trouble).finally(() => { sendingSoil = null; draw(); }));
+// Everything the Soil tab shows.
+function soilVals(app, wide) {
+  const s = app.state, set = (x) => app.setState(x), act = (x) => () => set(x), today = todayISO(), kept = soilKept(), checks = soilChecks(), feeds = [...FARM.records.filter((r) => r.date).map((r) => ({ date: r.date, where: r.where, via: r.kind === 'Fertigation' ? 'drip' : 'leaf', items: r.items.map((i) => i[0]) })), ...(FARM.dressings || [])];
+  const about = (block) => {
+    const beds = (BLOCKS.find(([n]) => n === block) || [0, []])[1], len = beds.length ? Math.round(AREA[beds[1] || beds[0]] / 0.75) : 20, k = kept[block] || {}, spots = soilSpots(block, len, k);
+    const planted = spots.map((p) => CROP_OF[block + '-' + p.bed]).find(Boolean), crop = planted || k.crop || '';
+    const mine = checks.filter((c) => c.block === block && c.crop === crop && (!k.from || c.date >= k.from)), stories = spots.map((p, n) => flagStory(mine, n, p)), last = mine[mine.length - 1], state = tunnelState(stories), fed = lastFeeds(feeds, block, today);
+    return { block, n: 'Greenhouse ' + block.slice(3), len, spots, planted, crop, mine, stories, last, state, fed, steps: last ? nextSteps(state, stories, last.signs || [], fed) : [] };
+  };
+  const tunnels = TUNNELS.map(about), cur = tunnels.find((t) => t.block === s.soilBlock) || (wide ? tunnels[0] : null), mode = cur ? s.soilMode || '' : '';
+  const draft = s.soilDraft || freshSoil(), at = Math.min(s.soilAt || 0, 3), segOf = (n, on, pick) => ({ n, on, pick, cls: on ? 'sl-pick on' : 'sl-pick' });
+  const map = (t, only) => ({
+    beds: [1, 2, 3, 4, 5, 6].map((n) => ({ n })), marks: Array.from({ length: Math.floor(t.len / 5) + 1 }, (_, i) => ({ t: i * 5 + ' m', style: { top: i * 5 / t.len * 100 + '%' } })),
+    flags: t.spots.map((p, i) => ({ n: i + 1, style: { left: (p.bed - 0.5) / 6 * 100 + '%', top: p.m / t.len * 100 + '%', opacity: only == null || only === i ? 1 : 0.35, background: only != null ? 'var(--steel)' : t.last ? TONE[t.stories[i].state][1] : 'var(--steel)' } }))
+  });
+  const where = (p) => 'Bed ' + p.bed + ', ' + p.m + ' m from the water end';
+  const list = tunnels.map((t) => ({ n: t.n, crop: t.crop || 'No crop set', tag: TONE[t.state][0], tagStyle: toneTag(t.state), when: !t.last ? 'No checks yet' : 'Checked ' + daysAgo(daysTo(today, t.last.date)) + (daysTo(today, t.last.date) >= CHECK_EVERY ? ', due again' : ''), step: t.steps.length ? t.steps[0].t : '', cls: cur === t ? 'sl-row on' : 'sl-row', open: act({ soilBlock: t.block, soilMode: '', soilAsk: false }) }));
+  const v = { isSoil: true, soilHome: wide || !cur, soilOpen: !!cur, soilCls: wide ? 'sl sl-wide' : 'sl', soilList: list, canBack: !wide && !!cur, title: cur && !wide ? cur.n : 'Soil checks', sub: '', hasFoot: false, hasTabs: !wide && !cur, back: act(mode === 'check' && at > 0 ? { soilAt: at - 1 } : mode ? { soilMode: '' } : { soilBlock: null }) };
+  if (!cur) return v;
+  const f = cur.fed, setSpot = (i, x) => { const spots = cur.spots.map((p, n) => n === i ? { ...p, ...x } : p); keepSpots(cur.block, { spots }); draw(); };
+  const seen = (cur.last && cur.last.signs || []).map((k) => (SIGNS.find((x) => x[0] === k) || [])[1]).filter(Boolean);
+  Object.assign(v, {
+    tName: cur.n, tCrop: cur.crop || 'No crop set', tMap: map(cur, mode === 'check' && at < 3 ? at : null), mainView: !mode, flagView: mode === 'flags', checkView: mode === 'check', tTag: TONE[cur.state][0], tTagStyle: toneTag(cur.state),
+    askCrop: !cur.planted && !cur.crop, changeCrop: !cur.planted && !!cur.crop, cropPicks: SOIL_CROPS.map((n) => segOf(n, cur.crop === n, () => { keepSpots(cur.block, { crop: n }); draw(); })), canCheck: !!cur.crop && cur.crop !== 'Nothing', idle: !cur.crop || cur.crop === 'Nothing',
+    startCheck: act({ soilMode: 'check', soilAt: 0, soilDraft: freshSoil() }), openFlags: act({ soilMode: 'flags' }), closeFlags: act({ soilMode: '' }),
+    hasLast: !!cur.last, lastWhen: cur.last ? 'Checked ' + daysAgo(daysTo(today, cur.last.date)) + (cur.last.by ? ' by ' + cur.last.by : '') : '', steps: cur.steps.map((x) => ({ ...x, cls: x.bad ? 'sl-step go' : 'sl-step' })), hasSeen: seen.length > 0, seen: 'Seen on the plants: ' + seen.join('. ').toLowerCase() + '.',
+    flags: cur.stories.map((q, i) => {
+      const top = Math.max(q.hi || 0, ...q.all.map((r) => r.ec), 0.5) * 1.15, recent = q.all.slice(-8);
+      return { n: i + 1, where: where(cur.spots[i]), ec: q.last ? ec2(q.last.ec) : 'No reading', tag: TONE[q.state][0], tagStyle: toneTag(q.state), expect: q.normal ? 'Expected ' + ec2(q.lo) + ' to ' + ec2(q.hi) : 'Learning normal, ' + q.learnt + ' of ' + LEARN + ' readings', note: q.state === 'skip' ? 'Soil was ' + q.last.wet.toLowerCase() + ', so it is not compared.' : q.last && q.last.wet === 'Moist' && q.last.ec > SALTY ? 'High for any vegetable. Confirm with a lab test.' : q.last && q.last.wet === 'Moist' && q.last.ec < FAINT ? 'Very low. Push the probe right in and read again.' : '',
+        hasLine: recent.length > 1, band: q.normal ? { bottom: q.lo / top * 100 + '%', height: (q.hi - q.lo) / top * 100 + '%' } : { display: 'none' }, dots: recent.map((r, x) => ({ title: r.date + ': ' + ec2(r.ec), style: { left: (recent.length === 1 ? 50 : x / (recent.length - 1) * 94 + 3) + '%', bottom: r.ec / top * 100 + '%', background: r.wet !== 'Moist' ? 'var(--ink-3)' : 'var(--steel)' } })) };
+    }),
+    feedN: feedDue(f.n, N_EVERY), feedK: feedDue(f.k, K_EVERY), feedMn: f.mn ? daysAgo(f.mn.days) + (f.mn.via === 'leaf' ? ', on the leaf' : ', through the drip') : 'none in the log', hasFeeds: f.here.length > 0, feeds: f.here.slice(0, 5).map((x) => ({ d: day(x.date).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' }), t: x.items.join(' + '), via: { drip: 'Drip', leaf: 'Leaf', dressing: 'Side dressing' }[x.via] })),
+    resetText: s.soilAsk ? 'Tap again to start again from today' : 'New crop, learn normal again', reset: () => { if (!s.soilAsk) return set({ soilAsk: true }); keepSpots(cur.block, { from: today }); set({ soilAsk: false }); }, canReset: cur.mine.length > 0,
+    spotEdit: cur.spots.map((p, i) => ({ n: i + 1, where: where(p), bed: 'Bed ' + p.bed, m: p.m + ' m', bedDown: () => setSpot(i, { bed: Math.max(1, p.bed - 1) }), bedUp: () => setSpot(i, { bed: Math.min(6, p.bed + 1) }), mDown: () => setSpot(i, { m: Math.max(1, p.m - 1) }), mUp: () => setSpot(i, { m: Math.min(cur.len - 1, p.m + 1) }) })),
+    creek: cur.block === 'GH-5'
+  });
+  if (mode !== 'check') return v;
+  const setFlag = (x) => set({ soilDraft: { ...draft, flags: draft.flags.map((g, i) => i === at ? { ...g, ...x } : g) } }), g = draft.flags[Math.min(at, 2)], mean = pokeMean(g.p), any = draft.flags.some((x) => pokeMean(x.p) != null), over = g.p.some((x) => parseFloat(x) > 4), q = cur.stories[Math.min(at, 2)];
+  const save = () => {
+    const row = { id: crypto.randomUUID(), at: Date.now(), date: today, block: cur.block, crop: cur.crop, by: localStorage.getItem(BY_KEY) || '', signs: draft.signs, flags: draft.flags.map((x, i) => ({ ...cur.spots[i], ec: pokeMean(x.p) == null ? null : Math.round(pokeMean(x.p) * 100) / 100, pokes: x.p.map(parseFloat).filter(isFinite), wet: x.wet })) };
+    if (!store(SOIL_KEY, [...stored(SOIL_KEY, []), row])) { STATUS.problem = "This device couldn't store the check. Free up some space and press Save again."; draw(); return; }
+    soilSend('soil_checks', { id: row.id, Date: row.date, Block: row.block, Crop: row.crop, 'Checked by': row.by || null, Signs: row.signs, Flags: row.flags });
+    set({ soilMode: '', soilAt: 0, soilDraft: null });
+  };
+  return Object.assign(v, {
+    onFlag: at < 3, onSigns: at === 3, stepText: at < 3 ? 'Flag ' + (at + 1) + ' of 3' : 'Look at the plants', flagWhere: at < 3 ? where(cur.spots[at]) : '', expectText: at < 3 ? q.normal ? 'Expected ' + ec2(q.lo) + ' to ' + ec2(q.hi) : 'Still learning what is normal here' : '',
+    pokes: g.p.map((x, i) => ({ id: 'poke-' + at + '-' + i, label: 'Reading ' + (i + 1), v: x, type: (e) => setFlag({ p: g.p.map((y, j) => j === i ? e.target.value.replace(',', '.') : y) }) })), meanText: over ? 'The meter only goes to 4.00. If it shows 850 in µS, type 0.85.' : mean == null ? 'One reading is enough. Two or three around the flag is better.' : 'Average ' + ec2(mean) + ' mS/cm',
+    wets: ['Dry', 'Moist', 'Soggy'].map((n) => segOf(n, g.wet === n, () => setFlag({ wet: n }))), signs: SIGNS.map(([k, n]) => segOf(n, draft.signs.includes(k), () => set({ soilDraft: { ...draft, signs: draft.signs.includes(k) ? draft.signs.filter((x) => x !== k) : [...draft.signs, k] } }))),
+    checkNext: () => { if (over) return; if (at < 3) set({ soilAt: at + 1 }); else if (any) save(); }, checkText: at < 2 ? (mean == null ? 'Skip this flag' : 'Next flag') : at === 2 ? 'Next: the plants' : any ? 'Save check' : 'No readings to save', checkOff: String(over || (at === 3 && !any))
+  });
 }
 
 /* ---------- Drawing ---------- */
@@ -968,6 +1235,11 @@ function setFarm(d) {
   const productName = Object.fromEntries(d.products.map((p) => [p.id, p.Name])), byApp = {};
   d.items.forEach((i) => { const a = (i[F.sai_app] || [])[0]; (byApp[a] ||= []).push(i); });
   FARM.records = d.apps.filter((a) => a.Status !== 'Planned' && a.Date).map((a) => recordFrom(a, (byApp[a.id] || []).sort((x, y) => (x.Order || 0) - (y.Order || 0)).map((i) => ({ n: productName[(i.Product || [])[0]] || 'Unknown product', rate: i.Rate, unit: i.Unit, used: i['Amount used'] })), false));
+  FARM.dressings = (d.ferts || []).filter((f) => f.Status !== 'Planned' && f.Date).map((f) => ({ date: f.Date, where: [...new Set((f.Beds || []).map((id) => BLOCK_OF[bedName[id]]).filter(Boolean))], via: f.Method === 'Fertigation' ? 'drip' : 'dressing', items: (d.fertItems || []).filter((i) => (i.Application || []).includes(f.id)).map((i) => i.Product) }));
+  FARM.soil = (d.soil || []).map((c) => ({ id: c.id, date: c.Date, block: c.Block, crop: c.Crop, by: c['Checked by'] || '', signs: c.Signs || [], flags: c.Flags || [] }));
+  const waitingSpots = stored(SOIL_OUT_KEY, []).filter((e) => e.table === 'soil_spots').map((e) => e.row.id), spots = soilKept();
+  (d.spots || []).filter((p) => !waitingSpots.includes(p.id)).forEach((p) => { spots[p.id] = { spots: p.Spots || undefined, crop: p.Crop || undefined, from: p['Start from'] || undefined }; });
+  store(SPOTS_KEY, spots);
   FARM.at = d.at;
   const st = app.state, sel = st.sel.filter((b) => BED_ID[b]);
   app.state = { ...st, sel, block: BLOCKS.some(([n]) => n === st.block) ? st.block : null, items: st.items.filter((i) => PROD[i.n]), sprayer: SPRAYERS[st.sprayer] ? st.sprayer : FARM.sprayer };
@@ -993,9 +1265,9 @@ function recordFrom(a, items, pending) {
 }
 let loading = null, loadedAt = 0;
 const load = () => loading || (loading = (async () => {
-  const [beds, crops, plantings, products, settings, zones, apps, items] = await Promise.all([rows('beds'), rows('crops'), rows('plantings', '&Status=in.("In ground","Harvesting")'), rows('spray_products'), rows('farm_settings'), rows('spray_zones'), rows('spray_applications'), rows('spray_application_items')]);
+  const [beds, crops, plantings, products, settings, zones, apps, items, ferts, fertItems, soil, spots] = await Promise.all([rows('beds'), rows('crops'), rows('plantings', '&Status=in.("In ground","Harvesting")'), rows('spray_products'), rows('farm_settings'), rows('spray_zones'), rows('spray_applications'), rows('spray_application_items'), ...['fert_applications', 'fert_application_items', 'soil_checks', 'soil_spots'].map((t) => rows(t).catch((e) => { if (e instanceof Refused) return []; throw e; }))]);
   if (!beds.length) throw new Refused('The planner sent back no beds.');
-  const d = { at: Date.now(), beds, crops, plantings, products, settings, zones, apps, items };
+  const d = { at: Date.now(), beds, crops, plantings, products, settings, zones, apps, items, ferts, fertItems, soil, spots };
   store(FARM_KEY, d); setFarm(d); loadedAt = Date.now(); STATUS.offline = false; if (!outbox().length) STATUS.problem = '';
 })().catch(trouble).finally(() => { loading = null; draw(); }));
 function trouble(e) {
@@ -1040,7 +1312,7 @@ const flush = () => flushing || (flushing = (async () => {
 /* ---------- Start ---------- */
 const gateForm = document.getElementById('gate'), gateMsg = document.getElementById('gate-msg');
 function gate(msg) { gateForm.hidden = false; ROOT.hidden = true; gateMsg.textContent = msg; }
-const sync = async () => { await flush(); await load(); };
+const sync = async () => { await flush(); if (stored(SOIL_OUT_KEY, []).length) await flushSoil(); await load(); };
 gateForm.onsubmit = async (e) => {
   e.preventDefault();
   const field = document.getElementById('gate-pass');
@@ -1065,7 +1337,11 @@ window.addEventListener('mouseup', () => { drag = null; });
 document.addEventListener('focusout', () => setTimeout(draw)); // tidies a box left half typed
 window.addEventListener('storage', (e) => { if (e.key === 'roseberry_theme') theme(); if (e.key === OUTBOX_KEY) draw(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && session().access_token && (outbox().length || Date.now() - loadedAt > 60000)) sync(); });
-setInterval(() => { if (outbox().length && session().access_token) flush(); }, 60000);
+setInterval(() => {
+  if (!session().access_token) return;
+  if (outbox().length) flush();
+  if (stored(SOIL_OUT_KEY, []).length) flushSoil().then(() => { if (!stored(SOIL_OUT_KEY, []).length) load(); });
+}, 60000);
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch((e) => console.error(e)));
 </script>
 </body>
