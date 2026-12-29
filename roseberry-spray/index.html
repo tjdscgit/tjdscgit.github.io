@@ -99,6 +99,54 @@ select.in { cursor: pointer; }
 .save { flex: none; height: 42px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--ok); color: var(--ok-ink); font: 650 17px var(--sans); cursor: pointer; }
 .save:hover { filter: brightness(1.08); }
 .save[aria-disabled="true"] { background: var(--line); color: var(--ink-2); cursor: default; filter: none; }
+/* Nutrient bars, the fertiliser rows and the crop feed view */
+.nu-bar { display: block; position: relative; height: 10px; border-radius: 5px; background: var(--paper-3); overflow: hidden; }
+.nu-bar i { position: absolute; top: 0; bottom: 0; background: var(--steel); }
+.nu-bar i + i { opacity: .45; }
+.nu-bar i:first-child { left: 0; }
+.nu { display: grid; grid-template-columns: 100px 118px minmax(0, 1fr) 130px; gap: 0 14px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.nu.head { padding: 0 0 5px; border: 0; color: var(--ink-2); font-size: 15px; }
+.nu b, .nu-p b, .ft b { font-weight: 650; }
+.nu .r { text-align: right; }
+.nu-p { padding: 9px 0 11px; border-bottom: 1px solid var(--line); }
+.nu-p > div { display: flex; justify-content: space-between; gap: 10px; }
+.nu-p .nu-bar { margin-top: 6px; }
+.ft { display: grid; grid-template-columns: minmax(0, 1fr) 146px 118px 70px 30px; gap: 0 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+.ft.head { padding: 0 0 5px; border: 0; color: var(--ink-2); font-size: 15px; }
+.ft .r { text-align: right; }
+.ft .more { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding-top: 6px; font-size: 15px; color: var(--ink-2); }
+.dim { color: var(--ink-2); }
+.cf { max-width: 1500px; display: grid; grid-template-columns: 240px minmax(0, 1.5fr) minmax(0, 1fr); border-top: 1px solid var(--line); margin-top: 16px; }
+.cf > div + div { border-left: 1px solid var(--line); }
+.cf-main, .cf-side { padding: 22px 28px 32px; }
+.cf h2, .cf-phone h2 { margin: 0; font: 650 24px/1.2 var(--serif); }
+.cf h3, .cf-phone h3 { margin: 22px 0 4px; font: 650 18px/1.25 var(--serif); }
+.cf-pick { display: block; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: 400 16px/1.4 var(--sans); text-align: left; cursor: pointer; }
+.cf-pick b { display: block; font: 650 18px/1.3 var(--serif); }
+.cf-pick.on { background: var(--steel-tint); }
+@media (hover: hover) { .cf-pick:hover { background: var(--steel-tint); } button.cf-row:hover { background: var(--paper-2); } }
+.cf-row { display: grid; grid-template-columns: 100px 128px minmax(0, 1fr) 62px 116px; gap: 0 14px; align-items: center; width: 100%; box-sizing: border-box; padding: 13px 10px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); font: 400 16px/1.4 var(--sans); text-align: left; }
+button.cf-row { cursor: pointer; }
+.cf-row.on { background: var(--paper-2); }
+.cf-row b { font-weight: 650; white-space: nowrap; }
+.cf-row .r { text-align: right; }
+.cf-row.head { padding: 12px 10px 5px; border: 0; color: var(--ink-2); font-size: 15px; }
+.cf-feed { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line); }
+.cf-feed b { font-weight: 650; }
+.cf-tip { margin-top: 10px; padding: 14px 16px; border-radius: 12px; background: var(--paper-2); }
+.cf-tip > b { display: block; font-size: 18px; line-height: 1.25; font-weight: 650; }
+.cf-tip > div { margin-top: 4px; }
+.cf-try { margin-top: 10px; min-height: 44px; padding: 0 18px; border: 1px solid var(--ok); border-radius: 12px; background: var(--ok); color: var(--ok-ink); font: 650 16px var(--sans); cursor: pointer; }
+.cf-try.on { background: transparent; color: var(--ink); }
+.cf-kg { display: flex; align-items: center; gap: 10px; max-width: 440px; padding: 16px 0; border-top: 1px solid var(--line); }
+.cf-kg > span { flex: 1; } .cf-kg b { font-weight: 650; }
+.cf-kg button { width: 44px; height: 44px; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; color: var(--ink); font: 500 22px var(--sans); cursor: pointer; }
+.cf-chart { display: block; width: 100%; height: 210px; border-bottom: 1px solid var(--line-2); }
+.cf-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 360px; margin: 14px 0 0; }
+.cf-tabs .sl-pick { min-height: 44px; }
+.cf-key { display: flex; gap: 20px; margin: 16px 0 8px; } .cf-key span { display: flex; align-items: center; gap: 8px; }
+.cf-key i { width: 16px; height: 12px; border-radius: 3px; background: var(--ok); opacity: .4; } .cf-key i.line-key { height: 3px; background: var(--steel); opacity: 1; }
+.cf-ends { display: flex; justify-content: space-between; margin-top: 6px; }
 /* Soil checks */
 .sl { flex: 1; min-height: 0; display: flex; flex-direction: column; font-size: 17px; }
 .sl-wide { display: grid; grid-template-columns: 400px minmax(0, 720px); }
@@ -190,8 +238,9 @@ p.sl-dim { margin: 6px 0 0; }
 <div class="line" style="padding: 0 0 14px"><span class="segs"><sc-for list="{{ jobs }}" as="j"><button class="{{ j.cls }}" onClick="{{ j.pick }}" aria-pressed="{{ j.on }}">{{ j.n }}</button></sc-for></span></div>
 <div class="fields">
 <label><span>Date</span><input class="in" id="spray-date" type="date" max="{{ today }}" value="{{ date }}" onChange="{{ setDate }}" style="width: 150px"></label>
-<label><span>Sprayed by</span><input class="in" id="spray-by" type="text" autocomplete="off" value="{{ by }}" onChange="{{ setBy }}" style="width: 130px"></label>
-<label><span>What for</span><select class="in" id="spray-why" options="{{ whyOptions }}" value="{{ whyValue }}" onChange="{{ setWhy }}" style="width: 140px"></select></label>
+<label><span>{{ byLabel }}</span><input class="in" id="spray-by" type="text" autocomplete="off" value="{{ by }}" onChange="{{ setBy }}" style="width: 130px"></label>
+<sc-if value="{{ notFert }}"><label><span>What for</span><select class="in" id="spray-why" options="{{ whyOptions }}" value="{{ whyValue }}" onChange="{{ setWhy }}" style="width: 140px"></select></label></sc-if>
+<sc-if value="{{ fertDesk }}"><div class="field"><span class="hint">What for</span><span class="segs"><sc-for list="{{ hows }}" as="h"><button class="{{ h.cls }}" style="height: 36px" onClick="{{ h.pick }}" aria-pressed="{{ h.on }}">{{ h.n }}</button></sc-for></span></div></sc-if>
 <sc-if value="{{ notBait }}">
 <label><span>Sprayer</span><select class="in" id="spray-sprayer" options="{{ sprayerOptions }}" value="{{ sprayer }}" onChange="{{ setSprayer }}" style="width: 150px"></select></label>
 <label><span>Tanks used</span><input class="in" id="spray-tanks" type="text" inputmode="decimal" autocomplete="off" value="{{ tanksTyped }}" onChange="{{ typeTanks }}" style="width: 84px"></label>
@@ -213,6 +262,21 @@ p.sl-dim { margin: 6px 0 0; }
 <sc-for list="{{ warnings }}" as="c"><div class="say bad">{{ c.t }}</div></sc-for>
 <sc-for list="{{ oks }}" as="c"><div class="say ok">{{ c.t }}</div></sc-for>
 <sc-if value="{{ mixNote }}"><div class="hint" style="margin-top: 8px">{{ mixNote }}</div></sc-if>
+</sc-if>
+<sc-if value="{{ showFoods }}"><h2>Nutrients in this spray</h2><div class="hint" style="margin-bottom: 10px">{{ foodNote }}</div>
+<sc-if value="{{ foodHead }}"><div class="nu head"><span>Nutrient</span><span>Amount</span><span style="grid-column: span 2">{{ foodHead }}</span></div></sc-if>
+<sc-for list="{{ foods }}" as="f"><div class="nu"><b>{{ f.n }}</b><span>{{ f.amount }}</span><sc-if value="{{ f.known }}"><span class="nu-bar"><i style="{{ f.solid }}"></i><i style="{{ f.range }}"></i></span><b class="r">{{ f.share }}</b></sc-if></div></sc-for></sc-if>
+<sc-if value="{{ fertDesk }}">
+<div class="line" style="margin-top: 16px; padding-bottom: 10px"><h2 style="margin: 0">What went on</h2><label class="hint" style="display: flex; align-items: center; gap: 8px">Start from <select class="in" id="fert-start" options="{{ startOptions }}" value="{{ startValue }}" onChange="{{ setStart }}" style="width: 220px"></select></label></div>
+<sc-if value="{{ hasFerts }}"><div class="ft head"><span>Product</span><span>Each bed</span><span>Last time</span><span class="r">Total</span><span></span></div></sc-if>
+<sc-for list="{{ ferts }}" as="i"><div class="ft" data-key="{{ i.key }}"><b>{{ i.n }}</b><span style="display: flex; gap: 6px"><input class="in" id="{{ i.id }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ i.aria }}" value="{{ i.v }}" onChange="{{ i.type }}" style="width: 76px; text-align: right"><select class="in" aria-label="{{ i.uAria }}" options="{{ i.units }}" value="{{ i.u }}" onChange="{{ i.unit }}" style="width: 64px; padding: 0 6px"></select></span><span class="dim">{{ i.last }}</span><b class="r">{{ i.total }}</b><button class="x" onClick="{{ i.drop }}" aria-label="{{ i.xAria }}" title="{{ i.xAria }}">✕</button><sc-if value="{{ i.litres }}"><label class="more">1 L weighs <input class="in" id="{{ i.wid }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ i.wAria }}" value="{{ i.w }}" onChange="{{ i.setW }}" style="width: 64px; height: 32px; text-align: right"> kg. {{ i.worked }}</label></sc-if></div></sc-for>
+<div class="line" style="border-top: 1px solid var(--line); padding-top: 10px; justify-content: flex-start"><select class="in" id="fert-add" aria-label="Add a product" options="{{ dryOptions }}" value="" onChange="{{ addDry }}" style="width: 220px; flex: none"></select><sc-if value="{{ otherOpen }}"><input class="in" id="fert-other" type="text" autocomplete="off" aria-label="Name of the product" placeholder="Name of the product" value="{{ otherName }}" onChange="{{ typeOther }}" style="width: 220px"><button class="link" onClick="{{ addOther }}">Add it</button></sc-if></div>
+<sc-if value="{{ fertHint }}"><div class="hint" style="margin-top: 6px">{{ fertHint }}</div></sc-if>
+<sc-if value="{{ boronNote }}"><div class="say bad">{{ boronNote }}</div></sc-if>
+<sc-if value="{{ hasGives }}"><h2>Nutrients in this</h2><div class="hint" style="margin-bottom: 10px">{{ givesNote }}</div>
+<sc-if value="{{ givesHead }}"><div class="nu head"><span>Nutrient</span><span>Amount</span><span style="grid-column: span 2">{{ givesHead }}</span></div></sc-if>
+<sc-for list="{{ gives }}" as="f"><div class="nu"><b>{{ f.n }}</b><span>{{ f.amount }}</span><sc-if value="{{ f.known }}"><span class="nu-bar"><i style="{{ f.solid }}"></i><i style="{{ f.range }}"></i></span><b class="r">{{ f.share }}</b></sc-if></div></sc-for></sc-if>
+<sc-for list="{{ fertNotes }}" as="t"><div class="hint" style="margin-top: 8px">{{ t.t }}</div></sc-for>
 </sc-if>
 <sc-if value="{{ isBaitDesk }}">
 <h2>{{ baitHead }}</h2>
@@ -289,6 +353,8 @@ p.sl-dim { margin: 6px 0 0; }
 <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 6px"><input id="mix-name" type="text" value="{{ newName }}" onChange="{{ typeName }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans)"><button onClick="{{ saveMix }}" style="{{ saveMixStyle }}">{{ saveNameText }}</button></div>
 <div style="margin-top: 6px; font-size: 16px; color: var(--ink-2)">{{ nameHint }}</div></sc-if>
 </sc-if>
+<sc-if value="{{ showFoods }}"><h2 style="margin: 24px 0 4px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Nutrients in this spray</h2><div style="font-size: 16px; color: var(--ink-2)">{{ foodNote }}</div>
+<sc-for list="{{ foods }}" as="f"><div class="nu-p"><div><span><b>{{ f.n }}</b>, {{ f.amount }}</span><b>{{ f.share }}</b></div><sc-if value="{{ f.known }}"><span class="nu-bar"><i style="{{ f.solid }}"></i><i style="{{ f.range }}"></i></span></sc-if></div></sc-for></sc-if>
 </div>
 </sc-if>
 
@@ -314,10 +380,30 @@ p.sl-dim { margin: 6px 0 0; }
 </div>
 </sc-if>
 
+<sc-if value="{{ fertPhone }}">
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 20px">
+<div class="sl-picks" style="margin: 0"><sc-for list="{{ howsPhone }}" as="h"><button class="{{ h.cls }}" onClick="{{ h.pick }}" aria-pressed="{{ h.on }}">{{ h.n }}</button></sc-for></div>
+<label><span style="display: block; margin: 18px 0 6px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Start from</span><select id="fert-start" options="{{ startOptions }}" value="{{ startValue }}" onChange="{{ setStart }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 100%"></select></label>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px"><h2 style="margin: 0; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Products</h2><span style="font-size: 16px; color: var(--ink-2)">Each bed</span></div>
+<sc-for list="{{ ferts }}" as="i"><div data-key="{{ i.key }}" style="border-bottom: 1px solid var(--line)"><button onClick="{{ i.toggle }}" aria-expanded="{{ i.open }}" style="width: 100%; min-height: 54px; padding: 9px 0; border: 0; background: transparent; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; font: 650 18px/1.3 var(--sans); cursor: pointer"><span>{{ i.n }}</span><span style="flex: none">{{ i.each }}</span></button>
+<sc-if value="{{ i.open }}"><div style="padding: 0 0 14px"><div style="display: flex; align-items: center; gap: 8px"><button onClick="{{ i.less }}" aria-label="{{ i.lessL }}" style="width: 48px; height: 48px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-size: 24px; cursor: pointer; flex: none">−</button><input id="{{ i.id }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ i.aria }}" value="{{ i.v }}" onChange="{{ i.type }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 84px; text-align: center"><button onClick="{{ i.more }}" aria-label="{{ i.moreL }}" style="width: 48px; height: 48px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-size: 24px; cursor: pointer; flex: none">+</button><select aria-label="{{ i.uAria }}" options="{{ i.units }}" value="{{ i.u }}" onChange="{{ i.unit }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 76px"></select></div>
+<sc-if value="{{ i.litres }}"><label style="display: flex; align-items: center; gap: 8px; margin-top: 10px">1 L weighs <input id="{{ i.wid }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ i.wAria }}" value="{{ i.w }}" onChange="{{ i.setW }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 84px; text-align: center"> kg</label><div style="margin-top: 4px; font-size: 16px; color: var(--ink-2)">{{ i.worked }}</div></sc-if>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 6px"><span style="font-size: 16px; color: var(--ink-2)">{{ i.lastLine }}</span><button onClick="{{ i.drop }}" aria-label="{{ i.xAria }}" style="min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--clay); font: 500 17px var(--sans); cursor: pointer">Remove</button></div></div></sc-if></div></sc-for>
+<sc-if value="{{ fertHint }}"><div style="margin-top: 8px; font-size: 16px; color: var(--ink-2)">{{ fertHint }}</div></sc-if>
+<select id="fert-add" aria-label="Add a product" options="{{ dryOptions }}" value="" onChange="{{ addDry }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 100%; margin-top: 12px"></select>
+<sc-if value="{{ otherOpen }}"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 8px"><input id="fert-other" type="text" autocomplete="off" aria-label="Name of the product" placeholder="Name of the product" value="{{ otherName }}" onChange="{{ typeOther }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 100%"><button onClick="{{ addOther }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); cursor: pointer">Add it</button></div></sc-if>
+<sc-if value="{{ boronNote }}"><div class="say bad" style="margin-top: 12px">{{ boronNote }}</div></sc-if>
+<sc-if value="{{ hasGives }}"><h2 style="margin: 24px 0 4px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Nutrients in this</h2><div style="font-size: 16px; color: var(--ink-2)">{{ givesNote }}</div>
+<sc-for list="{{ gives }}" as="f"><div class="nu-p"><div><span><b>{{ f.n }}</b>, {{ f.amount }}</span><b>{{ f.share }}</b></div><sc-if value="{{ f.known }}"><span class="nu-bar"><i style="{{ f.solid }}"></i><i style="{{ f.range }}"></i></span></sc-if></div></sc-for></sc-if>
+<sc-for list="{{ fertNotes }}" as="t"><div style="margin-top: 8px; font-size: 16px; color: var(--ink-2)">{{ t.t }}</div></sc-for>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px"><label><span style="display: block; margin-bottom: 8px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Date</span><input id="spray-date" type="date" max="{{ today }}" value="{{ date }}" onChange="{{ setDate }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 100%"></label><label><span style="display: block; margin-bottom: 8px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Put out by</span><input id="spray-by" type="text" autocomplete="off" value="{{ by }}" onChange="{{ setBy }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 100%"></label></div>
+</div>
+</sc-if>
+
 <sc-if value="{{ isWhere }}">
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 16px">
 <sc-if value="{{ wholeFarm }}">
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px"><sc-for list="{{ jobs }}" as="j"><button onClick="{{ j.pick }}" aria-pressed="{{ j.on }}" style="{{ j.style }}">{{ j.n }}</button></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px"><sc-for list="{{ jobs }}" as="j"><button onClick="{{ j.pick }}" aria-pressed="{{ j.on }}" style="{{ j.style }}">{{ j.n }}</button></sc-for></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px"><sc-for list="{{ crops }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.n }}</button></sc-for></div>
 <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px">
 <sc-for list="{{ blocks }}" as="b">
@@ -373,10 +459,10 @@ p.sl-dim { margin: 6px 0 0; }
 
 <sc-if value="{{ deskRecords }}"><div style="flex: 1; min-height: 0; overflow-y: auto">
 <div style="max-width: 1400px; margin: 0 auto; box-sizing: border-box; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.4">
-<div style="background: var(--paper); color: var(--ink); padding: 24px 32px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px"><h1 style="margin: 0; flex: 1 1 220px; font-family: var(--serif); font-size: 30px; line-height: 1.15; font-weight: 650">Spray records</h1><input id="desk-q" type="search" aria-label="Search records" placeholder="Search product, block or reason" value="{{ q }}" onChange="{{ search }}" style="box-sizing: border-box; flex: 0 1 320px; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 17px var(--sans)"></div>
-<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px 40px; padding: 22px 32px 40px">
+<div style="background: var(--paper); color: var(--ink); padding: 24px 32px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px"><h1 style="margin: 0; flex: 1 1 220px; font-family: var(--serif); font-size: 30px; line-height: 1.15; font-weight: 650">Records</h1><sc-if value="{{ notCrop }}"><input id="desk-q" type="search" aria-label="Search records" placeholder="Search product, block or reason" value="{{ q }}" onChange="{{ search }}" style="box-sizing: border-box; flex: 0 1 320px; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 17px var(--sans)"></sc-if></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 10px 20px 0"><sc-if value="{{ notCrop }}"><sc-for list="{{ filters }}" as="f"><button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.n }}</button></sc-for><span style="width: 1px; height: 28px; background: var(--line-2); margin: 0 10px"></span></sc-if><sc-for list="{{ views }}" as="f"><button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.n }}</button></sc-for></div>
+<sc-if value="{{ byDate }}"><div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px 40px; padding: 6px 32px 40px">
 <div style="flex: 999 1 560px; min-width: 0">
-<div style="display: flex; gap: 4px"><sc-for list="{{ filters }}" as="f"><button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.n }}</button></sc-for></div>
 <sc-if value="{{ none }}"><p>No records match.</p></sc-if>
 <sc-for list="{{ months }}" as="m">
 <div style="display: flex; align-items: baseline; gap: 12px; padding: 20px 0 8px"><h2 style="margin: 0; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">{{ m.name }}</h2><span style="font-size: 16px; color: var(--ink-2)">{{ m.count }}</span></div>
@@ -391,14 +477,17 @@ p.sl-dim { margin: 6px 0 0; }
 <div style="color: var(--ink-2)">{{ picked.when }}</div>
 <div style="font-family: var(--serif); font-size: 24px; line-height: 1.2; font-weight: 650; margin: 4px 0 12px">{{ picked.where }}</div>
 <sc-for list="{{ picked.items }}" as="i"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(70px, auto); gap: 12px; padding: 6px 0; border-top: 1px solid var(--paper-3)"><span>{{ i.n }}</span><b style="font-weight: 650">{{ i.v }}</b><span style="text-align: right; color: var(--ink-2)">{{ i.ha }}</span></div></sc-for>
-<div style="border-top: 1px solid var(--paper-3); padding-top: 10px; margin-top: 4px"><sc-for list="{{ picked.beds }}" as="b"><div>{{ b.t }}</div></sc-for>{{ picked.how }}<br>{{ picked.areaText }}<br>{{ picked.by }}<br>Harvest wait: {{ picked.wait }}<sc-if value="{{ picked.link }}"><a href="/roseberry-planner/roseberry-planner.html?view=sprayrec" style="display: block; padding: 12px 0 0; color: var(--steel); font-weight: 500; text-decoration: none">Change or delete it in the planner</a></sc-if></div>
+<div style="border-top: 1px solid var(--paper-3); padding-top: 10px; margin-top: 4px"><sc-for list="{{ picked.beds }}" as="b"><div>{{ b.t }}</div></sc-for><sc-if value="{{ picked.how }}"><div>{{ picked.how }}</div></sc-if><div>{{ picked.areaText }}</div><div>{{ picked.by }}</div><sc-if value="{{ picked.isSpray }}"><div>Harvest wait: {{ picked.wait }}</div></sc-if><sc-if value="{{ picked.hasIn }}"><div style="margin-top: 14px"><b style="font: 650 17px/1.2 var(--serif)">Nutrients in it, each bed</b><sc-for list="{{ picked.inIt }}" as="x"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0"><span>{{ x.n }}</span><b style="font-weight: 650">{{ x.v }}</b></div></sc-for></div></sc-if><sc-if value="{{ picked.link }}"><a href="{{ picked.href }}" style="display: block; padding: 12px 0 0; color: var(--steel); font-weight: 500; text-decoration: none">Change or delete it in the planner</a></sc-if></div>
 </div>
 </sc-if>
-<div><h2 style="margin: 0; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">By block</h2><p style="margin: 6px 0 10px; font-size: 16px; color: var(--ink-2)">The last 8 weeks, newest on the right. Squares are sprays, circles are fertigation.</p>
-<sc-for list="{{ blockRows }}" as="b"><div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 92px; gap: 12px; align-items: center; padding: 6px 0"><span style="font-family: var(--serif); font-size: 18px; font-weight: 650; line-height: 1.2">{{ b.n }}</span><span style="position: relative; height: 20px; border-radius: 6px; background: var(--paper-3)"><sc-for list="{{ b.marks }}" as="k"><span style="{{ k.style }}"></span></sc-for></span><span style="font-size: 16px; text-align: right">{{ b.last }}</span></div></sc-for>
 </div>
 </div>
-</div>
+</sc-if>
+<sc-if value="{{ byBlock }}"><div style="padding: 10px 32px 40px"><p class="dim" style="margin: 0 0 12px">The last 8 weeks, newest on the right. Squares are sprays, circles are fertigation, diamonds are dry fertiliser.</p><sc-for list="{{ blockRows }}" as="b"><div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 300px 110px; gap: 20px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line)"><span style="font-family: var(--serif); font-size: 18px; font-weight: 650; line-height: 1.2">{{ b.n }}</span><span style="position: relative; height: 20px; border-radius: 6px; background: var(--paper-3)"><sc-for list="{{ b.marks }}" as="k"><span style="{{ k.style }}"></span></sc-for></span><span class="dim">{{ b.what }}</span><span style="text-align: right">{{ b.last }}</span></div></sc-for></div></sc-if>
+<sc-if value="{{ byCrop }}"><sc-if value="{{ noCrops }}"><p style="padding: 0 32px">No tomatoes, capsicum or cucumbers are in the ground in the planner. This fills in once a planting is entered there.</p></sc-if><div class="cf"><div><sc-for list="{{ cropList }}" as="c"><button class="{{ c.cls }}" onClick="{{ c.open }}" aria-pressed="{{ c.on }}"><b>{{ c.n }}</b><span class="dim">{{ c.w }}</span></button></sc-for></div><div class="cf-main"><sc-if value="{{ cropOpen }}"><h2>{{ cTitle }}</h2><div class="dim" style="margin-top: 4px">{{ cWhere }} {{ cPlants }}</div><div class="cf-tabs"><sc-for list="{{ feedTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.n }}</button></sc-for></div><h3>{{ feedHead }}</h3><div class="dim">{{ feedSub }}</div>
+<div class="cf-row head"><span>Nutrient</span><span>Share</span><span></span><span class="r">{{ fedHead }}</span><span class="r">Needed</span></div>
+<sc-for list="{{ feedRows }}" as="r"><button class="{{ r.cls }}" data-key="{{ r.key }}" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}"><b>{{ r.n }}</b><b>{{ r.share }}</b><span class="nu-bar"><i style="{{ r.solid }}"></i><i style="{{ r.range }}"></i></span><span class="r">{{ r.got }}</span><span class="r">{{ r.need }}</span></button></sc-for>
+<div class="cf-kg"><span>Expected pick, whole season<br><b>{{ kgText }}</b><br><span class="dim">{{ kgNote }}</span></span><button onClick="{{ kgLess }}" aria-label="Expect less">−</button><button onClick="{{ kgMore }}" aria-label="Expect more">+</button></div><sc-if value="{{ feedNow }}"><h3>Not in these figures</h3><sc-for list="{{ leftOut }}" as="t"><p class="dim" style="margin: 0 0 8px">{{ t.t }}</p></sc-for></sc-if></sc-if></div><div class="cf-side"><sc-if value="{{ feedNextOn }}"><h2>What would help most</h2><sc-for list="{{ tips }}" as="t"><div class="cf-tip" data-key="{{ t.key }}"><b>{{ t.title }}</b><div>{{ t.what }}</div><div class="dim">{{ t.why }}</div><sc-if value="{{ t.has }}"><div style="font-weight: 650; margin-top: 8px">{{ t.effect }}</div><button class="{{ t.cls }}" onClick="{{ t.toggle }}" aria-pressed="{{ t.on }}">{{ t.label }}</button></sc-if></div></sc-for></sc-if><sc-if value="{{ feedNow }}"><h2>{{ cur.n }}</h2><div style="margin-top: 6px">{{ cur.note }}</div><div class="cf-key dim"><span><i></i>{{ needLabel }}</span><span><i class="line-key"></i>Fed</span></div><svg class="cf-chart" viewBox="0 0 600 222" preserveAspectRatio="none" role="img" aria-label="Amount needed and amount fed since planting"><path d="{{ bandPath }}" fill="var(--ok)" opacity="0.4"></path><path d="{{ fedPath }}" fill="none" stroke="var(--steel)" stroke-width="3" vector-effect="non-scaling-stroke"></path></svg><div class="cf-ends dim"><span>{{ day1 }}</span><span>{{ dayMid }}</span><span>{{ dayNow }}</span></div><h3>Feeds counted</h3><sc-for list="{{ cur.feeds }}" as="f"><div class="cf-feed"><span class="dim">{{ f.d }}</span><span>{{ f.p }}</span><b>{{ f.g }} a plant</b></div></sc-for><sc-if value="{{ cur.noFeeds }}"><div class="dim">None is logged for this crop.</div></sc-if></sc-if></div></div></sc-if>
 </div>
 </div></sc-if>
 <sc-if value="{{ deskRates }}"><div style="flex: 1; min-height: 0; overflow-y: auto">
@@ -426,10 +515,11 @@ p.sl-dim { margin: 6px 0 0; }
 <sc-if value="{{ phoneRecords }}">
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 12px 0 16px">
 <div style="padding: 0 16px; display: grid; gap: 10px">
-<input id="rec-q" type="search" aria-label="Search records" placeholder="Search product, block or reason" value="{{ q }}" onChange="{{ search }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 17px var(--sans)">
-<div style="display: flex; justify-content: space-between; gap: 4px"><sc-for list="{{ filters }}" as="f"><button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.n }}</button></sc-for><span style="width: 1px; background: var(--line-2); margin: 8px 0"></span><button onClick="{{ flipView }}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: var(--steel); font: 500 17px var(--sans); cursor: pointer">{{ flipText }}</button></div>
+<sc-if value="{{ notCrop }}"><input id="rec-q" type="search" aria-label="Search records" placeholder="Search product, block or reason" value="{{ q }}" onChange="{{ search }}" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 17px var(--sans)"></sc-if>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px"><sc-for list="{{ views }}" as="f"><button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.n }}</button></sc-for></div>
+<sc-if value="{{ notCrop }}"><div style="display: flex; justify-content: space-between; margin: 0 -6px"><sc-for list="{{ filters }}" as="f"><button onClick="{{ f.pick }}" aria-pressed="{{ f.on }}" style="{{ f.style }}">{{ f.n }}</button></sc-for></div></sc-if>
 </div>
-<sc-if value="{{ none }}"><p style="padding: 0 16px">No records match.</p></sc-if>
+<sc-if value="{{ nonePhone }}"><p style="padding: 0 16px">No records match.</p></sc-if>
 <sc-if value="{{ byDate }}">
 <sc-for list="{{ months }}" as="m">
 <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 18px 16px 6px"><h2 style="margin: 0; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">{{ m.name }}</h2><span style="font-size: 16px; color: var(--ink-2)">{{ m.count }}</span></div>
@@ -442,15 +532,16 @@ p.sl-dim { margin: 6px 0 0; }
 <sc-if value="{{ r.open }}">
 <div style="padding: 2px 16px 16px 74px; display: grid; gap: 6px">
 <sc-for list="{{ r.items }}" as="i"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(66px, auto); gap: 10px"><span>{{ i.n }}</span><b style="font-weight: 650">{{ i.v }}</b><span style="text-align: right; color: var(--ink-2)">{{ i.ha }}</span></div></sc-for>
-<div style="border-top: 1px solid var(--line); padding-top: 8px; font-size: 16px"><sc-for list="{{ r.beds }}" as="b"><div>{{ b.t }}</div></sc-for>{{ r.how }}<br>{{ r.areaText }}<br>{{ r.by }}<br>Harvest wait: {{ r.wait }}<sc-if value="{{ r.link }}"><a href="/roseberry-planner/roseberry-planner.html?view=sprayrec" style="display: block; padding: 12px 0 4px; color: var(--steel); font-weight: 500; text-decoration: none">Change or delete it in the planner</a></sc-if></div>
+<div style="border-top: 1px solid var(--line); padding-top: 8px; font-size: 16px"><sc-for list="{{ r.beds }}" as="b"><div>{{ b.t }}</div></sc-for><sc-if value="{{ r.how }}"><div>{{ r.how }}</div></sc-if><div>{{ r.areaText }}</div><div>{{ r.by }}</div><sc-if value="{{ r.isSpray }}"><div>Harvest wait: {{ r.wait }}</div></sc-if><sc-if value="{{ r.hasIn }}"><div style="margin-top: 14px"><b style="font: 650 17px/1.2 var(--serif)">Nutrients in it, each bed</b><sc-for list="{{ r.inIt }}" as="x"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0"><span>{{ x.n }}</span><b style="font-weight: 650">{{ x.v }}</b></div></sc-for></div></sc-if><sc-if value="{{ r.link }}"><a href="{{ r.href }}" style="display: block; padding: 12px 0 4px; color: var(--steel); font-weight: 500; text-decoration: none">Change or delete it in the planner</a></sc-if></div>
 </div>
 </sc-if>
 </div>
 </sc-for>
 </sc-for>
 </sc-if>
+<sc-if value="{{ byCrop }}"><div style="margin-top: 12px; border-top: 1px solid var(--line)"><sc-for list="{{ cropList }}" as="c"><button class="{{ c.cls }}" onClick="{{ c.open }}" aria-pressed="{{ c.on }}"><b>{{ c.n }}</b><span class="dim">{{ c.w }}</span></button></sc-for></div><sc-if value="{{ noCrops }}"><p style="padding: 0 16px">No tomatoes, capsicum or cucumbers are in the ground in the planner. This fills in once a planting is entered there.</p></sc-if></sc-if>
 <sc-if value="{{ byBlock }}">
-<p style="margin: 14px 16px 6px; font-size: 16px; color: var(--ink-2)">The last 8 weeks, newest on the right. Squares are sprays, circles are fertigation.</p>
+<p style="margin: 14px 16px 6px; font-size: 16px; color: var(--ink-2)">The last 8 weeks, newest on the right. Squares are sprays, circles are fertigation, diamonds are dry fertiliser.</p>
 <sc-for list="{{ blockRows }}" as="b">
 <div style="padding: 10px 16px; border-top: 1px solid var(--line)"><div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-family: var(--serif); font-size: 20px; font-weight: 650">{{ b.n }}</span><span style="font-weight: 650; flex: none">{{ b.last }}</span></div><div style="font-size: 16px; color: var(--ink-2)">{{ b.what }}</div><div style="position: relative; height: 20px; margin-top: 6px; border-radius: 6px; background: var(--paper-3)"><sc-for list="{{ b.marks }}" as="k"><span style="{{ k.style }}"></span></sc-for></div></div>
 </sc-for>
@@ -458,6 +549,15 @@ p.sl-dim { margin: 6px 0 0; }
 </div>
 </sc-if>
 
+<sc-if value="{{ phoneCrop }}">
+<div class="cf-phone" data-key="crop-feed" style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 0 20px">
+<div style="padding: 0 16px"><div class="dim">{{ cWhere }} {{ cPlants }}</div><div class="cf-tabs"><sc-for list="{{ feedTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.n }}</button></sc-for></div></div>
+<sc-if value="{{ feedNextOn }}"><div style="padding: 0 16px"><h3>What would help most</h3><sc-for list="{{ tips }}" as="t"><div class="cf-tip" data-key="{{ t.key }}"><b>{{ t.title }}</b><div>{{ t.what }}</div><div class="dim">{{ t.why }}</div><sc-if value="{{ t.has }}"><div style="font-weight: 650; margin-top: 8px">{{ t.effect }}</div><button class="{{ t.cls }}" onClick="{{ t.toggle }}" aria-pressed="{{ t.on }}">{{ t.label }}</button></sc-if></div></sc-for></div></sc-if>
+<div style="padding: 0 16px 10px"><h3>{{ feedHead }}</h3><div class="dim">{{ feedSub }}</div></div>
+<sc-for list="{{ feedRows }}" as="r"><div data-key="{{ r.key }}" class="{{ r.cls }}" style="display: block; padding: 0"><button onClick="{{ r.pick }}" aria-expanded="{{ r.on }}" style="display: block; width: 100%; padding: 11px 16px 12px; border: 0; background: transparent; color: var(--ink); font: 400 16px/1.4 var(--sans); text-align: left; cursor: pointer"><span style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 7px; font-size: 18px"><b>{{ r.n }}</b><b>{{ r.share }}</b></span><span class="nu-bar"><i style="{{ r.solid }}"></i><i style="{{ r.range }}"></i></span><span class="dim" style="display: block; margin-top: 6px">{{ r.line }}</span></button><sc-if value="{{ r.on }}"><div style="padding: 0 16px 14px"><div style="margin-bottom: 8px">{{ r.note }}</div><sc-for list="{{ r.feeds }}" as="f"><div class="cf-feed"><span class="dim">{{ f.d }}</span><span>{{ f.p }}</span><b>{{ f.g }} a plant</b></div></sc-for><sc-if value="{{ r.noFeeds }}"><div class="dim">None is logged for this crop.</div></sc-if></div></sc-if></div></sc-for>
+<div style="padding: 0 16px"><div class="cf-kg"><span>Expected pick, whole season<br><b>{{ kgText }}</b><br><span class="dim">{{ kgNote }}</span></span><button onClick="{{ kgLess }}" aria-label="Expect less">−</button><button onClick="{{ kgMore }}" aria-label="Expect more">+</button></div><sc-if value="{{ feedNow }}"><h3>Not in these figures</h3><sc-for list="{{ leftOut }}" as="t"><p class="dim" style="margin: 0 0 8px">{{ t.t }}</p></sc-for></sc-if></div>
+</div>
+</sc-if>
 <sc-if value="{{ phoneRates }}">
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 20px">
 <div style="color: var(--ink-2)">Each product's low, medium and high. Tap one to check it or change it. Changes apply to new sprays, not saved ones. Rates and saved mixes are kept on this device.</div>
@@ -566,8 +666,8 @@ p.sl-dim { margin: 6px 0 0; }
 /* ---------- Kept on this device ---------- */
 const SESSION_KEY = 'roseberry_sb_session', BY_KEY = 'roseberry_spray_by'; // both shared with the planner
 const PREFS_KEY = 'roseberry_spray_prefs', DRAFT_KEY = 'roseberry_spray_draft', FARM_KEY = 'roseberry_spray_farm', OUTBOX_KEY = 'roseberry_spray_outbox';
-const PREFS = ['mixes', 'rates', 'learnt', 'waits', 'zucBeds'];
-const DRAFT = ['step', 'mix', 'items', 'sprayer', 'sel', 'job', 'covs', 'tanks', 'half', 'why', 'wait', 'date', 'zucOn', 'by', 'soilBlock', 'soilMode', 'soilAt', 'soilDraft'];
+const PREFS = ['mixes', 'rates', 'learnt', 'waits', 'zucBeds', 'kgL', 'yields'];
+const DRAFT = ['step', 'mix', 'items', 'sprayer', 'sel', 'job', 'covs', 'tanks', 'half', 'why', 'wait', 'date', 'zucOn', 'by', 'soilBlock', 'soilMode', 'soilAt', 'soilDraft', 'fertOn', 'ferts', 'fertFrom', 'how'];
 const stored = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
 const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
 const outbox = () => stored(OUTBOX_KEY, []);
@@ -584,22 +684,27 @@ const ago = (iso) => { const t = new Date(); const n = Math.round((new Date(t.ge
 const qty = (v, u) => v >= 1000 ? Math.round(v / 10) / 100 + (u === 'g' ? ' kg' : ' L') : (v < 10 ? Math.round(v * 10) / 10 : Math.round(v)) + ' ' + u;
 const perHa = (r, u) => r >= 1000 || u === 'mL' ? (r >= 9950 ? Math.round(r / 1000) : Math.round(r / 100) / 10) + (u === 'g' ? ' kg/ha' : ' L/ha') : Math.round(r) + ' g/ha';
 const places = (w) => { const t = w.filter((x) => x.startsWith('GH-')).map((x) => x.slice(3)), p = w.filter((x) => /^[A-Z]{1,2}$/.test(x)), o = w.filter((x) => !x.startsWith('GH-') && !/^[A-Z]{1,2}$/.test(x)); const and = (l) => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]; return [t.length ? (t.length > 1 ? 'Greenhouses ' : 'Greenhouse ') + and(t) : '', p.length ? (p.length > 1 ? 'Plots ' : 'Plot ') + and(p) : '', ...o].filter(Boolean).join(', '); };
+const KINDS = { 'Sprays': 'Spray', 'Fertigation': 'Fertigation', 'Fertiliser': 'Fertiliser' };
+// Squares are sprays, circles fertigation, diamonds dry fertiliser.
+const markOf = (r, size) => ({ width: size + 'px', height: size + 'px', background: r.kind === 'Fertiliser' ? 'var(--ok)' : tone(r), borderRadius: r.kind === 'Fertigation' ? size / 2 + 'px' : '2px', transform: r.kind === 'Fertiliser' ? 'rotate(45deg) scale(.85)' : 'none' });
 const recordView = (records, s, set) => {
-  const q = (s.q || '').toLowerCase(), f = s.filter || 'All';
-  const hit = records.filter((r) => (f === 'All' || r.kind === f) && (!q || (r.items.map((i) => i[0]).join(' ') + ' ' + r.where.join(' ') + ' ' + places(r.where) + ' ' + r.why).toLowerCase().includes(q)));
+  const q = (s.q || '').toLowerCase(), f = KINDS[s.filter] ? s.filter : 'All', view = s.view || 'By date';
+  const hit = records.filter((r) => (f === 'All' || r.kind === KINDS[f]) && (!q || (r.items.map((i) => i[0]).join(' ') + ' ' + r.where.join(' ') + ' ' + places(r.where) + ' ' + r.why).toLowerCase().includes(q)));
+  // What a dry feed put on each bed, for the products with a bag figure.
+  const inside = (r) => { const list = r.fert ? Object.entries(addUp(r.lines.map((i) => nutrientsIn(i.n, i.e, i.u, s.kgL)))) : []; return { hasIn: list.length > 0, inIt: list.map(([k, v]) => ({ n: NUTRIENT[k], v: weigh(v) })) }; };
   const months = [];
   hit.forEach((r) => {
     const d = day(r.date), name = MONTHS[d.getMonth()] + (d.getFullYear() === new Date().getFullYear() ? '' : ' ' + d.getFullYear());
     if (!months.length || months[months.length - 1].name !== name) months.push({ name, rows: [] });
     const open = s.open === r.id, miss = r.miss;
-    months[months.length - 1].rows.push({ num: d.getDate(), dow: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()], open, name: r.items.length > 3 ? r.items[0][0] + ' + ' + (r.items.length - 1) + ' more' : r.items.map((i) => i[0]).join(' + '), where: places(r.where), kind: r.kind, kindWhy: [r.kind, r.why, r.pending ? 'not sent yet' : ''].filter(Boolean).join(', '), link: !r.pending, dot: { width: '10px', height: '10px', borderRadius: r.kind === 'Spray' ? '2px' : '5px', flex: 'none', background: tone(r) }, items: r.items.map(([n, v, u, h]) => ({ n, v: v ? qty(v, u) : 'no amount', ha: h })), how: r.how, beds: r.beds.map((t) => ({ t })), by: r.by || 'No name recorded', areaText: r.area ? r.area + ' m² of bed' : 'No bed area recorded', wait: r.waits ? r.waits + (miss.length ? '. Not set for ' + miss.join(' and ') : '') : miss.length ? 'Not set for ' + miss.join(' and ') : r.wait ? r.wait + (r.wait === 1 ? ' day' : ' days') : '0 days', total: r.items.map(([, v, u]) => qty(v, u)).join(' + '), toggle: () => set({ open: open ? '' : r.id }), bg: { background: open ? 'var(--steel-tint)' : 'transparent' } });
+    months[months.length - 1].rows.push({ num: d.getDate(), dow: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()], open, name: r.items.length > 3 ? r.items[0][0] + ' + ' + (r.items.length - 1) + ' more' : r.items.map((i) => i[0]).join(' + '), where: places(r.where), kind: r.kind, kindWhy: [r.kind, r.fert ? r.why.toLowerCase() : r.why, r.pending ? 'not sent yet' : ''].filter(Boolean).join(', '), link: !r.pending, href: '/roseberry-planner/roseberry-planner.html?view=' + (r.fert ? 'fertrec' : 'sprayrec'), isSpray: !r.fert, ...inside(r), dot: { flex: 'none', ...markOf(r, 10) }, items: r.items.map(([n, v, u, h]) => ({ n, v: v ? qty(v, u) : 'no amount', ha: h })), how: r.how, beds: r.beds.map((t) => ({ t })), by: r.by || 'No name recorded', areaText: r.area ? r.area + ' m² of bed' : 'No bed area recorded', wait: r.waits ? r.waits + (miss.length ? '. Not set for ' + miss.join(' and ') : '') : miss.length ? 'Not set for ' + miss.join(' and ') : r.wait ? r.wait + (r.wait === 1 ? ' day' : ' days') : '0 days', total: r.items.map(([, v, u]) => qty(v, u)).join(' + '), toggle: () => set({ open: open ? '' : r.id }), bg: { background: open ? 'var(--steel-tint)' : 'transparent' } });
   });
   months.forEach((m) => { m.count = m.rows.length + (m.rows.length === 1 ? ' record' : ' records'); });
   const names = [...new Set(hit.flatMap((r) => r.where))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   const span = 56 * 864e5, from = Date.now() - span;
-  const blocks = names.map((n) => { const l = hit.filter((r) => r.where.includes(n)); return { n, last: ago(l[0].date), what: l[0].items.map((i) => i[0]).slice(0, 2).join(' + ') + (l[0].items.length > 2 ? ' + more' : ''), marks: l.filter((r) => day(r.date).getTime() >= from).map((r) => ({ style: { position: 'absolute', top: '4px', width: '12px', height: '12px', marginLeft: '-6px', borderRadius: r.kind === 'Spray' ? '3px' : '6px', background: tone(r), left: Math.max(2, Math.min(98, (day(r.date).getTime() - from) / span * 100)) + '%' } })) }; });
-  const seg = (cur, key, list) => list.map((n) => ({ n, on: cur === n, pick: () => set({ [key]: n }), style: { minHeight: '44px', padding: '0 14px', border: 0, borderRadius: '8px', font: '500 17px var(--sans)', cursor: 'pointer', background: cur === n ? 'var(--paper-3)' : 'transparent', color: cur === n ? 'var(--ink)' : 'var(--ink-2)' } }));
-  return { months, blocks, none: !hit.length, filters: seg(f, 'filter', ['All', 'Spray', 'Fertigation']), views: seg(s.view || 'By date', 'view', ['By date', 'By block']), byDate: (s.view || 'By date') === 'By date', byBlock: s.view === 'By block', q: s.q || '', search: (e) => set({ q: e.target.value }) };
+  const blocks = names.map((n) => { const l = hit.filter((r) => r.where.includes(n)); return { n, last: ago(l[0].date), what: l[0].items.map((i) => i[0]).slice(0, 2).join(' + ') + (l[0].items.length > 2 ? ' + more' : ''), marks: l.filter((r) => day(r.date).getTime() >= from).reverse().map((r) => ({ style: { position: 'absolute', top: '4px', marginLeft: '-6px', ...markOf(r, 12), left: Math.max(2, Math.min(98, (day(r.date).getTime() - from) / span * 100)) + '%' } })) }; });
+  const seg = (cur, key, list) => list.map((n) => ({ n, on: cur === n, pick: () => set({ [key]: n }), style: { minHeight: '44px', padding: '0 10px', border: 0, borderRadius: '8px', font: '500 17px var(--sans)', cursor: 'pointer', background: cur === n ? 'var(--paper-3)' : 'transparent', color: cur === n ? 'var(--ink)' : 'var(--ink-2)' } }));
+  return { months, blocks, none: !hit.length, filters: seg(f, 'filter', ['All', ...Object.keys(KINDS)]), views: seg(view, 'view', ['By date', 'By block', 'By crop']), byDate: view === 'By date', byBlock: view === 'By block', notCrop: view !== 'By crop', q: s.q || '', search: (e) => set({ q: e.target.value }) };
 };
 
 /* ---------- Products and rates ---------- */
@@ -705,6 +810,233 @@ const rateGroups = (rates, save) => {
 // Days from spraying to picking, from the labels. Anything the label lists no crop for gets the longest wait.
 const LABEL_WAIT = { 'Naturalure': () => 0, 'Entrust': (c) => /tomato/i.test(c) ? 1 : 3, 'Copper': () => 1, 'BT': () => 0, 'Pyganic': (c) => /bean|empty/i.test(c) ? 1 : 0, 'Sulphur': () => 0 };
 
+/* ---------- Nutrients: what goes in, and what a fruiting crop needs ---------- */
+// Grams of each nutrient in 1 mL or 1 g, from the labels. kg marks a dry product, 'leafOnly' one ACO restricts, so it is never part of the usual drip feeds.
+// Protein Meal is taken as 12% nitrogen, with 64% of it out in the first 4 weeks (feather meal at 25 degrees). Sulphur, Kocide and the pest sprays are left out: they aren't feeds.
+const ANALYSIS = [
+  [/supa.?k/i, { K: .3 }], [/nutri.?sea/i, { N: .0504, P: .0065, K: .0132, S: .0165 }], [/sili.?cal/i, { Ca: .2159, Si: .0334, B: .0051 }], [/k.?rich/i, { K: .3329 }],
+  [/mangan/i, { Mn: .1096, S: .0652 }, 'restricted'], [/^zinc/i, { Zn: .0795, S: .0395 }, 'restricted'], [/^boron (liquid|ess)/i, { B: .034 }, 'restricted'], [/^copper (liquid|ess)/i, { Cu: .049, S: .0255 }, 'restricted'],
+  [/amino.?max/i, { N: .083 }], [/rapid.?cal/i, { Ca: .255 }], [/phos.?life/i, { Ca: .246, P: .107, Si: .107 }], [/gyp.?life/i, { Ca: .196, S: .153 }], [/rapid.?phos/i, { P: .255, K: .15 }], [/^kelp$/i, { K: .15 }],
+  [/potassium sul(ph|f)ate|sul(ph|f)ate of potash|^sop$/i, { K: .41, S: .18 }, 'dry'], [/protein meal/i, { N: .12 * .64 }, 'dry']
+];
+const analysisOf = (n) => ANALYSIS.find(([re]) => re.test(n));
+const NUTRIENT = { K: 'Potassium', N: 'Nitrogen', P: 'Phosphorus', S: 'Sulfur', Mn: 'Manganese', B: 'Boron', Zn: 'Zinc', Ca: 'Calcium', Si: 'Silicon', Cu: 'Copper' };
+// Grams a plant needs for each kg of fruit, low to high: tomato, capsicum and cucumber N, P and K from Haifa's crop guides, sulfur part guide and part estimate, traces rough estimates.
+// curve is nutrient a day up to each day after planting, from the same guides, used only for its shape. perM is kg of fruit a bed metre when the planner has no figure.
+const curveOf = (days, rates) => days.map((d, i) => [d, rates[i]]);
+const TOM_DAYS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 150, 180, 220], CAP_DAYS = [30, 60, 90, 120, 210], CUC_DAYS = [14, 63, 77];
+const FRUITING = [
+  { is: /tomato/i, need: { K: [3, 5], N: [2, 4], P: [.3, 1], S: [.4, .6], Mn: [.006, .028], B: [.002, .005], Zn: [.003, .006] }, perM: 16.8, season: 182,
+    curve: { N: curveOf(TOM_DAYS, [1, 1, 1, 2, 2.5, 2.5, 2.5, 2.5, 1.5, 1.5, 1, 1, 1.5, 1.5, 4, 2]), P: curveOf(TOM_DAYS, [.23, .23, .23, .46, .92, 1.37, .69, .69, .69, .23, .23, .23, .46, .8, 1.15, .69]), K: curveOf(TOM_DAYS, [2.41, 4.82, 4.22, 4.22, 6.63, 6.63, 7.23, 4.82, 7.23, .12, .12, 1.2, 1.2, 1.57, 4.58, 3.61]) } },
+  { is: /capsicum|pepper/i, need: { K: [3, 5.5], N: [2, 4.5], P: [.3, .5], S: [.2, .6], Mn: [.006, .028], B: [.002, .005], Zn: [.003, .006] }, perM: 14.44, season: 154,
+    curve: { N: curveOf(CAP_DAYS, [.8, 1.57, 3.5, 4.1, 4.76]), P: curveOf(CAP_DAYS, [1.57, .7, 1.5, 1.87, 2.24]), K: curveOf(CAP_DAYS, [.93, 1.9, 4.07, 5, 6.04]) } },
+  { is: /cucumber/i, need: { K: [1.1, 2.8], N: [.8, 1.7], P: [.12, .4], S: [.15, .4], Mn: [.003, .014], B: [.001, .003], Zn: [.002, .004] }, perM: 28.75, season: 112,
+    curve: { N: curveOf(CUC_DAYS, [.9, 1.5, .7]) } }
+];
+const AHEAD = 28, PREP_DAYS = 56, MAIN = ['K', 'N', 'P', 'S', 'Mn', 'B'], TRACE = ['Mn', 'B', 'Zn', 'Cu'];
+const curveSum = (curve, d) => { let t = 0, p = 0; for (const [e, r] of curve) { if (d <= p) break; t += (Math.min(d, e) - p) * r; p = e; } return t; };
+// How much of the season's need falls before a day, as a low and a high, because the guide's season is longer than most here.
+const seasonShare = (g, k, d) => {
+  const c = g.kind.curve[k] || g.kind.curve.N, all = c[c.length - 1][0], part = (x) => curveSum(c, x) / curveSum(c, all), scaled = part(d * all / g.season);
+  return all < g.season ? [scaled, scaled] : [part(d), scaled].sort((a, b) => a - b);
+};
+// Grams a plant needs from planting to day d, and over the next 4 weeks. y is kg of fruit a plant for the whole season.
+const needTo = (g, k, d, y) => { const s = seasonShare(g, k, d); return [g.kind.need[k][0] * y * s[0], g.kind.need[k][1] * y * s[1]]; };
+const needAhead = (g, k, y) => { const s = seasonShare(g, k, g.day), left = Math.max(AHEAD, g.season - g.day); return [g.kind.need[k][0] * y * (1 - s[1]) * AHEAD / left, g.kind.need[k][1] * y * (1 - s[0]) * AHEAD / left]; };
+const gram = (v) => v === 0 ? '0' : v < .005 ? 'under 0.01' : v >= 10 ? String(Math.round(v)) : v >= 1 ? v.toFixed(1) : v.toFixed(2);
+const weigh = (v) => v > 0 && v < 1 ? gram(v * 1000) + ' mg' : gram(v) + ' g';
+const pctText = (v) => v < 1 ? 'under 1' : v >= 100 ? 'over 100' : String(v >= 20 ? Math.min(100, Math.round(v / 10) * 10) : Math.round(v));
+const shareText = (a, b) => pctText(a) === pctText(b) ? pctText(a) + '%' : a < 1 ? 'up to ' + pctText(b) + '%' : pctText(a) + ' to ' + pctText(b) + '%';
+// A share of a need as text and as a bar, solid up to the sure part and paler over the uncertain part.
+const shareBar = (got, [lo, hi]) => {
+  const a = hi ? 100 * got / hi : 100, b = lo ? 100 * got / lo : 100, left = Math.min(a, 96), w = got ? Math.max(Math.min(b, 100) - left, 1.5) : 0;
+  return { share: got ? shareText(a, b) : 'None', solid: { width: left + '%' }, range: { left: left + '%', width: w + '%' }, low: b };
+};
+const listAnd = (l) => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0] || '';
+const dayMonth = (iso) => day(iso).getDate() + ' ' + MONTHS[day(iso).getMonth()].slice(0, 3);
+const shiftDay = (iso, n) => { const d = day(iso); d.setDate(d.getDate() + n); return PlannerShared.wkISO(d); };
+// Grams of each nutrient in an amount. A dry product measured in litres needs its weight, kg for 1 L. Null when it can't be worked out.
+const nutrientsIn = (n, v, u, kg) => {
+  const a = analysisOf(n);
+  if (!a || !v) return a ? {} : null;
+  const w = a[2] === 'dry' && u === 'mL' ? v * num((kg || {})[n]) : v;
+  return w ? Object.fromEntries(Object.entries(a[1]).map(([k, x]) => [k, x * w])) : null;
+};
+// The fruiting crops in the ground, one for each planting in each block.
+function feedCrops(yields) {
+  const today = todayISO(), out = {};
+  (FARM.plantings || []).forEach((p) => {
+    const kind = FRUITING.find((f) => f.is.test(p.crop)), date = p.tpActual || p.tp || p.sowActual || p.sow, c = FARM.crop[p.cropId] || {};
+    if (!kind || !date || date > today) return;
+    const beds = p.bedIds.map((id) => bedName[id]).filter(Boolean), told = /(\d[\d,]*)\s+plants\b/i.exec(p.notes || ''), one = new Set(beds.map((b) => BLOCK_OF[b])).size === 1;
+    [...new Set(beds.map((b) => BLOCK_OF[b]))].forEach((block) => {
+      const here = beds.filter((b) => BLOCK_OF[b] === block), m = here.reduce((t, b) => t + AREA[b] / .75, 0), key = [p.crop, block, date].join('|');
+      const plants = one && told ? +told[1].replace(/,/g, '') : Math.round(m * 100 / (num(p.inRow) || num(c['In-row spacing cm']) || 50) * (num(p.rows) || num(c['Rows per bed']) || 1));
+      const g = out[key] ||= { key, crop: p.crop, kind, block, date, beds: [], m: 0, plants: 0, told: true, crops: c };
+      here.forEach((b) => { if (!g.beds.includes(b)) g.beds.push(b); });
+      g.m += m; g.plants += plants; g.told = g.told && one && !!told;
+    });
+  });
+  return Object.values(out).map((g) => {
+    const c = g.crops, kilos = /^k/i.test(c['Harvest unit'] || 'kg') && num(c['Yield per bed metre']), usual = (kilos || g.kind.perM) * g.m / g.plants;
+    const season = num(c['Days to maturity']) && num(c['Harvest window days']) ? num(c['Days to maturity']) + num(c['Harvest window days']) : g.kind.season;
+    return { ...g, day: daysTo(today, g.date), season, usual, kg: num((yields || {})[g.key]) || Math.round(usual * 10) / 10, perM: g.plants / g.m };
+  }).sort((a, b) => byName(a.crop, b.crop) || rank(a.block) - rank(b.block) || a.date.localeCompare(b.date));
+}
+// A mixed drip run writes each block's share in its Location note: "GH2 (with GH4 + GH5): 378 mL Supa K30; GH4 ...".
+const runShares = (note) => (note || '').split(';').map((x) => /^\s*(?:Plot\s+)?([A-Za-z0-9 -]+?)\s*(?:\(with[^)]*\))?\s*:\s*(.+)$/.exec(x)).filter(Boolean).map((m) => ({ block: m[1].replace(/^GH-?(?=\d)/i, 'GH-'), items: [...m[2].matchAll(/([\d.]+)\s*(mL|L)\s+([^,·]+)/g)].map((i) => ({ n: i[3].trim(), v: +i[1] * (i[2] === 'L' ? 1000 : 1) })) }));
+// Every logged feed that reached one crop's beds, as grams for the crop's whole planting. Bed prep counts if it went on in the 8 weeks before planting.
+function feedsFor(g, records, kg) {
+  const from = shiftDay(g.date, -PREP_DAYS), out = [], unknown = new Set();
+  records.forEach((r) => {
+    const on = (r.on || []).filter((b) => g.beds.includes(b));
+    if (!on.length || r.date > todayISO() || r.date < (r.why === 'Bed prep' ? from : g.date)) return;
+    const area = (l) => l.reduce((t, b) => t + AREA[b], 0), runs = r.each ? [] : runShares(r.spot);
+    r.items.forEach(([n, total, u], x) => {
+      let v = 0;
+      if (r.each) v = (r.each[x] || 0) * on.length;
+      else {
+        const a = analysisOf(n), noted = a ? runs.flatMap((q) => q.items.filter((i) => analysisOf(i.n) === a).map((i) => ({ block: q.block, v: i.v }))) : [], sum = noted.reduce((t, i) => t + i.v, 0);
+        const mine = noted.filter((i) => i.block === g.block).reduce((t, i) => t + i.v, 0), there = r.on.filter((b) => BLOCK_OF[b] === g.block);
+        v = mine && Math.abs(sum - total) <= total * .1 ? mine * area(on) / area(there) : total * area(on) / area(r.on);
+      }
+      const got = nutrientsIn(n, v, u, kg);
+      if (got && v) out.push({ date: r.date, day: Math.max(0, daysTo(r.date, g.date)), n, v, u, got, drip: r.kind === 'Fertigation', leaf: r.kind === 'Spray', limit: analysisOf(n)[2] === 'restricted' });
+      else if (!got && r.kind !== 'Spray') unknown.add(n);
+    });
+  });
+  return { list: out.sort((a, b) => a.date.localeCompare(b.date)), unknown: [...unknown] };
+}
+const fedSum = (list, k, plants) => list.reduce((t, f) => t + (f.got[k] || 0), 0) / plants;
+// The crop a set of beds holds, if they all hold the same fruiting one. need(k) is grams a bed metre over the next 4 weeks.
+function cropAt(beds, yields) {
+  const all = feedCrops(yields), hits = all.filter((g) => g.beds.some((b) => beds.includes(b)));
+  if (!beds.length || !hits.length || new Set(hits.map((g) => g.crop)).size > 1 || beds.some((b) => !hits.some((g) => g.beds.includes(b)))) return null;
+  const n = (g) => g.beds.filter((b) => beds.includes(b)).length, mean = (f) => hits.reduce((t, g) => t + f(g) * n(g), 0) / beds.length;
+  return { crop: hits[0].crop, need: (k) => hits[0].kind.need[k] && [0, 1].map((i) => mean((g) => needAhead(g, k, g.kg)[i] * g.perM)) };
+}
+// The "Nutrients in this" rows. bed is grams of each nutrient on one bed, m the bed's length, weeks how much of the need to compare with.
+const nutrientRows = (bed, m, crop, weeks) => Object.keys(NUTRIENT).filter((k) => bed[k] > 0).map((k) => {
+  const need = crop && crop.need(k), bar = need ? shareBar(bed[k], need.map((v) => v * m * weeks / 4)) : null;
+  return { k, n: NUTRIENT[k], amount: weigh(bed[k]) + ' a bed', known: !!bar, ...(bar || { share: '' }) };
+});
+const addUp = (list) => list.reduce((t, g) => { Object.entries(g || {}).forEach(([k, v]) => { t[k] = (t[k] || 0) + v; }); return t; }, {});
+
+/* ---------- Dry fertiliser ---------- */
+const DRY = ['Compost', 'Natural Gypsum', 'NTS Boron Granules', 'Organic Life', 'Potassium Sulphate', 'Protein Meal', 'Soft Rock Phosphate', 'Super Fine Lime'], DRY_UNIT = { 'Compost': 'L', 'Potassium Sulphate': 'g', 'Protein Meal': 'g' };
+const HOWS = [['Bed prep', 'Spread'], ['Side dress', 'Side dress']]; // what it is called here, and the planner's word for it
+const howOf = (method) => /fertig/i.test(method || '') ? '' : /side|band/i.test(method || '') ? 'Side dress' : 'Bed prep';
+const roundAmount = (v, u) => u === 'g' || u === 'mL' ? (v >= 100 ? Math.round(v / 10) * 10 : Math.round(v)) : Math.round(v * 100) / 100;
+const small = (v, u) => u === 'kg' ? [v * 1000, 'g'] : u === 'L' ? [v * 1000, 'mL'] : [v, u || 'g'];
+// One row of the planner's fertiliser log, in the shape recordView() wants. Its rates are per bed.
+function fertFrom(a, items, pending) {
+  const on = (a.Beds || []).map((id) => bedName[id]).filter(Boolean), drip = /fertig/i.test(a.Method || ''), n = on.length || 1, where = [...new Set(on.map((b) => BLOCK_OF[b]))].sort((x, y) => rank(x) - rank(y));
+  const list = items.map((i) => { const per = i['Rate per bed'] != null ? i['Rate per bed'] : (i.Total || 0) / n, [e, u] = small(per, i.Unit); return { n: i.Product || 'Unknown product', per, unit: i.Unit || 'g', e, v: i.Total != null ? small(i.Total, i.Unit)[0] : e * n, u }; });
+  return {
+    id: a.id, pending, fert: true, date: a.Date, kind: drip ? 'Fertigation' : 'Fertiliser', why: drip ? '' : howOf(a.Method), by: a['Applied by'], area: Math.round(on.reduce((t, b) => t + AREA[b], 0)), miss: [], where: where.length ? where : ['No place recorded'],
+    beds: [on.length ? bedRange(on) : 'No beds recorded'], how: (a.Notes || '').trim(), on, each: list.map((i) => i.e), lines: list, items: list.map((i) => [i.n, i.v, i.u, i.v ? qty(i.e, i.u) + ' a bed' : ''])
+  };
+}
+// Everything the Fertiliser job shows. b is what the spray form already worked out for the same page.
+function fertVals(app, b) {
+  const s = app.state, set = (x) => app.setState(x), n = s.sel.length, today = todayISO(), desk = b.desk, onStep = desk || s.step === 'fert' || b.fertStep;
+  const len = n ? s.sel.reduce((t, i) => t + AREA[i] / .75, 0) / n : 28, lens = [...new Set(s.sel.map((i) => Math.round(AREA[i] / .75)))].sort((x, y) => x - y);
+  // An amount copied from an older job follows the length of the beds picked, until it is typed over.
+  const amount = (l) => l.v !== undefined ? l.v : l.base ? String(roundAmount(l.base * len / l.len, l.u)) : '', val = (l) => num(amount(l));
+  const past = FARM.ferts.filter((r) => r.kind === 'Fertiliser').sort((x, y) => y.date.localeCompare(x.date)), lenOf = (r) => r.on.length ? r.on.reduce((t, i) => t + AREA[i] / .75, 0) / r.on.length : 28;
+  const line = (r, i) => ({ n: i.n, u: i.unit, base: i.per, len: lenOf(r) }), has = (r, name) => r.lines.find((x) => x.n === name && x.per);
+  // Jobs of one day often covered beds of different lengths, so copy from the ones nearest to the beds picked.
+  const nearest = (l) => [...l].sort((x, y) => Math.abs(lenOf(x) - len) - Math.abs(lenOf(y) - len))[0];
+  const lastOf = (name) => { const newest = past.find((r) => has(r, name)); if (!newest) return null; const r = nearest(past.filter((x) => x.date === newest.date && has(x, name))); return { r, i: has(r, name) }; };
+  const starts = [], seen = {};
+  past.forEach((r) => { const good = r.lines.filter((i) => i.per), key = r.date + r.why + good.map((i) => i.n + i.per + i.unit).join(); if (!good.length) return; if (seen[key]) seen[key].same.push(r); else if (starts.length < 8) starts.push(seen[key] = { id: r.id, r, good, same: [r] }); });
+  const twice = (x) => starts.filter((y) => y.r.date === x.r.date && y.r.why === x.r.why).length > 1, lines = s.ferts || [], edit = (i, x) => set({ ferts: lines.map((l, j) => j === i ? { ...l, ...x } : l) });
+  const names = [...new Set([...DRY, ...past.flatMap((r) => r.lines.map((i) => i.n))])].filter((x) => !lines.some((l) => l.n === x)).sort(byName);
+  const add = (name) => { const last = lastOf(name); set({ ferts: [...lines, last ? line(last.r, last.i) : { n: name, u: DRY_UNIT[name] || 'kg', v: '' }], fertOpen: name, fertOther: null }); };
+  const step = (l) => l.u === 'g' ? 10 : /boron/i.test(l.n) ? .01 : .1, shown = (v, u) => { const [x, y] = small(v, u); return u === 'L' ? roundAmount(v, u) + ' L' : qty(x, y); };
+  const ferts = lines.map((l, i) => {
+    const v = val(l), last = lastOf(l.n), a = analysisOf(l.n), w = (s.kgL || {})[l.n];
+    return { n: l.n, key: 'fert-' + l.n, u: l.u, v: amount(l), id: 'fert-' + l.n.replace(/\W+/g, '-'), wid: 'weight-' + l.n.replace(/\W+/g, '-'), aria: l.n + ' for each bed', uAria: 'Unit for ' + l.n, wAria: 'Weight of 1 litre of ' + l.n + ', kg', xAria: 'Remove ' + l.n, lessL: 'Less ' + l.n, moreL: 'More ' + l.n,
+      last: last ? shown(last.i.per, last.i.unit) + ', ' + dayMonth(last.r.date) : 'Not logged yet', lastLine: last ? 'Last time ' + shown(last.i.per, last.i.unit) + ' a bed on ' + dayMonth(last.r.date) + '.' : '', total: v && n ? shown(v * n, l.u) : '', each: v ? shown(v, l.u) : 'Set it', units: [['g', 'g'], ['kg', 'kg'], ['L', 'L'], ...(['g', 'kg', 'L'].includes(l.u) ? [] : [[l.u, l.u]])],
+      type: (e) => edit(i, { v: e.target.value.replace(',', '.') }), unit: (e) => edit(i, { u: e.target.value, v: amount(l) }), less: () => edit(i, { v: String(Math.max(0, roundAmount(v - step(l), l.u === 'g' ? 'kg' : l.u))) }), more: () => edit(i, { v: String(roundAmount(v + step(l), l.u === 'g' ? 'kg' : l.u)) }),
+      drop: () => set({ ferts: lines.filter((_, j) => j !== i) }), open: s.fertOpen === l.n, toggle: () => set({ fertOpen: s.fertOpen === l.n ? '' : l.n }), litres: l.u === 'L' && !!a, w: w || '', setW: (e) => set({ kgL: { ...s.kgL, [l.n]: e.target.value.replace(',', '.') } }), worked: num(w) && v ? 'That makes it ' + qty(v * num(w) * 1000, 'g') + ' a bed.' : "Weigh it once and it's remembered on this device." };
+  });
+  const crop = cropAt(s.sel, s.yields), gives = nutrientRows(addUp(lines.map((l) => { const [v, u] = small(val(l), l.u); return nutrientsIn(l.n, v, u, s.kgL); })), len, crop, 4);
+  const none = lines.filter((l) => !analysisOf(l.n)).map((l) => l.n), noWeight = lines.filter((l) => analysisOf(l.n) && l.u === 'L' && !num((s.kgL || {})[l.n])).map((l) => l.n);
+  const boron = !lines.some((l) => /boron/i.test(l.n)) ? null : app.records().find((r) => r.date >= shiftDay(today, -90) && r.items.some((i) => (analysisOf(i[0]) || [0, {}])[1].B || /boron/i.test(i[0])) && (r.on || []).some((i) => s.sel.includes(i)));
+  const scaled = lines.filter((l) => l.v === undefined && l.base && Math.abs(l.len - len) > .5), from = s.fertFrom && starts.find((x) => x.id === s.fertFrom);
+  const hint = [n && scaled.length ? 'Last time was on ' + Math.round(scaled[0].len) + ' m beds. ' + (scaled.length > 1 ? 'These are' : scaled[0].n + ' is') + ' worked out for ' + Math.round(len) + ' m.' : '', lens.length > 1 ? 'Your beds are ' + listAnd(lens.map(String)) + ' m long, so check one amount suits them all.' : ''].filter(Boolean).join(' ');
+  const heavy = lines.reduce((t, l) => t + (l.u === 'g' ? val(l) : l.u === 'kg' ? val(l) * 1000 : 0), 0) * n, bulk = lines.reduce((t, l) => t + (l.u === 'L' ? val(l) * 1000 : 0), 0) * n;
+  const filled = lines.length > 0 && lines.every((l) => val(l) > 0), ready = filled && n > 0, how = s.how || 'Side dress';
+  // Writes the same rows the planner's own fertiliser form writes: one record for each block, with amounts per bed.
+  const save = () => {
+    const date = s.date || today, by = s.by.trim(), now = new Date().toISOString(), blocks = BLOCKS.map(([k]) => k).filter((k) => s.sel.some((i) => BLOCK_OF[i] === k));
+    const entries = blocks.map((k) => {
+      const beds = s.sel.filter((i) => BLOCK_OF[i] === k).sort((x, y) => x.localeCompare(y, 'en', { numeric: true })), id = crypto.randomUUID(), cropsHere = [...new Set(beds.map((i) => CROP_OF[i]).filter(Boolean))];
+      const app = { id, Name: [date, cropsHere.join(', ') || how.toLowerCase(), bedRange(beds)].join(' · ').slice(0, 120), Date: date, 'Applied by': by || null, Program: [], Round: [], Block: FARM.blockId[k] ? [FARM.blockId[k]] : [], Beds: beds.map((i) => BED_ID[i]), Method: HOWS.find(([x]) => x === how)[1], Notes: '', 'Created at': now, Status: 'Logged' };
+      return { fert: true, app, items: lines.map((l, x) => ({ n: l.n, row: { id: crypto.randomUUID(), Application: [id], Product: l.n, 'Rate per bed': val(l), Unit: l.u, Total: Math.round(val(l) * beds.length * 1000) / 1000, Order: x + 1 } })) };
+    });
+    if (!store(OUTBOX_KEY, [...outbox(), ...entries])) { STATUS.problem = "This device couldn't store the record, so it is not saved. Free up some space and press Save again."; draw(); return; }
+    if (by) localStorage.setItem(BY_KEY, by);
+    set({ step: 'records', open: entries[0].app.id, filter: 'All', view: 'By date', q: '', fertOn: false, ferts: [], fertFrom: '', fertOpen: '', fertOther: null, sel: [], date: '', block: null });
+    flush();
+  };
+  const seg = (name, phone) => ({ n: name, on: how === name, pick: () => set({ how: name }), cls: how === name ? (phone ? 'sl-pick on' : 'seg on') : phone ? 'sl-pick' : 'seg' });
+  const text = !n ? (desk ? 'Pick the beds' : 'Pick the beds first') : ready ? 'Save fertiliser' : lines.length ? 'Fill in the amounts' : 'Add a product', where = b.whereText;
+  return {
+    isFert: true, fertDesk: desk, fertPhone: !desk && onStep, notBait: false, askTanks: false, showWaits: false, showFoods: false, isBaitDesk: false, isBuild: false, isBait: false, isGo: false, isEnd: false, byLabel: 'Put out by', ferts, hasFerts: lines.length > 0, hows: HOWS.map(([x]) => seg(x)), howsPhone: HOWS.map(([x]) => seg(x, true)),
+    startOptions: [['', 'Fresh start'], ...starts.map((x) => [x.id, x.r.why + ', ' + dayMonth(x.r.date) + (twice(x) ? ', ' + x.r.where.join(', ') : '')])], startValue: from ? s.fertFrom : '',
+    setStart: (e) => { const x = starts.find((y) => y.id === e.target.value); set({ fertFrom: x ? x.id : '', ferts: x ? x.good.map((i) => line(nearest(x.same), i)) : [], fertOpen: '', ...(x ? { how: x.r.why } : {}) }); },
+    dryOptions: [['', 'Add a product'], ...names.map((x) => [x, x]), ['+', 'Something else']], addDry: (e) => { const x = e.target.value; if (x === '+') set({ fertOther: '' }); else if (x) add(x); },
+    otherOpen: s.fertOther != null, otherName: s.fertOther || '', typeOther: (e) => set({ fertOther: e.target.value }), addOther: () => { const x = (s.fertOther || '').trim(); if (x && !lines.some((l) => l.n.toLowerCase() === x.toLowerCase())) add(names.find((y) => y.toLowerCase() === x.toLowerCase()) || x); },
+    fertHint: hint, boronNote: boron ? 'These beds also got boron ' + (boron.kind === 'Fertigation' ? 'through the drip ' : '') + 'on ' + dayMonth(boron.date) + '. Too much harms the crop, so check before adding more.' : '',
+    gives, hasGives: gives.length > 0, givesShare: !!crop, givesHead: crop ? "Share of 4 weeks' need, " + crop.crop : '', givesNote: 'A guide only' + (crop ? ", against 4 weeks' need for " + crop.crop : '') + '. The soil holds some of it back.',
+    fertNotes: [lines.some((l) => /protein meal/i.test(l.n)) ? "Protein Meal is counted at 12% nitrogen until the bag's figure is in, with about two thirds of it out in 4 weeks." : '', none.length ? 'Not counted until the bag figures are in: ' + listAnd(none) + '.' : '', noWeight.length ? listAnd(noWeight) + (noWeight.length > 1 ? ' need' : ' needs') + ' a weight for 1 litre before ' + (noWeight.length > 1 ? 'they count.' : 'it counts.') : ''].filter(Boolean).map((t) => ({ t })),
+    deskSummary: n ? [n + (n === 1 ? ' bed' : ' beds'), heavy ? qty(heavy, 'g') : '', bulk ? qty(bulk, 'mL') : ''].filter(Boolean).join(', ') : 'No beds picked yet', notReady: String(!ready),
+    ...(onStep ? { title: 'What went on', sub: n + (n === 1 ? ' bed' : ' beds'), canBack: !desk, back: () => set({ step: 'where' }), hasFoot: !desk, footNote: where, footCount: [heavy ? qty(heavy, 'g') : '', bulk ? qty(bulk, 'mL') : ''].filter(Boolean).join(', '), nextText: text, next: () => { if (ready) save(); }, nextStyle: { ...b.nextStyle, background: ready ? 'var(--ok)' : 'var(--line)', color: ready ? 'var(--ok-ink)' : 'var(--ink-3)' } }
+      : { nextText: s.block ? b.nextText : 'Next: what went on', next: () => { if (s.block) set({ block: null }); else if (n) set({ step: 'fert' }); } })
+  };
+}
+
+/* ---------- By crop: fed against needed ---------- */
+function cropVals(app, wide) {
+  const s = app.state, set = (x) => app.setState(x), groups = feedCrops(s.yields), g = groups.find((x) => x.key === s.feedCrop) || (wide ? groups[0] : null);
+  const place = (x) => (x.block.startsWith('GH-') ? 'Greenhouse ' + x.block.slice(3) : /^[A-Z]{1,2}$/.test(x.block) ? 'Plot ' + x.block : x.block), beds = (x) => { const r = bedRange(x.beds).slice(x.beds[0].replace(/\d+$/, '').length); return (x.beds.length > 1 ? 'beds ' : 'bed ') + r; };
+  const v = { byCrop: true, cropList: groups.map((x) => ({ n: x.crop, w: place(x) + ', ' + beds(x) + '. Day ' + x.day, on: x === g, cls: x === g ? 'cf-pick on' : 'cf-pick', open: () => set({ feedCrop: x.key, feedOpen: '', tries: {} }) })), noCrops: !groups.length, cropHome: wide || !g, cropOpen: !!g };
+  if (!g) return v;
+  const { list, unknown } = feedsFor(g, app.records(), s.kgL), next = !!s.feedNext, tries = s.tries || {}, today = todayISO(), recent = list.filter((f) => f.date > shiftDay(today, -AHEAD));
+  const usualList = recent.filter((f) => f.drip && !f.limit), dry = list.filter((f) => !f.drip && !f.leaf), sop = 16.5, meal = 15, mL = g.m * .75 * cfg('Manganese Liquid', s.rates).med / 1e4, len = g.m / g.beds.length, TRY = { sop: { K: sop * .41 / g.perM, S: sop * .18 / g.perM }, meal: { N: meal * .12 * .64 / g.perM }, mn: { Mn: mL * .1096 / g.plants, S: mL * .0652 / g.plants } };
+  const usual = (k) => fedSum(usualList, k, g.plants), tried = (k) => usual(k) + Object.keys(TRY).reduce((t, x) => t + (tries[x] && TRY[x][k] || 0), 0);
+  const NOTE = {
+    K: 'Drip and leaf feeds only cover a small part of the potassium. The soil and any side dressing carry the rest.', N: 'Fish feeds carry little nitrogen. Compost, protein meal and the soil carry the rest.', P: 'The soil usually supplies most of this.', S: 'Gypsum would add far more, once its bag figure is in.',
+    Mn: list.some((f) => f.drip && f.got.Mn) ? 'Some of this went through the drip. Your alkaline soil ties a lot of that up, so the plants got less than this shows.' : 'Your alkaline soil ties manganese up, so the leaf is the way in.', B: 'Too much boron is harmful, so more is not better here.', Zn: 'Your alkaline soil ties zinc up too. The need is a rough estimate.'
+  };
+  const keys = [...MAIN, ...(list.some((f) => f.got.Zn) ? ['Zn'] : [])], open = keys.includes(s.feedOpen) ? s.feedOpen : wide ? 'K' : '';
+  const rows = keys.map((k) => {
+    const small = TRACE.includes(k), m = small ? 1000 : 1, u = small ? 'mg' : 'g', got = next ? tried(k) : fedSum(list, k, g.plants), need = next ? needAhead(g, k, g.kg) : needTo(g, k, g.day, g.kg), bar = shareBar(got, need), on = k === open && !next;
+    return { k, key: 'feed-' + k, n: NUTRIENT[k], on, ...bar, got: gram(got * m) + ' ' + u, need: gram(need[0] * m) + ' to ' + gram(need[1] * m) + ' ' + u, line: gram(got * m) + ' ' + u + ' of ' + gram(need[0] * m) + ' to ' + gram(need[1] * m) + ' ' + u + ' a plant', cls: on ? 'cf-row on' : 'cf-row', note: NOTE[k], pick: () => set({ feedNext: false, feedOpen: on && !wide ? '' : k }),
+      feeds: list.filter((f) => f.got[k]).map((f) => ({ d: dayMonth(f.date), p: f.n + ', ' + qty(f.v, f.u) + (f.leaf ? ' on the leaf' : ''), g: gram(f.got[k] / g.plants * m) + ' ' + u })), noFeeds: !list.some((f) => f.got[k]) };
+  });
+  const cur = rows.find((r) => r.k === open) || rows[0], small = TRACE.includes(cur.k), D = Math.max(1, g.day), days = Array.from({ length: 41 }, (_, i) => i * D / 40), fed = (d) => fedSum(list.filter((f) => f.day <= d), cur.k, g.plants), top = Math.max(needTo(g, cur.k, D, g.kg)[1], fed(D)) * 1.08 || 1, X = (d) => (d / D * 600).toFixed(1), Y = (n) => (220 - n / top * 210).toFixed(1);
+  const move = (x, k) => { const need = needAhead(g, k, g.kg), was = usual(k); return NUTRIENT[k] + ' for the next 4 weeks: ' + (was ? shareBar(was, need).share : 'none') + ' now, ' + shareBar(was + TRY[x][k], need).share + ' with this.'; };
+  const tip = (id, title, what, why, k) => ({ key: 'tip-' + title, title, what, why, has: !!id, effect: id ? move(id, k) : '', on: !!tries[id], label: tries[id] ? 'Take it back out' : 'Try it', toggle: () => set({ tries: { ...tries, [id]: !tries[id] } }), cls: tries[id] ? 'cf-try on' : 'cf-try' });
+  const lastDry = (re) => dry.filter((f) => re.test(f.n)).pop(), hadSop = lastDry(/potassium sul|potash|^sop$/i), hadMeal = lastDry(/protein meal/i), fresh = (f) => f && f.date > shiftDay(today, -AHEAD), tunnel = TUNNELS.includes(g.block), short = (k) => shareBar(usual(k), needAhead(g, k, g.kg)).low < 100;
+  const tips = [
+    fresh(hadSop) ? tip('', 'Give the potassium sulphate time', 'It went on ' + dayMonth(hadSop.date) + '. Wait about 4 weeks from then before adding more.', 'It is counted under So far, not in the drip feeds below.') : short('K') ? tip('sop', 'Side dress potassium sulphate', roundAmount(sop * len, 'g') + ' g a bed, banded beside the row and watered in. It adds far more potassium than the drip can, and covers sulfur too.', (hadSop ? 'The last lot went on ' + dayMonth(hadSop.date) + '.' : 'None is logged on these beds since planting.') + ' Use one with papers showing it is a mined source.', 'K') : null,
+    fresh(hadMeal) ? tip('', 'Hold off on more nitrogen', 'Protein meal went on ' + dayMonth(hadMeal.date) + ' and is still coming out.', 'Too much nitrogen gives you leaf instead of fruit.') : short('N') ? tip('meal', 'Check the soil before adding nitrogen', (tunnel ? 'Take a ' + place(g) + ' reading in the Soil tab.' : 'Take a soil reading.') + ' If it reads low, try ' + roundAmount(meal * len, 'g') + ' g of protein meal a bed.', 'The soil may already hold enough. Too much nitrogen gives you leaf instead of fruit.', 'N') : null,
+    short('Mn') ? tip('mn', 'Put manganese on the leaf, not the drip', Math.round(mL) + ' mL of Manganese Liquid for these beds, as its own spray.', 'Only if a leaf test is low, or new leaves yellow between green veins. It is a restricted input, so keep the proof.', 'Mn') : null,
+    tip('', list.some((f) => f.got.B) ? 'Leave boron alone' : "Don't guess at boron", list.some((f) => f.got.B) ? 'The feeds you already use put some on, and too much does harm.' : 'None is logged here. Get a leaf or soil test before adding any, because too much does harm.', tunnel ? 'Phosphorus can wait too. It was high in the January tunnel soil test.' : '')
+  ].filter(Boolean);
+  const bump = (d) => () => set({ yields: { ...s.yields, [g.key]: Math.max(.5, Math.min(40, Math.round((g.kg + d) * 10) / 10)) } }), mid = shiftDay(g.date, Math.round(g.day / 2)), planted = dayMonth(g.date);
+  return Object.assign(v, {
+    ...(wide ? {} : { title: g.crop, sub: '', canBack: true, back: () => set({ feedCrop: '' }) }), cTitle: g.crop, cWhere: place(g) + ', ' + beds(g) + '. ' + (g.told ? '' : 'About ') + g.plants + ' plants, day ' + g.day + ' since planting on ' + planted + '.', cPlants: g.told ? '' : "Plant count worked out from the planner's spacing.",
+    feedNow: !next, feedNextOn: next, feedTabs: [['So far', false], ['Next 4 weeks', true]].map(([n, x]) => ({ n, on: next === x, cls: next === x ? 'sl-pick on' : 'sl-pick', pick: () => set({ feedNext: x }) })), feedHead: next ? 'Share of the need your feeds will meet' : 'Share of the need met by logged feeds', feedSub: next ? 'Your last 4 weeks of drip feeds run again, plus anything you try.' : 'From planting to today, for each plant. The paler end is the uncertain part.',
+    feedRows: rows, cur, fedHead: next ? 'Will get' : 'Fed', needLabel: 'Needed, ' + (small ? 'mg' : 'g') + ' a plant', bandPath: 'M' + days.map((d) => X(d) + ' ' + Y(needTo(g, cur.k, d, g.kg)[1])).join('L') + 'L' + days.slice().reverse().map((d) => X(d) + ' ' + Y(needTo(g, cur.k, d, g.kg)[0])).join('L') + 'Z', fedPath: 'M0 220' + [...new Set(list.filter((f) => f.got[cur.k]).map((f) => f.day))].sort((a, b) => a - b).map((d) => 'H' + X(d) + 'V' + Y(fed(d))).join('') + 'H600', day1: planted, dayMid: dayMonth(mid), dayNow: 'Today',
+    tips, kgText: g.kg.toFixed(1) + ' kg a plant', kgLess: bump(-.5), kgMore: bump(.5), kgNote: num((s.yields || {})[g.key]) ? 'Your figure.' : "From the planner's yield for this crop.",
+    leftOut: [dry.length || unknown.length ? '' : 'Nothing dry is logged on these beds for this crop. Log any that went on under Fertiliser and it will count here.', unknown.length ? 'Logged but not counted, because the bag figure or weight is missing: ' + listAnd(unknown) + '.' : '', "The soil supplies a lot as well, but the log can't measure it. A low figure doesn't mean the plants are short. A leaf test tells you that."].filter(Boolean).map((t) => ({ t }))
+  });
+}
+
 /* ---------- The spray flow ---------- */
 // The farm, filled in from the planner's own tables by setFarm() below.
 const CROP = {}, CROP_OF = {}, CROP_IDS = {}, AREA = {}, BLOCK_OF = {}, BED_ID = {}, WHP = {}, SPRAYERS = {};
@@ -740,7 +1072,7 @@ class SprayApp {
     };
   }
   // A job in progress survives the phone closing the page, for the rest of the day.
-  draft() { const d = stored(DRAFT_KEY, null); return d && Date.now() - d.at < 16 * 36e5 ? { ...d.state, step: ['build', 'go', 'end', 'soil'].includes(d.state.step) ? d.state.step : 'where' } : {}; }
+  draft() { const d = stored(DRAFT_KEY, null); return d && Date.now() - d.at < 16 * 36e5 ? { ...d.state, step: ['build', 'go', 'end', 'soil', 'fert'].includes(d.state.step) ? d.state.step : 'where' } : {}; }
   setState(x) {
     const before = this.state;
     this.state = { ...before, ...x };
@@ -749,7 +1081,7 @@ class SprayApp {
     store(DRAFT_KEY, { at: Date.now(), state: keep(DRAFT) });
     draw();
   }
-  records() { return [...outbox().map((e) => recordFrom(e.app, e.items.map((i) => ({ n: i.n, rate: i.row.Rate, unit: i.row.Unit, used: i.row['Amount used'] })), true)).reverse(), ...FARM.records.filter((r) => !outbox().some((e) => e.app.id === r.id))].sort((a, b) => b.date.localeCompare(a.date)); }
+  records() { return [...outbox().map((e) => e.fert ? fertFrom(e.app, e.items.map((i) => i.row), true) : recordFrom(e.app, e.items.map((i) => ({ n: i.n, rate: i.row.Rate, unit: i.row.Unit, used: i.row['Amount used'] })), true)).reverse(), ...[...FARM.records, ...FARM.ferts].filter((r) => !outbox().some((e) => e.app.id === r.id))].sort((a, b) => b.date.localeCompare(a.date)); }
   // Everything around the flow: which layout, the notice strip, and the computer versions of Records and Rates.
   shell(step, wide, rec) {
     const s = this.state, deskRecords = step === 'records' && wide, deskRates = step === 'rates' && wide, desk = wide && !deskRecords && !deskRates && step !== 'soil', bad = !!STATUS.problem;
@@ -759,7 +1091,7 @@ class SprayApp {
       rows.forEach(({ r }) => { r.rowStyle = { width: '100%', boxSizing: 'border-box', display: 'grid', gridTemplateColumns: '76px minmax(0, 1.5fr) minmax(0, 1fr)', gap: '18px', alignItems: 'center', padding: '11px 12px 11px 6px', border: 0, borderTop: '1px solid var(--line)', background: r === at.r ? 'var(--steel-tint)' : 'transparent', color: 'var(--ink)', font: '400 17px/1.35 var(--sans)', textAlign: 'left', cursor: 'pointer' }; });
       if (at) picked = { ...at.r, when: at.r.dow + ' ' + at.r.num + ' ' + at.m.name + ', ' + at.r.kind.toLowerCase() };
     }
-    const waiting = outbox().length, notice = [waiting ? (waiting === 1 ? '1 spray is' : waiting + ' sprays are') + ' saved on this device and will send when it can.' : '', STATUS.problem || (STATUS.offline ? 'No signal. Using the beds from ' + (FARM.at ? new Date(FARM.at).toLocaleDateString('en-AU', { day: 'numeric', month: 'long' }) : 'last time') + '.' : '')].filter(Boolean).join(' ');
+    const waiting = outbox().length, notice = [waiting ? (waiting === 1 ? '1 record is' : waiting + ' records are') + ' saved on this device and will send when it can.' : '', STATUS.problem || (STATUS.offline ? 'No signal. Using the beds from ' + (FARM.at ? new Date(FARM.at).toLocaleDateString('en-AU', { day: 'numeric', month: 'long' }) : 'last time') + '.' : '')].filter(Boolean).join(' ');
     return {
       screenKey: desk ? 'log' : step + (wide ? '-wide' : '') + (s.block || ''), isPhone: !wide, deskRecords, deskRates, picked, notice,
       rootStyle: {},
@@ -767,11 +1099,16 @@ class SprayApp {
       deskRateGroups: !deskRates ? [] : rateGroups(s.rates, (rates) => this.setState({ rates })).map((g) => ({ ...g, meansHead: { 'By area': 'Per 28 m bed', 'By strength': 'Per 15 L tank' }[g.name] || '', rows: g.rows.map((r) => ({ ...r, means: (r.bed || r.tank).replace(/ per (28 m bed|15 L tank)$/, ''), from: r.has ? r.short : r.src, fieldGrid: { display: 'grid', gridTemplateColumns: r.one ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))', gap: '8px' } })) }))
     };
   }
-  renderVals() { const v = this.sprayVals(); return this.state.step === 'soil' ? { ...v, ...soilVals(this, window.innerWidth >= WIDE) } : v; }
+  renderVals() {
+    const wide = window.innerWidth >= WIDE, v = this.sprayVals(), s = this.state;
+    if (s.step === 'soil') return { ...v, ...soilVals(this, wide) };
+    if (s.step === 'records' && s.view === 'By crop') { const c = cropVals(this, wide); return { ...v, ...c, phoneRecords: !wide && !c.cropOpen, phoneCrop: !wide && c.cropOpen, none: false }; }
+    return s.fertOn && s.step !== 'records' && s.step !== 'rates' ? { ...v, ...fertVals(this, v) } : v;
+  }
   sprayVals() {
     const s = { ...this.state }, set = (x) => this.setState(x), act = (x) => () => this.setState(x);
-    const step = s.step || 'where', wide = window.innerWidth >= WIDE, desk = wide && step !== 'records' && step !== 'rates' && step !== 'soil';
-    const area = s.sel.reduce((t, i) => t + AREA[i], 0), bait = s.items.length === 1 && s.items[0].n === 'Naturalure', zuc = bait && s.zucOn && !CROP[ZUC] ? s.zucBeds : 0, baitArea = area * CENTRES / 0.75 + zuc * ZUC_M * CENTRES;
+    const wide = window.innerWidth >= WIDE, fert = !!s.fertOn, asked = s.step || 'where', step = fert && ['build', 'go', 'end'].includes(asked) ? 'fert' : !fert && asked === 'fert' ? 'where' : asked, desk = wide && step !== 'records' && step !== 'rates' && step !== 'soil';
+    const area = s.sel.reduce((t, i) => t + AREA[i], 0), bait = !fert && s.items.length === 1 && s.items[0].n === 'Naturalure', zuc = bait && s.zucOn && !CROP[ZUC] ? s.zucBeds : 0, baitArea = area * CENTRES / 0.75 + zuc * ZUC_M * CENTRES;
     const known = { ...USED, ...s.learnt }, cropsIn = [...new Set(s.sel.map((i) => CROP_OF[i] || 'Empty beds'))];
     const kindOf = (i) => s.covs[groupOf(i)] || (known[CROP_OF[i]] || NEW).c, useOf = (i) => s.covs[groupOf(i)] ? COVER[s.covs[groupOf(i)]] : known[CROP_OF[i]] || NEW;
     const kinds = Object.keys(COVER).filter((c) => s.sel.some((i) => kindOf(i) === c)), cover = kinds.length === 1 ? kinds[0] : '', changed = s.sel.some((i) => s.covs[groupOf(i)]);
@@ -878,7 +1215,7 @@ class SprayApp {
       set({ step: 'records', open: id, filter: 'All', view: 'By date', q: '', mix: '', items: [], sel: [], zucOn: false, openItem: '', why: null, naming: false, adding: false, picking: false, gone: null, tanks: 1, half: false, wait: null, waits, date: '', job: null, covs: {}, learnt: !bait && area && one && cover ? { ...s.learnt, [cropsIn[0]]: { l: total * tank / (area / BED), m: useOf(s.sel[0]).m, c: cover, t: 'Last time ' + metres + ' m took ' + tk(total).toLowerCase() + ' of ' + tank + ' L.' } } : s.learnt });
       flush();
     };
-    const rec = recordView(this.records(), s, set);
+    const rec = recordView(this.records(), s, set), foodCrop = bait || !s.sel.length ? null : cropAt(s.sel, s.yields), foods = bait ? [] : nutrientRows(addUp(s.items.map((i) => nutrientsIn(i.n, i.r * BED / 1e4, PROD[i.n][1]))), 28, foodCrop, 1);
     const tk = (n) => n === 0.5 ? 'Half a tank' : n + (n === 1 ? ' tank' : ' tanks');
     // Bait: the label rate over each area at bed centres, put out as spots of up to 50 mL. Rounded up to whole spots, so each area keeps its own amount.
     const places1 = (ids) => [...new Set(ids.map((i) => BLOCK_OF[i]))].join(', ');
@@ -889,7 +1226,8 @@ class SprayApp {
     const spotCount = baitList.reduce((t, a) => t + a.count, 0), baitNow = bait ? items[0].now : 0, perBottle = (v) => qty(v / bottles, 'mL');
     const flow = { where: 'build', build: bait ? 'end' : 'go', go: 'end' }, prev = { build: 'where', go: 'build', end: bait ? 'build' : 'go' }, tidy = (n) => Math.round(n * 10) / 10;
     return {
-      ...rec, ...this.shell(step, wide, rec), date: s.date || todayISO(), today: todayISO(), setDate: (e) => set({ date: e.target.value }), by: s.by, setBy: (e) => set({ by: e.target.value }), blockRows: rec.blocks, flipView: () => set({ view: rec.byBlock ? 'By date' : 'By block' }), flipText: rec.byBlock ? 'By date' : 'By block',
+      ...rec, ...this.shell(step, wide, rec), date: s.date || todayISO(), today: todayISO(), setDate: (e) => set({ date: e.target.value }), by: s.by, setBy: (e) => set({ by: e.target.value }), blockRows: rec.blocks, nonePhone: rec.none, byLabel: 'Sprayed by', notFert: !fert, whereText, fertStep: step === 'fert', showFoods: !bait && items.length > 0 && foods.length > 0, foods, foodHead: foodCrop && foods.some((x) => x.known) ? "Share of a week's need, " + foodCrop.crop : '',
+      foodNote: 'A guide only. This is what lands on a 28 m bed' + (foodCrop ? ", against a week's need for " + foodCrop.crop : '') + '. Leaves take in just part of it.',
       wide, desk, isBaitDesk: desk && bait, askTanks: !bait && area > 0, hasItems: items.length > 0, whereSet: !!whereText, whereUnset: !whereText, anyBeds: nb > 0, clearBeds: act({ sel: [], zucOn: false }),
       whyOptions: [['', 'Pick one'], ...REASONS.map((n) => [n, n])], whyValue: items.length ? whyNow : s.why || '', setWhy: (e) => set({ why: e.target.value || null }),
       sprayer: s.sprayer, sprayerOptions: Object.keys(SPRAYERS).map((n) => [n, n + ', ' + SPRAYERS[n] + ' L']), setSprayer: (e) => set({ sprayer: e.target.value }),
@@ -903,7 +1241,7 @@ class SprayApp {
       title: { build: bait ? 'Fruit fly bait' : 'Build the spray', where: 'Where to?', go: name, end: 'Finish up', records: 'Records', rates: 'Rates' }[step],
       sub: { build: nb ? pl(nb, 'bed') : whereText, where: '', go: s.sprayer, end: '', records: rec.byBlock ? 'Last 8 weeks' : '', rates: '' }[step],
       isBuild: !desk && step === 'build' && !bait, isBait: !desk && step === 'build' && bait, baitHead: bottles > 1 ? 'Mix ' + bottles + ' bottles, each with' : 'Mix in your 1 L bottle', baitProduct: perBottle(baitNow), baitWater: perBottle(baitMix - baitNow), baitTotal: (bottles > 1 ? qty(baitMix, 'mL') + ' of mix in all, for ' : 'Makes ' + Math.round(baitMix) + ' mL, for ') + Math.round(baitArea) + ' m² of beds and paths.', baitAreas: baitList, baitSpots: pl(spotCount, 'spot') + ' in all', zucText: pl(s.zucBeds, 'bed'), fewerZuc: act({ zucBeds: Math.max(1, s.zucBeds - 1) }), moreZuc: act({ zucBeds: s.zucBeds + 1 }),
-      jobs: [box('Tank spray', !bait, act({ mix: bait ? '' : s.mix, items: bait ? [] : this.state.items, why: null })), box('Fruit fly bait', bait, act(bait ? {} : { mix: 'Fruit fly bait', items: lvl(['Naturalure']), why: null, job: null, openItem: '' }))], isWhere: !desk && step === 'where', isGo: !desk && step === 'go', isEnd: !desk && step === 'end', phoneRates: step === 'rates' && !wide, phoneRecords: step === 'records' && !wide,
+      jobs: [box('Tank spray', !bait && !fert, act({ fertOn: false, mix: bait ? '' : s.mix, items: bait ? [] : this.state.items, why: null })), box('Fruit fly bait', bait, act(bait ? {} : { fertOn: false, mix: 'Fruit fly bait', items: lvl(['Naturalure']), why: null, job: null, openItem: '' })), box('Fertiliser', fert, act({ fertOn: true, mix: bait ? '' : s.mix, items: bait ? [] : this.state.items }))].map((j) => ({ ...j, style: { ...j.style, padding: '4px 6px', font: '500 17px/1.2 var(--sans)' } })), isWhere: !desk && step === 'where', isGo: !desk && step === 'go', isEnd: !desk && step === 'end', phoneRates: step === 'rates' && !wide, phoneRecords: step === 'records' && !wide,
       rateGroups: step !== 'rates' ? [] : rateGroups(s.rates, (rates) => set({ rates })).map((g) => ({ ...g, rows: g.rows.map((r) => ({ ...r, open: s.openRate === r.n, toggle: act({ openRate: s.openRate === r.n ? '' : r.n }), unitText: 'All in ' + r.unit + '.', means: r.bed || r.tank, from: r.src + (r.split ? '. ' + r.split : '.') })) })),
       canBack: !!prev[step] || (step === 'where' && !!cur), notBait: !bait, jobText: area ? tk(planned) : 'No beds', fewer: act({ job: Math.max(0.5, planned - 0.5) }), extra: act({ job: planned + 0.5 }),
       groups: [...new Set(s.sel.map(groupOf))].map((g) => { const beds = s.sel.filter((i) => groupOf(i) === g), now = kindOf(beds[0]); return { n: g, m: Math.round(beds.reduce((t, i) => t + AREA[i], 0) / 0.75) + ' m', covers: Object.entries(COVER).map(([n, v]) => { const b = box(n, now === n, act({ covs: { ...s.covs, [g]: n }, job: desk ? s.job : null })); return { ...b, cls: now === n ? 'seg on' : 'seg', title: (n === 'Ground' ? 'About ' : '') + Math.round(tank / v.l * 28 / 5) * 5 + ' m of row per tank', aria: g + ': ' + n, m: (n === 'Ground' ? 'about ' : '') + Math.round(tank / v.l * 28 / 5) * 5 + ' m', style: { ...b.style, minHeight: '62px', padding: '6px 4px' } }; }) }; }),
@@ -938,7 +1276,7 @@ class SprayApp {
       next: () => { if (desk) { if (ready) save(); } else if (step === 'where' && cur) set({ block: null }); else if (!ready) return; else if (step === 'end') save(); else set({ step: flow[step], ...(step === 'where' ? { job: null } : {}), ...(step === 'build' ? { tanks: 1, half: planned === 0.5 } : {}) }); }, halfNote: planned === 0.5 ? 'This job only needs half a tank, so halve these.' : planned % 1 ? 'The last tank is only a half, so halve these for it.' : '',
       nextStyle: { height: '52px', border: 0, borderRadius: '14px', font: '650 18px var(--sans)', cursor: 'pointer', background: ready || cur ? 'var(--ok)' : 'var(--line)', color: ready || cur ? 'var(--ok-ink)' : 'var(--ink-3)' },
       hasTabs: !wide && ((step === 'where' && !cur) || step === 'records' || step === 'rates'),
-      tabs: [['New spray', 'where'], ['Records', 'records'], ['Rates', 'rates'], ['Soil', 'soil']].map(([n, k]) => ({ n, on: step === k || (desk && k === 'where'), cls: step === k || (desk && k === 'where') ? 'on' : '', pick: act({ step: k }), style: { minHeight: '52px', border: 0, borderTop: '3px solid ' + (step === k ? 'var(--steel)' : 'transparent'), background: 'transparent', color: step === k ? 'var(--steel)' : 'var(--ink-2)', font: '500 17px var(--sans)', padding: '0 2px', whiteSpace: 'nowrap', cursor: 'pointer' } }))
+      tabs: [['Log', 'where'], ['Records', 'records'], ['Rates', 'rates'], ['Soil', 'soil']].map(([n, k]) => ({ n, on: step === k || (desk && k === 'where'), cls: step === k || (desk && k === 'where') ? 'on' : '', pick: act({ step: k }), style: { minHeight: '52px', border: 0, borderTop: '3px solid ' + (step === k ? 'var(--steel)' : 'transparent'), background: 'transparent', color: step === k ? 'var(--steel)' : 'var(--ink-2)', font: '500 17px var(--sans)', padding: '0 2px', whiteSpace: 'nowrap', cursor: 'pointer' } }))
     };
   }
 }
@@ -1105,7 +1443,7 @@ function fill(from, scope, into) {
     if (n.nodeType !== 1) continue;
     if (n.localName === 'sc-if') { if (lookup(hole(n.getAttribute('value')), scope)) fill(n, scope, into); continue; }
     if (n.localName === 'sc-for') { for (const item of lookup(hole(n.getAttribute('list')), scope) || []) fill(n, { ...scope, [n.getAttribute('as')]: item }, into); continue; }
-    const el = document.createElement(n.localName);
+    const el = document.createElementNS(n.namespaceURI, n.localName); // the chart is SVG
     for (const { name, value } of n.attributes) {
       const p = hole(value), v = p ? lookup(p, scope) : value;
       if (name === 'onclick') el.onclick = v;
@@ -1198,7 +1536,7 @@ async function rows(table, query = '') {
 }
 
 /* ---------- The farm's beds, crops, products and records ---------- */
-const FARM = { at: 0, cropId: {}, records: [] }, STATUS = { offline: false, problem: '' };
+const FARM = { at: 0, cropId: {}, crop: {}, blockId: {}, plantings: [], records: [], ferts: [] }, STATUS = { offline: false, problem: '' };
 const ORDER = [['GH-1', 2], ['GH-2', 2], ['GH-3', 2], ['GH-4', 2], ['GH-5', 2], ['AB', 10], ['C', 10], ['D', 5], ['I', 5], ['E', 10], ['F', 10], ['G', 10], ['H', 10], ['Back A', 4], ['Back B', 6], ['Back C', 10]];
 const DROPPED = ['Seasol', 'Mag Sulphate'], SPRAYED = ['Foliar nutrient', 'Trace element', 'Pest & disease', 'Biological', 'Wetter-spreader', 'Other'];
 // Old sprays were logged against named areas with no beds in them. This is where those names point.
@@ -1207,7 +1545,7 @@ const rank = (block) => { const i = ORDER.findIndex(([n]) => n === block); retur
 let bedName = {}, cropName = {}, zoneName = {};
 function setFarm(d) {
   const S = PlannerShared, F = S.CFG.f, wrap = (list) => list.map(({ id, ...fields }) => ({ id, fields })), clear = (o) => Object.keys(o).forEach((k) => delete o[k]);
-  [CROP, CROP_OF, CROP_IDS, AREA, BLOCK_OF, BED_ID, WHP, SPRAYERS, FARM.cropId].forEach(clear);
+  [CROP, CROP_OF, CROP_IDS, AREA, BLOCK_OF, BED_ID, WHP, SPRAYERS, FARM.cropId, FARM.crop, FARM.blockId].forEach(clear);
   bedName = {}; cropName = {}; zoneName = {};
   const groups = {};
   S.parseBeds(wrap(d.beds)).forEach((b) => {
@@ -1218,8 +1556,11 @@ function setFarm(d) {
   });
   const known = ORDER.filter(([n]) => groups[n]);
   BLOCKS = [...known, ...Object.keys(groups).filter((n) => !known.some(([k]) => k === n)).sort().map((n) => [n, 10])].map(([n, span]) => [n, groups[n].sort((a, b) => a.localeCompare(b, 'en', { numeric: true })), span]);
-  d.crops.forEach((c) => { cropName[c.id] = c.Crop; FARM.cropId[c.Crop] = c.id; });
-  S.parsePlantings(wrap(d.plantings), cropName).filter((p) => (p.status === 'In ground' || p.status === 'Harvesting') && !p.parked && !p.failed && !p.skipped).forEach((p) => p.bedIds.forEach((id) => {
+  d.crops.forEach((c) => { cropName[c.id] = c.Crop; FARM.cropId[c.Crop] = c.id; FARM.crop[c.id] = c; });
+  (d.blocks || []).forEach((b) => { FARM.blockId[String(b.Name).replace('Back Paddock', 'Back')] = b.id; });
+  const own = Object.fromEntries(d.plantings.map((p) => [p.id, p]));
+  FARM.plantings = S.parsePlantings(wrap(d.plantings), cropName).filter((p) => (p.status === 'In ground' || p.status === 'Harvesting') && !p.parked && !p.failed && !p.skipped).map((p) => ({ ...p, inRow: own[p.id]['In-row spacing cm'], rows: own[p.id]['Number of rows'] }));
+  FARM.plantings.forEach((p) => p.bedIds.forEach((id) => {
     const bed = bedName[id];
     if (!bed || !cropName[p.cropId]) return;
     if (!(CROP[p.crop] ||= []).includes(bed)) CROP[p.crop].push(bed);
@@ -1235,6 +1576,9 @@ function setFarm(d) {
   const productName = Object.fromEntries(d.products.map((p) => [p.id, p.Name])), byApp = {};
   d.items.forEach((i) => { const a = (i[F.sai_app] || [])[0]; (byApp[a] ||= []).push(i); });
   FARM.records = d.apps.filter((a) => a.Status !== 'Planned' && a.Date).map((a) => recordFrom(a, (byApp[a.id] || []).sort((x, y) => (x.Order || 0) - (y.Order || 0)).map((i) => ({ n: productName[(i.Product || [])[0]] || 'Unknown product', rate: i.Rate, unit: i.Unit, used: i['Amount used'] })), false));
+  const fertItems = {};
+  (d.fertItems || []).forEach((i) => (i.Application || []).forEach((a) => { (fertItems[a] ||= []).push(i); }));
+  FARM.ferts = (d.ferts || []).filter((f) => f.Status !== 'Planned' && f.Date).map((f) => fertFrom(f, (fertItems[f.id] || []).sort((x, y) => (x.Order || 0) - (y.Order || 0)), false));
   FARM.dressings = (d.ferts || []).filter((f) => f.Status !== 'Planned' && f.Date).map((f) => ({ date: f.Date, where: [...new Set((f.Beds || []).map((id) => BLOCK_OF[bedName[id]]).filter(Boolean))], via: f.Method === 'Fertigation' ? 'drip' : 'dressing', items: (d.fertItems || []).filter((i) => (i.Application || []).includes(f.id)).map((i) => i.Product) }));
   FARM.soil = (d.soil || []).map((c) => ({ id: c.id, date: c.Date, block: c.Block, crop: c.Crop, by: c['Checked by'] || '', signs: c.Signs || [], flags: c.Flags || [] }));
   const waitingSpots = stored(SOIL_OUT_KEY, []).filter((e) => e.table === 'soil_spots').map((e) => e.row.id), spots = soilKept();
@@ -1252,7 +1596,7 @@ function recordFrom(a, items, pending) {
   where.sort((x, y) => rank(x) - rank(y));
   const waits = app.state.waits, noted = (mark) => (lines.find((l) => l.startsWith(mark)) || '').slice(mark.length);
   return {
-    id: a.id, pending, waits: ours ? noted(WAIT_NOTE) : '', date: a.Date, kind: fert ? 'Fertigation' : 'Spray', why: a['Reason / target'] || '', by: a['Sprayed by'], area, wait: a['WHP days'],
+    id: a.id, pending, on: beds, spot, waits: ours ? noted(WAIT_NOTE) : '', date: a.Date, kind: fert ? 'Fertigation' : 'Spray', why: a['Reason / target'] || '', by: a['Sprayed by'], area, wait: a['WHP days'],
     where: where.length ? where : [spot || 'No place recorded'],
     beds: ours ? lines.filter((l) => l !== NOTE_MARK && !l.startsWith(WAIT_NOTE) && !l.startsWith(UNSET_NOTE)) : [[crops.join(', '), beds.length ? bedRange(beds) : zones.length ? 'No beds, it was logged as an area' : 'No beds recorded'].filter(Boolean).join(', ')],
     how: [fert ? (a['Mix volume L'] ? a['Mix volume L'] + ' L drum' : 'Fertigation') : a.Sprayer ? a.Sprayer + ' sprayer' : ours ? 'Bait bottle' : 'Sprayer not recorded', tanks ? tanks + (tanks === 1 ? ' tank' : ' tanks') : '', litres && !fert && tanks ? litres + ' L' : '', fert && a['Run minutes'] ? a['Run minutes'] + ' min' : ''].filter(Boolean).join(', '),
@@ -1265,9 +1609,9 @@ function recordFrom(a, items, pending) {
 }
 let loading = null, loadedAt = 0;
 const load = () => loading || (loading = (async () => {
-  const [beds, crops, plantings, products, settings, zones, apps, items, ferts, fertItems, soil, spots] = await Promise.all([rows('beds'), rows('crops'), rows('plantings', '&Status=in.("In ground","Harvesting")'), rows('spray_products'), rows('farm_settings'), rows('spray_zones'), rows('spray_applications'), rows('spray_application_items'), ...['fert_applications', 'fert_application_items', 'soil_checks', 'soil_spots'].map((t) => rows(t).catch((e) => { if (e instanceof Refused) return []; throw e; }))]);
+  const [beds, crops, plantings, products, settings, zones, apps, items, ferts, fertItems, soil, spots, blocks] = await Promise.all([rows('beds'), rows('crops'), rows('plantings', '&Status=in.("In ground","Harvesting")'), rows('spray_products'), rows('farm_settings'), rows('spray_zones'), rows('spray_applications'), rows('spray_application_items'), ...['fert_applications', 'fert_application_items', 'soil_checks', 'soil_spots', 'blocks'].map((t) => rows(t).catch((e) => { if (e instanceof Refused) return []; throw e; }))]);
   if (!beds.length) throw new Refused('The planner sent back no beds.');
-  const d = { at: Date.now(), beds, crops, plantings, products, settings, zones, apps, items, ferts, fertItems, soil, spots };
+  const d = { at: Date.now(), beds, crops, plantings, products, settings, zones, apps, items, ferts, fertItems, soil, spots, blocks };
   store(FARM_KEY, d); setFarm(d); loadedAt = Date.now(); STATUS.offline = false; if (!outbox().length) STATUS.problem = '';
 })().catch(trouble).finally(() => { loading = null; draw(); }));
 function trouble(e) {
@@ -1277,8 +1621,8 @@ function trouble(e) {
   STATUS.offline = true;
 }
 
-/* ---------- Sending sprays ---------- */
-// Each spray is stored here first and only let go once the planner has it. Ids are made on this device, so sending one twice can't log it twice.
+/* ---------- Sending records ---------- */
+// Each record is stored here first and only let go once the planner has it. Ids are made on this device, so sending one twice can't log it twice.
 const post = (table, body) => rest(table + '?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' }, body: JSON.stringify(body) });
 // Finds the planner's own row for a product, and adds one only when the planner has never heard of it.
 // Names are compared here, not in the address, and a row with a category wins over a bare one of the same name.
@@ -1296,13 +1640,14 @@ const flush = () => flushing || (flushing = (async () => {
   let sent = 0;
   STATUS.problem = '';
   while (outbox().length) {
-    const e = outbox()[0], items = [];
-    for (const i of e.items) items.push({ ...i.row, Product: [await productId(i.n, i.row.Unit)] });
-    await post('spray_applications', e.app);
-    await post('spray_application_items', items);
+    const e = outbox()[0], table = e.fert ? 'fert_application' : 'spray_application', items = [];
+    // The fertiliser log keeps a product's name, the spray log its id.
+    for (const i of e.items) items.push(e.fert ? i.row : { ...i.row, Product: [await productId(i.n, i.row.Unit)] });
+    await post(table + 's', e.app);
+    await post(table + '_items', items);
     // Read the log back before letting go of this device's copy.
-    const there = await (await rest('spray_application_items?select=id&id=in.(' + items.map((i) => i.id).join(',') + ')')).json();
-    if (there.length !== items.length) throw new Refused('the spray went but its products did not.');
+    const there = await (await rest(table + '_items?select=id&id=in.(' + items.map((i) => i.id).join(',') + ')')).json();
+    if (there.length !== items.length) throw new Refused('the ' + (e.fert ? 'fertiliser' : 'spray') + ' record went but its products did not.');
     store(OUTBOX_KEY, outbox().filter((x) => x.app.id !== e.app.id));
     sent++;
   }
