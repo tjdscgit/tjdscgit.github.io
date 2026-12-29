@@ -99,6 +99,26 @@ select.in { cursor: pointer; }
 .save { flex: none; height: 42px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--ok); color: var(--ok-ink); font: 650 17px var(--sans); cursor: pointer; }
 .save:hover { filter: brightness(1.08); }
 .save[aria-disabled="true"] { background: var(--line); color: var(--ink-2); cursor: default; filter: none; }
+/* The note after a log is saved, and the form that changes a record */
+.done { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding: 12px 14px; border-radius: 10px; background: var(--ok-tint); }
+.done.wait { background: var(--amber-tint); }
+.done b { display: block; font-weight: 650; }
+.done .link { padding: 6px 0 0; }
+.ed h3 { margin: 20px 0 6px; font: 650 18px/1.2 var(--serif); }
+.ed .row { display: grid; grid-template-columns: minmax(0, 1fr) 96px 72px 30px; gap: 0 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+.ed .row b { font-weight: 650; }
+.ed .row .in { width: 100%; }
+.ed .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.ed .fields .in { width: 100%; }
+.ed .pads { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.pad { min-width: 36px; height: 34px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 8px; background: none; color: var(--ink); font: 500 16px var(--sans); cursor: pointer; }
+.pad.on { background: var(--steel); border-color: var(--steel); color: var(--paper); }
+.ed .acts { position: sticky; bottom: 0; display: flex; align-items: center; gap: 18px; margin-top: 14px; padding: 12px 0; background: var(--paper-2); border-top: 1px solid var(--line); }
+.ed.big .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ed.big .in { width: 100%; height: 48px; font-size: 17px; border-radius: 10px; }
+.ed.big .row { grid-template-columns: minmax(0, 1fr) 92px 74px 44px; }
+.ed.big .x, .ed.big .pad { min-width: 44px; height: 44px; }
+.ed.big .link { min-height: 44px; }
 /* Nutrient bars, the fertiliser rows and the crop feed view */
 .nu-bar { display: block; position: relative; height: 10px; border-radius: 5px; background: var(--paper-3); overflow: hidden; }
 .nu-bar i { position: absolute; top: 0; bottom: 0; background: var(--steel); }
@@ -235,6 +255,7 @@ p.sl-dim { margin: 6px 0 0; }
 </div>
 <div class="form">
 <div class="form-body">
+<sc-if value="{{ done }}"><div class="{{ done.cls }}" role="status" data-key="done"><span><b>{{ done.head }}</b>{{ done.text }}<br><button class="link" onClick="{{ done.see }}">See or change it in Records</button></span><button class="x" onClick="{{ done.close }}" aria-label="Hide this note">✕</button></div></sc-if>
 <div class="line" style="padding: 0 0 14px"><span class="segs"><sc-for list="{{ jobs }}" as="j"><button class="{{ j.cls }}" onClick="{{ j.pick }}" aria-pressed="{{ j.on }}">{{ j.n }}</button></sc-for></span></div>
 <div class="fields">
 <label><span>Date</span><input class="in" id="spray-date" type="date" max="{{ today }}" value="{{ date }}" onChange="{{ setDate }}" style="width: 150px"></label>
@@ -403,6 +424,7 @@ p.sl-dim { margin: 6px 0 0; }
 <sc-if value="{{ isWhere }}">
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 16px">
 <sc-if value="{{ wholeFarm }}">
+<sc-if value="{{ done }}"><div class="{{ done.cls }}" role="status" data-key="done"><span><b>{{ done.head }}</b>{{ done.text }}<br><button class="link" onClick="{{ done.see }}">See or change it in Records</button></span><button class="x" onClick="{{ done.close }}" aria-label="Hide this note">✕</button></div></sc-if>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px"><sc-for list="{{ jobs }}" as="j"><button onClick="{{ j.pick }}" aria-pressed="{{ j.on }}" style="{{ j.style }}">{{ j.n }}</button></sc-for></div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px"><sc-for list="{{ crops }}" as="c"><button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">{{ c.n }}</button></sc-for></div>
 <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px">
@@ -471,13 +493,14 @@ p.sl-dim { margin: 6px 0 0; }
 </sc-for>
 </sc-for>
 </div>
-<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div id="rec-side" style="{{ sideStyle }}">
+<sc-if value="{{ ed }}"><div style="background: var(--paper-2); border-radius: 12px; padding: 20px 22px" data-key="ed-panel"><div data-use="editor"></div></div></sc-if>
 <sc-if value="{{ picked }}">
 <div style="background: var(--paper-2); border-radius: 12px; padding: 20px 22px">
 <div style="color: var(--ink-2)">{{ picked.when }}</div>
 <div style="font-family: var(--serif); font-size: 24px; line-height: 1.2; font-weight: 650; margin: 4px 0 12px">{{ picked.where }}</div>
 <sc-for list="{{ picked.items }}" as="i"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(70px, auto); gap: 12px; padding: 6px 0; border-top: 1px solid var(--paper-3)"><span>{{ i.n }}</span><b style="font-weight: 650">{{ i.v }}</b><span style="text-align: right; color: var(--ink-2)">{{ i.ha }}</span></div></sc-for>
-<div style="border-top: 1px solid var(--paper-3); padding-top: 10px; margin-top: 4px"><sc-for list="{{ picked.beds }}" as="b"><div>{{ b.t }}</div></sc-for><sc-if value="{{ picked.how }}"><div>{{ picked.how }}</div></sc-if><div>{{ picked.areaText }}</div><div>{{ picked.by }}</div><sc-if value="{{ picked.isSpray }}"><div>Harvest wait: {{ picked.wait }}</div></sc-if><sc-if value="{{ picked.hasIn }}"><div style="margin-top: 14px"><b style="font: 650 17px/1.2 var(--serif)">Nutrients in it, each bed</b><sc-for list="{{ picked.inIt }}" as="x"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0"><span>{{ x.n }}</span><b style="font-weight: 650">{{ x.v }}</b></div></sc-for></div></sc-if><sc-if value="{{ picked.link }}"><a href="{{ picked.href }}" style="display: block; padding: 12px 0 0; color: var(--steel); font-weight: 500; text-decoration: none">Change or delete it in the planner</a></sc-if></div>
+<div style="border-top: 1px solid var(--paper-3); padding-top: 10px; margin-top: 4px"><sc-for list="{{ picked.beds }}" as="b"><div>{{ b.t }}</div></sc-for><sc-if value="{{ picked.how }}"><div>{{ picked.how }}</div></sc-if><div>{{ picked.areaText }}</div><div>{{ picked.by }}</div><sc-if value="{{ picked.isSpray }}"><div>Harvest wait: {{ picked.wait }}</div></sc-if><sc-if value="{{ picked.hasIn }}"><div style="margin-top: 14px"><b style="font: 650 17px/1.2 var(--serif)">Nutrients in it, each bed</b><sc-for list="{{ picked.inIt }}" as="x"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0"><span>{{ x.n }}</span><b style="font-weight: 650">{{ x.v }}</b></div></sc-for></div></sc-if><sc-if value="{{ picked.saved }}"><div class="say ok" role="status">{{ picked.saved }}</div></sc-if><button onClick="{{ picked.change }}" style="margin-top: 14px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; color: var(--ink); font: 500 17px var(--sans); cursor: pointer">Change this record</button><sc-if value="{{ picked.link }}"><a href="{{ picked.href }}" style="display: block; padding: 12px 0 0; color: var(--steel); font-weight: 500; text-decoration: none">Delete it in the planner</a></sc-if></div>
 </div>
 </sc-if>
 </div>
@@ -532,7 +555,7 @@ p.sl-dim { margin: 6px 0 0; }
 <sc-if value="{{ r.open }}">
 <div style="padding: 2px 16px 16px 74px; display: grid; gap: 6px">
 <sc-for list="{{ r.items }}" as="i"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(66px, auto); gap: 10px"><span>{{ i.n }}</span><b style="font-weight: 650">{{ i.v }}</b><span style="text-align: right; color: var(--ink-2)">{{ i.ha }}</span></div></sc-for>
-<div style="border-top: 1px solid var(--line); padding-top: 8px; font-size: 16px"><sc-for list="{{ r.beds }}" as="b"><div>{{ b.t }}</div></sc-for><sc-if value="{{ r.how }}"><div>{{ r.how }}</div></sc-if><div>{{ r.areaText }}</div><div>{{ r.by }}</div><sc-if value="{{ r.isSpray }}"><div>Harvest wait: {{ r.wait }}</div></sc-if><sc-if value="{{ r.hasIn }}"><div style="margin-top: 14px"><b style="font: 650 17px/1.2 var(--serif)">Nutrients in it, each bed</b><sc-for list="{{ r.inIt }}" as="x"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0"><span>{{ x.n }}</span><b style="font-weight: 650">{{ x.v }}</b></div></sc-for></div></sc-if><sc-if value="{{ r.link }}"><a href="{{ r.href }}" style="display: block; padding: 12px 0 4px; color: var(--steel); font-weight: 500; text-decoration: none">Change or delete it in the planner</a></sc-if></div>
+<div style="border-top: 1px solid var(--line); padding-top: 8px; font-size: 16px"><sc-for list="{{ r.beds }}" as="b"><div>{{ b.t }}</div></sc-for><sc-if value="{{ r.how }}"><div>{{ r.how }}</div></sc-if><div>{{ r.areaText }}</div><div>{{ r.by }}</div><sc-if value="{{ r.isSpray }}"><div>Harvest wait: {{ r.wait }}</div></sc-if><sc-if value="{{ r.hasIn }}"><div style="margin-top: 14px"><b style="font: 650 17px/1.2 var(--serif)">Nutrients in it, each bed</b><sc-for list="{{ r.inIt }}" as="x"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 5px 0"><span>{{ x.n }}</span><b style="font-weight: 650">{{ x.v }}</b></div></sc-for></div></sc-if><sc-if value="{{ r.saved }}"><div class="say ok" role="status">{{ r.saved }}</div></sc-if><button onClick="{{ r.change }}" style="margin-top: 14px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; color: var(--ink); font: 500 17px var(--sans); cursor: pointer">Change this record</button><sc-if value="{{ r.link }}"><a href="{{ r.href }}" style="display: block; padding: 12px 0 4px; color: var(--steel); font-weight: 500; text-decoration: none">Delete it in the planner</a></sc-if></div>
 </div>
 </sc-if>
 </div>
@@ -548,6 +571,8 @@ p.sl-dim { margin: 6px 0 0; }
 </sc-if>
 </div>
 </sc-if>
+
+<sc-if value="{{ phoneEdit }}"><div data-key="ed-phone" style="flex: 1; min-height: 0; overflow-y: auto; padding: 4px 16px 24px"><div data-use="editor"></div></div></sc-if>
 
 <sc-if value="{{ phoneCrop }}">
 <div class="cf-phone" data-key="crop-feed" style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 0 20px">
@@ -659,6 +684,28 @@ p.sl-dim { margin: 6px 0 0; }
 </sc-if>
 </div>
 </template>
+<!-- Changing a saved record. Used in the computer's side panel and on its own phone screen. -->
+<template id="editor"><div class="{{ ed.cls }}">
+<sc-if value="{{ ed.wide }}"><div style="font: 650 24px/1.2 var(--serif)">Change this record</div></sc-if>
+<div class="dim" style="margin: 4px 0 14px">{{ ed.about }}</div>
+<div class="fields">
+<label><span>Date</span><input class="in" id="ed-date" type="date" max="{{ today }}" value="{{ ed.date }}" onChange="{{ ed.setDate }}"></label>
+<label><span>{{ ed.byLabel }}</span><input class="in" id="ed-by" type="text" autocomplete="off" value="{{ ed.by }}" onChange="{{ ed.setBy }}"></label>
+<sc-if value="{{ ed.hasWhy }}"><label><span>What for</span><select class="in" id="ed-why" options="{{ ed.whyOptions }}" value="{{ ed.why }}" onChange="{{ ed.setWhy }}"></select></label></sc-if>
+<sc-if value="{{ ed.tanky }}"><label><span>Sprayer</span><select class="in" id="ed-sprayer" options="{{ ed.sprayerOptions }}" value="{{ ed.sprayer }}" onChange="{{ ed.setSprayer }}"></select></label>
+<label><span>Tanks used</span><input class="in" id="ed-tanks" type="text" inputmode="decimal" autocomplete="off" value="{{ ed.tanks }}" onChange="{{ ed.setTanks }}"></label></sc-if>
+<sc-if value="{{ ed.isSpray }}"><label><span>Harvest wait, days</span><input class="in" id="ed-wait" type="text" inputmode="numeric" autocomplete="off" placeholder="Not set" value="{{ ed.wait }}" onChange="{{ ed.setWait }}"></label></sc-if>
+</div>
+<h3>What went on, {{ ed.each }}</h3>
+<sc-for list="{{ ed.rows }}" as="i"><div class="row" data-key="{{ i.key }}"><b>{{ i.n }}</b><input class="in" id="{{ i.id }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ i.aria }}" value="{{ i.v }}" onChange="{{ i.type }}"><sc-if value="{{ i.pickUnit }}"><select class="in" id="{{ i.uid }}" aria-label="{{ i.uAria }}" options="{{ i.units }}" value="{{ i.u }}" onChange="{{ i.unit }}"></select></sc-if><sc-if value="{{ i.setUnit }}"><span>{{ i.u }}</span></sc-if><button class="x" onClick="{{ i.drop }}" aria-label="{{ i.xAria }}">✕</button></div></sc-for>
+<select class="in" id="ed-add" aria-label="Add a product" options="{{ ed.addOptions }}" value="" onChange="{{ ed.add }}" style="margin-top: 8px"></select>
+<h3>{{ ed.bedHead }}</h3>
+<sc-for list="{{ ed.blocks }}" as="b"><div data-key="{{ b.key }}"><div class="line" style="padding: 0"><span>{{ b.n }}</span><button class="link" onClick="{{ b.all }}">{{ b.allText }}</button></div><div class="pads"><sc-for list="{{ b.beds }}" as="d"><button class="{{ d.cls }}" onClick="{{ d.pick }}" aria-pressed="{{ d.on }}" aria-label="{{ d.id }}">{{ d.n }}</button></sc-for></div></div></sc-for>
+<select class="in" id="ed-block" aria-label="{{ ed.blockLabel }}" options="{{ ed.blockOptions }}" value="" onChange="{{ ed.addBlock }}"></select>
+<sc-if value="{{ ed.hasNotes }}"><h3>Notes</h3><input class="in" id="ed-notes" type="text" autocomplete="off" aria-label="Notes" value="{{ ed.notes }}" onChange="{{ ed.setNotes }}" style="width: 100%"></sc-if>
+<sc-if value="{{ ed.nag }}"><div class="say ask" role="status">{{ ed.nag }}</div></sc-if>
+<sc-if value="{{ ed.wide }}"><div class="acts"><button class="save" onClick="{{ ed.save }}" aria-disabled="{{ ed.off }}">{{ ed.saveText }}</button><button class="link" onClick="{{ ed.cancel }}">Cancel</button></div></sc-if>
+</div></template>
 
 <script src="/roseberry-planner/planner-shared.js"></script>
 <script>
@@ -697,7 +744,7 @@ const recordView = (records, s, set) => {
     const d = day(r.date), name = MONTHS[d.getMonth()] + (d.getFullYear() === new Date().getFullYear() ? '' : ' ' + d.getFullYear());
     if (!months.length || months[months.length - 1].name !== name) months.push({ name, rows: [] });
     const open = s.open === r.id, miss = r.miss;
-    months[months.length - 1].rows.push({ num: d.getDate(), dow: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()], open, name: r.items.length > 3 ? r.items[0][0] + ' + ' + (r.items.length - 1) + ' more' : r.items.map((i) => i[0]).join(' + '), where: places(r.where), kind: r.kind, kindWhy: [r.kind, r.fert ? r.why.toLowerCase() : r.why, r.pending ? 'not sent yet' : ''].filter(Boolean).join(', '), link: !r.pending, href: '/roseberry-planner/roseberry-planner.html?view=' + (r.fert ? 'fertrec' : 'sprayrec'), isSpray: !r.fert, ...inside(r), dot: { flex: 'none', ...markOf(r, 10) }, items: r.items.map(([n, v, u, h]) => ({ n, v: v ? qty(v, u) : 'no amount', ha: h })), how: r.how, beds: r.beds.map((t) => ({ t })), by: r.by || 'No name recorded', areaText: r.area ? r.area + ' m² of bed' : 'No bed area recorded', wait: r.waits ? r.waits + (miss.length ? '. Not set for ' + miss.join(' and ') : '') : miss.length ? 'Not set for ' + miss.join(' and ') : r.wait ? r.wait + (r.wait === 1 ? ' day' : ' days') : '0 days', total: r.items.map(([, v, u]) => qty(v, u)).join(' + '), toggle: () => set({ open: open ? '' : r.id }), bg: { background: open ? 'var(--steel-tint)' : 'transparent' } });
+    months[months.length - 1].rows.push({ num: d.getDate(), dow: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()], open, name: r.items.length > 3 ? r.items[0][0] + ' + ' + (r.items.length - 1) + ' more' : r.items.map((i) => i[0]).join(' + '), where: places(r.where), kind: r.kind, kindWhy: [r.kind, r.fert ? r.why.toLowerCase() : r.why, r.pending ? 'not sent yet' : ''].filter(Boolean).join(', '), link: !r.pending, href: '/roseberry-planner/roseberry-planner.html?view=' + (r.fert ? 'fertrec' : 'sprayrec'), isSpray: !r.fert, ...inside(r), dot: { flex: 'none', ...markOf(r, 10) }, items: r.items.map(([n, v, u, h]) => ({ n, v: v ? qty(v, u) : 'no amount', ha: h })), how: r.how, beds: r.beds.map((t) => ({ t })), by: r.by || 'No name recorded', areaText: r.area ? r.area + ' m² of bed' : 'No bed area recorded', wait: r.waits ? r.waits + (miss.length ? '. Not set for ' + miss.join(' and ') : '') : miss.length ? 'Not set for ' + miss.join(' and ') : r.wait ? r.wait + (r.wait === 1 ? ' day' : ' days') : '0 days', total: r.items.map(([, v, u]) => qty(v, u)).join(' + '), saved: s.changed === r.id ? (r.pending ? 'Your change is saved on this device and will send when it can.' : 'Your change is saved.') : '', change: () => { set({ open: r.id, changed: '', view: 'By date', edit: editStart(r) }); const p = document.getElementById('rec-side'); if (p) p.scrollTop = 0; }, toggle: () => set(s.edit ? { edit: { ...s.edit, nag: true } } : { open: open ? '' : r.id, changed: '' }), bg: { background: open ? 'var(--steel-tint)' : 'transparent' } });
   });
   months.forEach((m) => { m.count = m.rows.length + (m.rows.length === 1 ? ' record' : ' records'); });
   const names = [...new Set(hit.flatMap((r) => r.where))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
@@ -929,11 +976,12 @@ const howOf = (method) => /fertig/i.test(method || '') ? '' : /side|band/i.test(
 const roundAmount = (v, u) => u === 'g' || u === 'mL' ? (v >= 100 ? Math.round(v / 10) * 10 : Math.round(v)) : Math.round(v * 100) / 100;
 const small = (v, u) => u === 'kg' ? [v * 1000, 'g'] : u === 'L' ? [v * 1000, 'mL'] : [v, u || 'g'];
 // One row of the planner's fertiliser log, in the shape recordView() wants. Its rates are per bed.
-function fertFrom(a, items, pending) {
+function fertFrom(a, rowsOf, pending) {
+  const items = rowsOf.map((i) => i.row);
   const on = (a.Beds || []).map((id) => bedName[id]).filter(Boolean), drip = /fertig/i.test(a.Method || ''), n = on.length || 1, where = [...new Set(on.map((b) => BLOCK_OF[b]))].sort((x, y) => rank(x) - rank(y));
   const list = items.map((i) => { const per = i['Rate per bed'] != null ? i['Rate per bed'] : (i.Total || 0) / n, [e, u] = small(per, i.Unit); return { n: i.Product || 'Unknown product', per, unit: i.Unit || 'g', e, v: i.Total != null ? small(i.Total, i.Unit)[0] : e * n, u }; });
   return {
-    id: a.id, pending, fert: true, date: a.Date, kind: drip ? 'Fertigation' : 'Fertiliser', why: drip ? '' : howOf(a.Method), by: a['Applied by'], area: Math.round(on.reduce((t, b) => t + AREA[b], 0)), miss: [], where: where.length ? where : ['No place recorded'],
+    id: a.id, raw: { a, items: rowsOf }, pending, fert: true, date: a.Date, kind: drip ? 'Fertigation' : 'Fertiliser', why: drip ? '' : howOf(a.Method), by: a['Applied by'], area: Math.round(on.reduce((t, b) => t + AREA[b], 0)), miss: [], where: where.length ? where : ['No place recorded'],
     beds: [on.length ? bedRange(on) : 'No beds recorded'], how: (a.Notes || '').trim(), on, each: list.map((i) => i.e), lines: list, items: list.map((i) => [i.n, i.v, i.u, i.v ? qty(i.e, i.u) + ' a bed' : ''])
   };
 }
@@ -978,7 +1026,9 @@ function fertVals(app, b) {
     });
     if (!store(OUTBOX_KEY, [...outbox(), ...entries])) { STATUS.problem = "This device couldn't store the record, so it is not saved. Free up some space and press Save again."; draw(); return; }
     if (by) localStorage.setItem(BY_KEY, by);
-    set({ step: 'records', open: entries[0].app.id, filter: 'All', view: 'By date', q: '', fertOn: false, ferts: [], fertFrom: '', fertOpen: '', fertOther: null, sel: [], date: '', block: null });
+    const what = how + ', ' + listAnd(lines.map((l) => l.n)) + ', ' + b.whereText;
+    set({ step: 'where', done: { ids: entries.map((e) => e.app.id), what, date }, ferts: [], fertFrom: '', fertOpen: '', fertOther: null, sel: [], date: '', block: null });
+    toTop();
     flush();
   };
   const seg = (name, phone) => ({ n: name, on: how === name, pick: () => set({ how: name }), cls: how === name ? (phone ? 'sl-pick on' : 'seg on') : phone ? 'sl-pick' : 'seg' });
@@ -1039,6 +1089,130 @@ function cropVals(app, wide) {
 
 /* ---------- The spray flow ---------- */
 // The farm, filled in from the planner's own tables by setFarm() below.
+/* ---------- After a log, and changing a record ---------- */
+const toTop = () => { const f = document.querySelector('.form-body'); if (f) f.scrollTop = 0; };
+// The note left on the log page once a job is saved. On a computer it goes when the next job is started.
+function doneNote(app, desk) {
+  const s = app.state, d = s.done;
+  if (!d || (desk && s.sel.length)) return null;
+  const late = outbox().some((e) => d.ids.includes(e.app.id));
+  return { cls: late ? 'done wait' : 'done', head: late ? 'Done, saved on this device. It will send when it can.' : 'Done, it is in the log.', text: d.what + ', ' + dayMonth(d.date) + '.', see: () => app.setState({ step: 'records', open: d.ids[0], changed: '', edit: null, filter: 'All', view: 'By date', q: '' }), close: () => app.setState({ done: null }) };
+}
+const CHANGED = 'Changed in the spray app on ';
+const isBaitOf = (r) => r.kind === 'Spray' && r.items.length > 0 && r.items.every((i) => i[0] === 'Naturalure');
+function editStart(r) {
+  const { a, items } = r.raw, tanks = num(a.Tanks);
+  const rows = items.map(({ n, row }) => {
+    const v = r.fert ? (row['Rate per bed'] != null ? row['Rate per bed'] : row.Total != null ? row.Total / (r.on.length || 1) : null) : tanks ? (row.Rate != null ? row.Rate : row['Amount used'] != null ? row['Amount used'] / tanks : null) : row['Amount used'] != null ? row['Amount used'] : row.Rate;
+    return { id: row.id, n, u: row.Unit || (r.fert ? 'g' : 'mL'), v: v == null ? '' : tidyNum(v) };
+  });
+  const e = { id: r.id, date: a.Date, by: r.by || '', why: r.fert ? r.why : a['Reason / target'] || '', sprayer: a.Sprayer || '', tanks: tanks ? tidyNum(tanks) : '', wait: null, beds: r.on, blocks: [...new Set(r.on.map((b) => BLOCK_OF[b]))], notes: (a.Notes || '').split('\n').filter((l) => !l.startsWith(CHANGED)).join('\n').trim(), rows };
+  return { ...e, was: JSON.stringify(e) };
+}
+// The crop each bed was logged under, read back from the lines this app writes, such as "Capsicum, GH-1-2 to 6, GH-2-1".
+function cropsLogged(line, beds) {
+  const [crop, ...parts] = line.split(', '), out = {};
+  let pre = '';
+  for (const p of parts) {
+    const m = /^(.*?\D)?(\d+)(?: to (\d+))?$/.exec(p);
+    if (!m) return null;
+    pre = m[1] || pre;
+    for (let i = +m[2]; i <= +(m[3] || m[2]); i++) { if (!beds.includes(pre + i)) return null; out[pre + i] = crop === 'No crop' ? 'Empty beds' : crop; }
+  }
+  return parts.length ? out : null;
+}
+// Works out the rows a change leaves behind. full is the whole record afterwards; the rest is only what has to be sent.
+function editResult(r, e, waits) {
+  const { a, items } = r.raw, was = JSON.parse(e.was), n = e.beds.length, bait = isBaitOf(r), tanks = num(e.tanks), oldTanks = num(a.Tanks), lines = (a.Notes || '').split('\n').filter((l) => l && !l.startsWith(CHANGED)), ours = !r.fert && lines.includes(NOTE_MARK), stamp = CHANGED + dayMonth(todayISO()) + ' ' + todayISO().slice(0, 4);
+  const moved = [...e.beds].sort().join() !== [...was.beds].sort().join(), beds = [...e.beds].sort((x, y) => rank(BLOCK_OF[x]) - rank(BLOCK_OF[y]) || x.localeCompare(y, 'en', { numeric: true })), next = { ...a }, by = e.by.trim();
+  if (e.date !== was.date) { next.Date = e.date; if (a.Name && a.Name.startsWith(was.date)) next.Name = e.date + a.Name.slice(was.date.length); }
+  if (e.by !== was.by) next[r.fert ? 'Applied by' : 'Sprayed by'] = by || null;
+  // Beds the planner has since dropped stay on the record.
+  if (moved) next.Beds = [...(a.Beds || []).filter((id) => !bedName[id]), ...beds.map((b) => BED_ID[b])];
+  const list = e.rows.map((row, x) => {
+    const old = row.id && items.find((i) => i.row.id === row.id), before = row.id && was.rows.find((i) => i.id === row.id), v = num(row.v), same = before && before.v === row.v && before.u === row.u;
+    const put = r.fert ? { 'Rate per bed': v, Unit: row.u, Total: Math.round(v * n * 1000) / 1000 } : { Rate: v, Unit: row.u, 'Amount used': Math.round(v * (tanks || 1) * 100) / 100 };
+    if (!old) return { n: row.n, row: { id: row.key, ...(r.fert ? { Product: row.n } : { Name: e.date + ' — ' + row.n }), Application: [r.id], ...put, Order: Math.max(-1, ...items.map((i) => i.row.Order || 0)) + 1 + x } };
+    if (row.v === '' || (same && (r.fert ? !moved : tanks === oldTanks))) return old;
+    if (!r.fert && old.row['Amount used'] == null && !tanks) delete put['Amount used']; // the drip log only fills in Rate
+    return { n: row.n, row: { ...old.row, ...put } };
+  });
+  const swapped = e.rows.map((i) => i.n).sort().join('|') !== was.rows.map((i) => i.n).sort().join('|'), resized = swapped || e.rows.some((i) => (was.rows.find((o) => o.id === i.id) || {}).v !== i.v), amountOf = (l) => l.reduce((t, i) => t + num(i.v), 0);
+  if (r.fert) {
+    if (moved) { const b = [...new Set(beds.map((x) => BLOCK_OF[x]))]; next.Block = b.map((k) => FARM.blockId[k]).filter(Boolean); if (a.Name) next.Name = [e.date, [...new Set(beds.map((x) => CROP_OF[x]).filter(Boolean))].join(', ') || (e.why || 'Fertigation').toLowerCase(), bedRange(beds)].join(' · ').slice(0, 120); }
+    if (e.why !== was.why) next.Method = HOWS.find(([x]) => x === e.why)[1];
+    next.Notes = [e.notes.trim(), stamp].filter(Boolean).join('\n');
+  } else {
+    if (e.why !== was.why) next['Reason / target'] = e.why || null;
+    if (e.sprayer !== was.sprayer) next.Sprayer = e.sprayer || null;
+    if (e.tanks !== was.tanks) next.Tanks = tanks || null;
+    if ((e.tanks !== was.tanks || e.sprayer !== was.sprayer) && tanks && SPRAYERS[e.sprayer]) { next['Amount sprayed'] = tanks * SPRAYERS[e.sprayer]; next['Amount unit'] = 'L'; }
+    // Whose crop each bed was, then the crops, the waits and the lines this app keeps in Notes.
+    const cropOn = {}, bedLines = [], zuc = lines.find((l) => ours && l.startsWith(ZUC + ', ') && / beds? of /.test(l));
+    if (ours) lines.forEach((l) => { const got = cropsLogged(l, was.beds); if (got) { Object.assign(cropOn, got); bedLines.push(l); } });
+    beds.forEach((b) => { cropOn[b] ||= CROP_OF[b] || 'Empty beds'; });
+    const cropsIn = [...new Set(beds.map((b) => cropOn[b]))];
+    if (moved) {
+      const lost = was.beds.filter((b) => !beds.includes(b)).flatMap((b) => ours ? [FARM.cropId[cropOn[b]]] : CROP_IDS[b] || []), kept = beds.flatMap((b) => cropOn[b] === CROP_OF[b] ? CROP_IDS[b] || [] : [FARM.cropId[cropOn[b]]]).filter(Boolean);
+      const ids = [...new Set([...(a.Crops || []).filter((c) => !lost.includes(c) || kept.includes(c)), ...kept])];
+      next.Crops = ids.length ? ids : null;
+      if (a.Name) next.Name = (r.kind === 'Fertigation' ? [e.date, 'Fertigation', [...new Set(beds.map((b) => BLOCK_OF[b]))].join(', ')] : [e.date, [...(zuc ? [ZUC] : []), ...cropsIn.filter((c) => c !== 'Empty beds')].join(', ') || 'spray', beds[0]]).filter(Boolean).join(' · ').slice(0, 120);
+    }
+    const noted = (lines.find((l) => l.startsWith(UNSET_NOTE)) || '').slice(UNSET_NOTE.length).split(' and '), names = e.rows.map((i) => i.n), set = a['WHP days'];
+    // A product with no wait on file keeps the wait this record already had, so a change never quietly shortens it.
+    const waitFor = (p, c) => LABEL_WAIT[p] ? LABEL_WAIT[p](c) : WHP[p] != null ? WHP[p] : waits[p] !== undefined ? waits[p] : was.rows.some((i) => i.n === p) && set != null && !noted.includes(p) ? set : null;
+    const typed = e.wait !== null && e.wait !== '', places = [...cropsIn, ...(zuc ? [ZUC] : [])], unset = typed ? [] : names.filter((p) => waitFor(p, '') === null), waitOf = (c) => typed ? Math.round(num(e.wait)) : Math.max(0, ...names.map((p) => waitFor(p, c) || 0)), top = Math.max(0, ...(places.length ? places : ['']).map(waitOf)), redo = r.kind === 'Spray' && (typed || moved || swapped);
+    if (redo) next['WHP days'] = unset.length && !top ? null : top;
+    const spots = lines.find((l) => /^\d+ bait spots?, \d+ mL of mix$/.test(l)), mix = Math.round(amountOf(e.rows) * 7.5);
+    if (ours && bait && resized && names.every((p) => p === 'Naturalure')) { next['Amount sprayed'] = mix / 1000; }
+    if (ours) {
+      const waitLine = lines.find((l) => l.startsWith(WAIT_NOTE)), unsetLine = lines.find((l) => l.startsWith(UNSET_NOTE)), cover = lines.find((l) => /^(High trellis|Low trellis|Ground) \d+ m/.test(l)), known = [zuc, ...bedLines, spots, cover, waitLine, unsetLine, NOTE_MARK], count = Math.max(1, Math.ceil(mix / SPOT - .05));
+      const rowsW = !names.some((p) => LABEL_WAIT[p]) ? [] : places.map((c) => ({ n: c === 'Empty beds' ? 'Anywhere else' : c, v: waitOf(c) === 0 ? 'no wait' : waitOf(c) + (waitOf(c) === 1 ? ' day' : ' days') }));
+      next.Notes = [zuc, ...(moved ? cropsIn.map((c) => (c === 'Empty beds' ? 'No crop' : c) + ', ' + bedRange(beds.filter((b) => cropOn[b] === c))) : bedLines), moved ? '' : cover, spots && resized ? count + (count === 1 ? ' bait spot, ' : ' bait spots, ') + mix + ' mL of mix' : spots, ...lines.filter((l) => !known.includes(l)), redo ? waitNote(rowsW) : waitLine, redo ? (unset.length ? UNSET_NOTE + unset.join(' and ') : '') : unsetLine, stamp, NOTE_MARK].filter(Boolean).join('\n');
+    } else next.Notes = [...lines, stamp].join('\n');
+    // A drip run's note holds each block's share, which the crop feed sums read. Keep it in step with the new totals.
+    if (r.kind === 'Fertigation' && runShares(a['Location note']).length && (moved || resized)) {
+      const blocks = [...new Set(beds.map((b) => BLOCK_OF[b]))], runs = runShares(a['Location note']), parts = a['Location note'].split(';').filter((p) => { const x = runShares(p)[0]; return !x || blocks.includes(x.block); });
+      const factor = (name) => { const an = analysisOf(name), row = an && e.rows.find((i) => analysisOf(i.n) === an); if (!an) return 1; if (!row) return 0; const sum = parts.flatMap((p) => (runShares(p)[0] || { items: [] }).items).filter((i) => analysisOf(i.n) === an).reduce((t, i) => t + i.v, 0); return sum ? small(num(row.v), row.u)[0] / sum : 1; };
+      next['Location note'] = blocks.some((b) => !runs.some((x) => x.block === b)) ? null : parts.map((p) => { const at = p.indexOf(':') + 1; return p.slice(0, at) + p.slice(at).replace(/([\d.]+)(\s*(?:mL|L)\s+)([^,·]+)(,\s*)?/g, (all, v, u, name, tail) => { const f = factor(name.trim()); return f ? Math.round(v * f * (/^\s*L/.test(u) ? 100 : 1)) / (/^\s*L/.test(u) ? 100 : 1) + u + name + (tail || '') : ''; }).replace(/,\s*$/, ''); }).join(';').trim() || null;
+    }
+  }
+  const differ = (x, y) => Object.fromEntries(Object.keys(y).filter((k) => JSON.stringify(x[k]) !== JSON.stringify(y[k])).map((k) => [k, y[k]]));
+  const alter = list.map((i) => [i, items.find((o) => o.row.id === i.row.id)]).filter(([i, o]) => o && o !== i).map(([i, o]) => ({ id: i.row.id, row: differ(o.row, i.row) })).filter((i) => Object.keys(i.row).length);
+  return { k: crypto.randomUUID(), edit: true, fert: !!r.fert, app: { id: a.id, ...differ(a, next) }, full: { a: next, items: list }, add: list.filter((i) => !items.some((o) => o.row.id === i.row.id)), alter, drop: items.map((o) => o.row.id).filter((id) => !list.some((i) => i.row.id === id)), next };
+}
+function editVals(app, wide) {
+  const s = app.state, e = s.edit, r = app.records().find((x) => x.id === e.id), set = (x) => app.setState(x), put = (x) => set({ edit: { ...e, nag: false, ...x } });
+  if (!r) return null;
+  const was = JSON.parse(e.was), { was: _, nag, ...now } = e, dirty = JSON.stringify({ ...now, blocks: 0 }) !== JSON.stringify({ ...was, blocks: 0 }), bait = isBaitOf(r), spray = r.kind === 'Spray', tanky = spray && !bait, tanks = num(e.tanks), text = (k) => (x) => put({ [k]: x.target.value });
+  const blank = (i) => !num(i.v) && !(i.v === '' && was.rows.some((o) => o.id === i.id && o.v === '')), stop = !e.date || e.date > todayISO() ? 'Pick the date' : !e.rows.length ? 'Add a product' : e.rows.some(blank) ? 'Fill in the amounts' : !e.beds.length && (was.beds.length || r.fert) ? 'Pick the beds' : !dirty ? 'Nothing changed yet' : '';
+  const result = stop ? null : editResult(r, e, s.waits), wait = e.wait !== null ? e.wait : result ? result.next['WHP days'] : r.raw.a['WHP days'];
+  const save = () => {
+    if (stop) return;
+    const { next, ...entry } = result;
+    if (!queue(entry)) { STATUS.problem = "This device couldn't store the change, so it is not saved. Free up some space and press Save again."; draw(); return; }
+    set({ edit: null, open: r.id, changed: r.id, filter: 'All', q: '' });
+    flush();
+  };
+  const row = (i, x) => put({ rows: e.rows.map((l, j) => j === i ? { ...l, ...x } : l) }), names = r.fert ? [...new Set([...DRY, ...FARM.ferts.flatMap((f) => f.lines.map((l) => l.n))])] : Object.keys(PROD), one = r.fert, flip = (ids) => ids.every((b) => e.beds.includes(b)) ? e.beds.filter((b) => !ids.includes(b)) : [...new Set([...e.beds, ...ids])];
+  const leave = () => set({ edit: null }), saveText = stop || 'Save change';
+  return {
+    picked: null, phoneRecords: false, phoneEdit: !wide,
+    ...(wide ? {} : { title: 'Change this record', sub: '', canBack: true, back: leave, hasFoot: true, footNote: '', nextText: saveText, next: save, nextStyle: { height: '56px', border: 0, borderRadius: '14px', font: '650 19px var(--sans)', cursor: 'pointer', background: stop ? 'var(--line)' : 'var(--ok)', color: stop ? 'var(--ink-2)' : 'var(--ok-ink)' } }),
+    ed: {
+      wide, cls: wide ? 'ed' : 'ed big', about: [r.kind, dayMonth(r.date), places(r.where)].join(', '), date: e.date, setDate: text('date'), by: e.by, setBy: text('by'), byLabel: r.fert ? 'Put out by' : 'Sprayed by',
+      hasWhy: !r.fert || !!was.why, why: e.why, setWhy: text('why'), whyOptions: r.fert ? HOWS.map(([x]) => [x, x]) : [['', 'Pick one'], ...[...new Set([...REASONS, ...(was.why ? [was.why] : [])])].map((x) => [x, x])],
+      tanky, isSpray: spray, sprayer: e.sprayer, setSprayer: text('sprayer'), sprayerOptions: [['', 'Not recorded'], ...[...new Set([...Object.keys(SPRAYERS), ...(was.sprayer ? [was.sprayer] : [])])].map((x) => [x, x])], tanks: e.tanks, setTanks: (x) => put({ tanks: x.target.value.replace(',', '.') }), wait: wait == null ? '' : wait, setWait: (x) => put({ wait: x.target.value }),
+      each: r.fert ? 'each bed' : tanks ? 'per tank' : 'in all',
+      rows: e.rows.map((i, x) => { const id = 'ed-' + (i.id || i.key); return { ...i, key: id, id: id + '-v', uid: id + '-u', aria: i.n + ' amount', uAria: 'Unit for ' + i.n, xAria: 'Remove ' + i.n, type: (y) => row(x, { v: y.target.value.replace(',', '.') }), pickUnit: r.fert, setUnit: !r.fert, units: [...new Set(['g', 'kg', 'mL', 'L', i.u])].map((u) => [u, u]), unit: (y) => row(x, { u: y.target.value }), drop: () => put({ rows: e.rows.filter((_, j) => j !== x) }) }; }),
+      addOptions: [['', 'Add a product'], ...names.filter((x) => !e.rows.some((i) => i.n === x)).sort(byName).map((x) => [x, x])], add: (x) => { const n = x.target.value; if (n) put({ rows: [...e.rows, { key: crypto.randomUUID(), n, u: r.fert ? DRY_UNIT[n] || 'kg' : PROD[n][1], v: '' }] }); },
+      bedHead: 'Beds, ' + e.beds.length + ' picked', blocks: BLOCKS.filter(([b]) => e.blocks.includes(b)).map(([b, ids]) => ({ key: 'ed-' + b, n: b, allText: ids.every((x) => e.beds.includes(x)) ? 'Clear' : 'All of it', all: () => put({ beds: flip(ids) }), beds: ids.map((id) => ({ id, n: id.match(/\d+$/)[0], on: e.beds.includes(id), cls: e.beds.includes(id) ? 'pad on' : 'pad', pick: () => put({ beds: flip([id]) }) })) })),
+      blockLabel: one ? 'Change the block' : 'Add a block', blockOptions: [['', one && e.blocks.length ? 'Change the block' : 'Add a block'], ...BLOCKS.map(([b]) => b).filter((b) => !e.blocks.includes(b)).map((b) => [b, b])], addBlock: (x) => { const b = x.target.value; if (b) put(one ? { blocks: [b], beds: [] } : { blocks: [...e.blocks, b] }); },
+      hasNotes: r.fert, notes: e.notes, setNotes: text('notes'), nag: nag ? 'Save this change or cancel it before opening another record.' : '', save, saveText, off: String(!!stop), cancel: leave
+    }
+  };
+}
+
 const CROP = {}, CROP_OF = {}, CROP_IDS = {}, AREA = {}, BLOCK_OF = {}, BED_ID = {}, WHP = {}, SPRAYERS = {};
 let BLOCKS = [];
 // Litres each crop takes per 28 m bed, and minutes per litre, from the grower's own field notes of 24 December:
@@ -1081,7 +1255,14 @@ class SprayApp {
     store(DRAFT_KEY, { at: Date.now(), state: keep(DRAFT) });
     draw();
   }
-  records() { return [...outbox().map((e) => e.fert ? fertFrom(e.app, e.items.map((i) => i.row), true) : recordFrom(e.app, e.items.map((i) => ({ n: i.n, rate: i.row.Rate, unit: i.row.Unit, used: i.row['Amount used'] })), true)).reverse(), ...[...FARM.records, ...FARM.ferts].filter((r) => !outbox().some((e) => e.app.id === r.id))].sort((a, b) => b.date.localeCompare(a.date)); }
+  // What the planner has, plus what this device has saved since, with any changes laid over the top.
+  records() {
+    const waiting = outbox(), mine = [...(FARM.sent || []), ...waiting], late = (id) => waiting.some((e) => e.app.id === id), make = (fert, a, items) => (fert ? fertFrom : recordFrom)(a, items, late(a.id)), all = new Map();
+    mine.filter((e) => !e.edit).reverse().forEach((e) => all.set(e.app.id, make(e.fert, e.app, e.items)));
+    [...FARM.records, ...FARM.ferts].forEach((r) => { if (!all.has(r.id)) all.set(r.id, r); });
+    mine.filter((e) => e.edit).forEach((e) => { if (all.has(e.app.id)) all.set(e.app.id, make(e.fert, e.full.a, e.full.items)); });
+    return [...all.values()].sort((a, b) => b.date.localeCompare(a.date));
+  }
   // Everything around the flow: which layout, the notice strip, and the computer versions of Records and Rates.
   shell(step, wide, rec) {
     const s = this.state, deskRecords = step === 'records' && wide, deskRates = step === 'rates' && wide, desk = wide && !deskRecords && !deskRates && step !== 'soil', bad = !!STATUS.problem;
@@ -1093,7 +1274,7 @@ class SprayApp {
     }
     const waiting = outbox().length, notice = [waiting ? (waiting === 1 ? '1 record is' : waiting + ' records are') + ' saved on this device and will send when it can.' : '', STATUS.problem || (STATUS.offline ? 'No signal. Using the beds from ' + (FARM.at ? new Date(FARM.at).toLocaleDateString('en-AU', { day: 'numeric', month: 'long' }) : 'last time') + '.' : '')].filter(Boolean).join(' ');
     return {
-      screenKey: desk ? 'log' : step + (wide ? '-wide' : '') + (s.block || ''), isPhone: !wide, deskRecords, deskRates, picked, notice,
+      screenKey: desk ? 'log' : step + (wide ? '-wide' : '') + (s.block || ''), isPhone: !wide, sideStyle: { flex: s.edit ? '1 1 min(520px, 40%)' : '1 1 360px', minWidth: 0, position: 'sticky', top: '16px', maxHeight: 'calc(100vh - 90px)', overflowY: 'auto' }, deskRecords, deskRates, picked, notice,
       rootStyle: {},
       noticeStyle: { flex: 'none', padding: '10px 16px', fontSize: '16px', fontWeight: 500, background: bad ? 'var(--clay-tint)' : 'var(--amber-tint)', color: 'var(--ink)' },
       deskRateGroups: !deskRates ? [] : rateGroups(s.rates, (rates) => this.setState({ rates })).map((g) => ({ ...g, meansHead: { 'By area': 'Per 28 m bed', 'By strength': 'Per 15 L tank' }[g.name] || '', rows: g.rows.map((r) => ({ ...r, means: (r.bed || r.tank).replace(/ per (28 m bed|15 L tank)$/, ''), from: r.has ? r.short : r.src, fieldGrid: { display: 'grid', gridTemplateColumns: r.one ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))', gap: '8px' } })) }))
@@ -1103,6 +1284,7 @@ class SprayApp {
     const wide = window.innerWidth >= WIDE, v = this.sprayVals(), s = this.state;
     if (s.step === 'soil') return { ...v, ...soilVals(this, wide) };
     if (s.step === 'records' && s.view === 'By crop') { const c = cropVals(this, wide); return { ...v, ...c, phoneRecords: !wide && !c.cropOpen, phoneCrop: !wide && c.cropOpen, none: false }; }
+    if (s.step === 'records' && s.edit) { const e = editVals(this, wide); if (e) return { ...v, ...e }; }
     return s.fertOn && s.step !== 'records' && s.step !== 'rates' ? { ...v, ...fertVals(this, v) } : v;
   }
   sprayVals() {
@@ -1212,7 +1394,8 @@ class SprayApp {
       const rows = items.map((i, x) => ({ n: i.n, row: { id: crypto.randomUUID(), Name: date + ' — ' + i.n, Application: [id], Rate: i.now, Unit: i.u, 'Amount used': Math.round(i.now * total * 100) / 100, Order: x } }));
       if (!queue({ app, items: rows })) { STATUS.problem = "This device couldn't store the spray, so it is not saved. Free up some space and press Save again."; draw(); return; }
       if (by) localStorage.setItem(BY_KEY, by);
-      set({ step: 'records', open: id, filter: 'All', view: 'By date', q: '', mix: '', items: [], sel: [], zucOn: false, openItem: '', why: null, naming: false, adding: false, picking: false, gone: null, tanks: 1, half: false, wait: null, waits, date: '', job: null, covs: {}, learnt: !bait && area && one && cover ? { ...s.learnt, [cropsIn[0]]: { l: total * tank / (area / BED), m: useOf(s.sel[0]).m, c: cover, t: 'Last time ' + metres + ' m took ' + tk(total).toLowerCase() + ' of ' + tank + ' L.' } } : s.learnt });
+      set({ step: 'where', block: null, done: { ids: [id], what: (bait ? 'Naturalure bait' : name + ', ' + tk(total).toLowerCase()) + ', ' + whereText, date }, mix: bait ? s.mix : '', items: bait ? lvl(['Naturalure']) : [], sel: [], zucOn: false, openItem: '', why: null, naming: false, adding: false, picking: false, gone: null, tanks: 1, half: false, wait: null, waits, date: '', job: null, covs: {}, learnt: !bait && area && one && cover ? { ...s.learnt, [cropsIn[0]]: { l: total * tank / (area / BED), m: useOf(s.sel[0]).m, c: cover, t: 'Last time ' + metres + ' m took ' + tk(total).toLowerCase() + ' of ' + tank + ' L.' } } : s.learnt });
+      toTop();
       flush();
     };
     const rec = recordView(this.records(), s, set), foodCrop = bait || !s.sel.length ? null : cropAt(s.sel, s.yields), foods = bait ? [] : nutrientRows(addUp(s.items.map((i) => nutrientsIn(i.n, i.r * BED / 1e4, PROD[i.n][1]))), 28, foodCrop, 1);
@@ -1226,7 +1409,7 @@ class SprayApp {
     const spotCount = baitList.reduce((t, a) => t + a.count, 0), baitNow = bait ? items[0].now : 0, perBottle = (v) => qty(v / bottles, 'mL');
     const flow = { where: 'build', build: bait ? 'end' : 'go', go: 'end' }, prev = { build: 'where', go: 'build', end: bait ? 'build' : 'go' }, tidy = (n) => Math.round(n * 10) / 10;
     return {
-      ...rec, ...this.shell(step, wide, rec), date: s.date || todayISO(), today: todayISO(), setDate: (e) => set({ date: e.target.value }), by: s.by, setBy: (e) => set({ by: e.target.value }), blockRows: rec.blocks, nonePhone: rec.none, byLabel: 'Sprayed by', notFert: !fert, whereText, fertStep: step === 'fert', showFoods: !bait && items.length > 0 && foods.length > 0, foods, foodHead: foodCrop && foods.some((x) => x.known) ? "Share of a week's need, " + foodCrop.crop : '',
+      ...rec, ...this.shell(step, wide, rec), date: s.date || todayISO(), today: todayISO(), setDate: (e) => set({ date: e.target.value }), by: s.by, setBy: (e) => set({ by: e.target.value }), blockRows: rec.blocks, nonePhone: rec.none, done: doneNote(this, desk), byLabel: 'Sprayed by', notFert: !fert, whereText, fertStep: step === 'fert', showFoods: !bait && items.length > 0 && foods.length > 0, foods, foodHead: foodCrop && foods.some((x) => x.known) ? "Share of a week's need, " + foodCrop.crop : '',
       foodNote: 'A guide only. This is what lands on a 28 m bed' + (foodCrop ? ", against a week's need for " + foodCrop.crop : '') + '. Leaves take in just part of it.',
       wide, desk, isBaitDesk: desk && bait, askTanks: !bait && area > 0, hasItems: items.length > 0, whereSet: !!whereText, whereUnset: !whereText, anyBeds: nb > 0, clearBeds: act({ sel: [], zucOn: false }),
       whyOptions: [['', 'Pick one'], ...REASONS.map((n) => [n, n])], whyValue: items.length ? whyNow : s.why || '', setWhy: (e) => set({ why: e.target.value || null }),
@@ -1430,6 +1613,7 @@ function soilVals(app, wide) {
 
 /* ---------- Drawing ---------- */
 // Fills the template into fresh nodes, then patches the page to match, so typing and scrolling aren't disturbed.
+document.getElementById('screens').content.querySelectorAll('[data-use]').forEach((x) => x.replaceWith(document.getElementById(x.dataset.use).content.cloneNode(true)));
 const SCREENS = document.getElementById('screens').content, ROOT = document.getElementById('root');
 const lookup = (path, scope) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), scope);
 const hole = (text) => { const m = /^\{\{ ([\w.]+) \}\}$/.exec(text); return m && m[1]; };
@@ -1536,7 +1720,7 @@ async function rows(table, query = '') {
 }
 
 /* ---------- The farm's beds, crops, products and records ---------- */
-const FARM = { at: 0, cropId: {}, crop: {}, blockId: {}, plantings: [], records: [], ferts: [] }, STATUS = { offline: false, problem: '' };
+const FARM = { at: 0, cropId: {}, crop: {}, blockId: {}, plantings: [], records: [], ferts: [], sent: [] }, STATUS = { offline: false, problem: '' };
 const ORDER = [['GH-1', 2], ['GH-2', 2], ['GH-3', 2], ['GH-4', 2], ['GH-5', 2], ['AB', 10], ['C', 10], ['D', 5], ['I', 5], ['E', 10], ['F', 10], ['G', 10], ['H', 10], ['Back A', 4], ['Back B', 6], ['Back C', 10]];
 const DROPPED = ['Seasol', 'Mag Sulphate'], SPRAYED = ['Foliar nutrient', 'Trace element', 'Pest & disease', 'Biological', 'Wetter-spreader', 'Other'];
 // Old sprays were logged against named areas with no beds in them. This is where those names point.
@@ -1575,10 +1759,11 @@ function setFarm(d) {
   d.zones.forEach((z) => { zoneName[z.id] = z.Name; });
   const productName = Object.fromEntries(d.products.map((p) => [p.id, p.Name])), byApp = {};
   d.items.forEach((i) => { const a = (i[F.sai_app] || [])[0]; (byApp[a] ||= []).push(i); });
-  FARM.records = d.apps.filter((a) => a.Status !== 'Planned' && a.Date).map((a) => recordFrom(a, (byApp[a.id] || []).sort((x, y) => (x.Order || 0) - (y.Order || 0)).map((i) => ({ n: productName[(i.Product || [])[0]] || 'Unknown product', rate: i.Rate, unit: i.Unit, used: i['Amount used'] })), false));
+  FARM.records = d.apps.filter((a) => a.Status !== 'Planned' && a.Date).map((a) => recordFrom(a, (byApp[a.id] || []).sort((x, y) => (x.Order || 0) - (y.Order || 0)).map((i) => ({ n: productName[(i.Product || [])[0]] || 'Unknown product', row: i })), false));
   const fertItems = {};
   (d.fertItems || []).forEach((i) => (i.Application || []).forEach((a) => { (fertItems[a] ||= []).push(i); }));
-  FARM.ferts = (d.ferts || []).filter((f) => f.Status !== 'Planned' && f.Date).map((f) => fertFrom(f, (fertItems[f.id] || []).sort((x, y) => (x.Order || 0) - (y.Order || 0)), false));
+  FARM.ferts = (d.ferts || []).filter((f) => f.Status !== 'Planned' && f.Date).map((f) => fertFrom(f, (fertItems[f.id] || []).sort((x, y) => (x.Order || 0) - (y.Order || 0)).map((i) => ({ n: i.Product || 'Unknown product', row: i })), false));
+  FARM.sent = [];
   FARM.dressings = (d.ferts || []).filter((f) => f.Status !== 'Planned' && f.Date).map((f) => ({ date: f.Date, where: [...new Set((f.Beds || []).map((id) => BLOCK_OF[bedName[id]]).filter(Boolean))], via: f.Method === 'Fertigation' ? 'drip' : 'dressing', items: (d.fertItems || []).filter((i) => (i.Application || []).includes(f.id)).map((i) => i.Product) }));
   FARM.soil = (d.soil || []).map((c) => ({ id: c.id, date: c.Date, block: c.Block, crop: c.Crop, by: c['Checked by'] || '', signs: c.Signs || [], flags: c.Flags || [] }));
   const waitingSpots = stored(SOIL_OUT_KEY, []).filter((e) => e.table === 'soil_spots').map((e) => e.row.id), spots = soilKept();
@@ -1589,14 +1774,15 @@ function setFarm(d) {
   app.state = { ...st, sel, block: BLOCKS.some(([n]) => n === st.block) ? st.block : null, items: st.items.filter((i) => PROD[i.n]), sprayer: SPRAYERS[st.sprayer] ? st.sprayer : FARM.sprayer };
 }
 // One row of the spray log, whoever wrote it, in the shape recordView() wants.
-function recordFrom(a, items, pending) {
+function recordFrom(a, rowsOf, pending) {
+  const items = rowsOf.map(({ n, row }) => ({ n, rate: row.Rate, unit: row.Unit, used: row['Amount used'] }));
   const fert = a['Application method'] === 'Fertigation', beds = (a.Beds || []).map((id) => bedName[id]).filter(Boolean), zones = (a.Zones || []).map((id) => zoneName[id]).filter(Boolean), spot = a['Location note'] || '';
   const area = Math.round(beds.reduce((t, b) => t + AREA[b], 0)), litres = a['Amount sprayed'], tanks = a.Tanks, lines = (a.Notes || '').split('\n'), ours = lines.includes(NOTE_MARK), crops = (a.Crops || []).map((id) => cropName[id]).filter(Boolean);
   const where = [...new Set([...beds.map((b) => BLOCK_OF[b]), ...zones.flatMap((z) => OLD_AREAS[z] || [z]), ...(spot.startsWith(ZUC) ? [ZUC] : [])])];
   where.sort((x, y) => rank(x) - rank(y));
   const waits = app.state.waits, noted = (mark) => (lines.find((l) => l.startsWith(mark)) || '').slice(mark.length);
   return {
-    id: a.id, pending, on: beds, spot, waits: ours ? noted(WAIT_NOTE) : '', date: a.Date, kind: fert ? 'Fertigation' : 'Spray', why: a['Reason / target'] || '', by: a['Sprayed by'], area, wait: a['WHP days'],
+    id: a.id, raw: { a, items: rowsOf }, pending, on: beds, spot, waits: ours ? noted(WAIT_NOTE) : '', date: a.Date, kind: fert ? 'Fertigation' : 'Spray', why: a['Reason / target'] || '', by: a['Sprayed by'], area, wait: a['WHP days'],
     where: where.length ? where : [spot || 'No place recorded'],
     beds: ours ? lines.filter((l) => l !== NOTE_MARK && !l.startsWith(WAIT_NOTE) && !l.startsWith(UNSET_NOTE)) : [[crops.join(', '), beds.length ? bedRange(beds) : zones.length ? 'No beds, it was logged as an area' : 'No beds recorded'].filter(Boolean).join(', ')],
     how: [fert ? (a['Mix volume L'] ? a['Mix volume L'] + ' L drum' : 'Fertigation') : a.Sprayer ? a.Sprayer + ' sprayer' : ours ? 'Bait bottle' : 'Sprayer not recorded', tanks ? tanks + (tanks === 1 ? ' tank' : ' tanks') : '', litres && !fert && tanks ? litres + ' L' : '', fert && a['Run minutes'] ? a['Run minutes'] + ' min' : ''].filter(Boolean).join(', '),
@@ -1635,12 +1821,28 @@ const productId = async (n, unit) => {
   await post('spray_products', { id, Name: n, Unit: unit, 'Organic status': 'Check', Active: true });
   return id;
 };
+// Sends one change to a record. Each part can safely go twice. False means the planner no longer has the record.
+const sendChange = async (e, table) => {
+  const patchRow = async (t, id, row) => (await (await rest(t + '?id=eq.' + encodeURIComponent(id) + '&select=id', { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(row) })).json()).length > 0;
+  const { id, ...app } = e.app, add = [];
+  if (!await patchRow(table + 's', id, app)) return false;
+  for (const i of e.add) add.push(e.fert ? i.row : { ...i.row, Product: [await productId(i.n, i.row.Unit)] });
+  if (add.length) await post(table + '_items', add);
+  for (const i of e.alter) await patchRow(table + '_items', i.id, i.row);
+  if (e.drop.length) await rest(table + '_items?id=in.(' + e.drop.map(encodeURIComponent).join(',') + ')', { method: 'DELETE' });
+  return true;
+};
 let flushing = null;
 const flush = () => flushing || (flushing = (async () => {
-  let sent = 0;
+  let sent = 0, gone = false;
   STATUS.problem = '';
   while (outbox().length) {
-    const e = outbox()[0], table = e.fert ? 'fert_application' : 'spray_application', items = [];
+    const e = outbox()[0], table = e.fert ? 'fert_application' : 'spray_application', items = [], sentIt = () => { store(OUTBOX_KEY, outbox().filter((x) => (x.k || x.app.id) !== (e.k || e.app.id))); FARM.sent = [...(FARM.sent || []), e]; sent++; };
+    if (e.edit) {
+      if (await sendChange(e, table)) sentIt();
+      else { store(OUTBOX_KEY, outbox().filter((x) => x.app.id !== e.app.id)); gone = true; sent++; }
+      continue;
+    }
     // The fertiliser log keeps a product's name, the spray log its id.
     for (const i of e.items) items.push(e.fert ? i.row : { ...i.row, Product: [await productId(i.n, i.row.Unit)] });
     await post(table + 's', e.app);
@@ -1648,10 +1850,10 @@ const flush = () => flushing || (flushing = (async () => {
     // Read the log back before letting go of this device's copy.
     const there = await (await rest(table + '_items?select=id&id=in.(' + items.map((i) => i.id).join(',') + ')')).json();
     if (there.length !== items.length) throw new Refused('the ' + (e.fert ? 'fertiliser' : 'spray') + ' record went but its products did not.');
-    store(OUTBOX_KEY, outbox().filter((x) => x.app.id !== e.app.id));
-    sent++;
+    sentIt();
   }
   if (sent) { if (loading) await loading; await load(); }
+  if (gone) STATUS.problem = "That record has been deleted in the planner, so your change to it wasn't saved.";
 })().catch(trouble).finally(() => { flushing = null; draw(); }));
 
 /* ---------- Start ---------- */
