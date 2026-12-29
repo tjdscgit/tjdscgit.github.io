@@ -1,5 +1,5 @@
 // Lets the spray app open with no signal. Network first, so an online phone always gets the latest page.
-const CACHE = "roseberry-spray-v3";
+const CACHE = "roseberry-spray-v4";
 const FILES = ["./", "./manifest.json", "./icons/icon-192.png", "./icons/apple-touch-icon.png", "/roseberry-planner/planner-shared.js"];
 
 self.addEventListener("install", (event) => {
