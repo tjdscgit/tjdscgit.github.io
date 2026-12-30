@@ -929,8 +929,8 @@ const listAnd = (l) => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.
 const dayMonth = (iso) => day(iso).getDate() + ' ' + MONTHS[day(iso).getMonth()].slice(0, 3);
 const shiftDay = (iso, n) => { const d = day(iso); d.setDate(d.getDate() + n); return PlannerShared.wkISO(d); };
 // Grams of each nutrient in an amount. A dry product measured in litres needs its weight, kg for 1 L. Null when it can't be worked out.
-// What 1 L weighs in kg, from the planner's fertiliser rates (kg and litres for a 15 m bed). A weight typed on this device wins.
-const KG_L = { 'Compost': 1.6875 / 3, 'Natural Gypsum': 1.125 / .8, 'Protein Meal': .30375 / .5, 'NTS Boron Granules': .03375 / .05, 'Organic Life': 1.6875 / 2.5, 'Super Fine Lime': 2.25 / 2 };
+// What 1 L weighs in kg, from the planner's fertiliser rates (kg and litres for a 15 m bed). Potassium sulphate was measured on the farm, 150 g to 100 mL. A weight typed on this device wins.
+const KG_L = { 'Compost': 1.6875 / 3, 'Natural Gypsum': 1.125 / .8, 'Protein Meal': .30375 / .5, 'NTS Boron Granules': .03375 / .05, 'Organic Life': 1.6875 / 2.5, 'Super Fine Lime': 2.25 / 2, 'Potassium Sulphate': 1.5 };
 const litreKg = (n, kg) => num((kg || {})[n]) || KG_L[n.replace('™', '')] || 0;
 const nutrientsIn = (n, v, u, kg) => {
   const a = analysisOf(n);
@@ -1040,7 +1040,7 @@ function fertVals(app, b) {
   const lines = s.ferts || [], edit = (i, x) => set({ ferts: lines.map((l, j) => j === i ? { ...l, ...x } : l) });
   const names = [...new Set([...DRY, ...past.flatMap((r) => r.lines.map((i) => i.n))])].filter((x) => !lines.some((l) => l.n === x)).sort(byName);
   const add = (name) => { const last = lastOf(name); set({ ferts: [...lines, toUnit(last ? line(last.r, last.i) : { n: name, u: DRY_UNIT[name] || 'kg', v: '' }, s.fertIn)], fertOpen: name, fertOther: null }); };
-  const step = (l) => l.u === 'g' ? 10 : /boron/i.test(l.n) ? .01 : .1, shown = (v, u) => { const [x, y] = small(v, u); return u === 'L' ? roundAmount(v, u) + ' L' : qty(x, y); };
+  const step = (l) => l.u === 'g' ? 10 : /boron|potassium/i.test(l.n) ? .01 : .1, shown = (v, u) => { const [x, y] = small(v, u); return u === 'L' ? roundAmount(v, u) + ' L' : qty(x, y); };
   // The same amount in another unit, or null when the weight of a litre isn't known.
   const convert = (l, v, to) => { const w = litreKg(l.n, s.kgL), kg = l.u === 'g' ? v / 1000 : l.u === 'kg' ? v : l.u === 'L' && w ? v * w : null; return kg === null ? null : to === 'g' ? kg * 1000 : to === 'kg' ? kg : to === 'L' && w ? kg / w : null; };
   // A line switched to litres ('L') or to weight ('kg', shown in g when small). It stays as it is when the weight of a litre isn't known.
