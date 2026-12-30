@@ -145,11 +145,13 @@ select.in { cursor: pointer; }
 .ft .more { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding-top: 6px; font-size: 15px; color: var(--ink-2); }
 .dim { color: var(--ink-2); }
 .cf { max-width: 1500px; display: grid; grid-template-columns: 240px minmax(0, 1.5fr) minmax(0, 1fr); border-top: 1px solid var(--line); margin-top: 16px; }
+.cf > div:first-child { position: sticky; top: 0; align-self: start; max-height: calc(100vh - 140px); overflow-y: auto; }
 .cf > div + div { border-left: 1px solid var(--line); }
 .cf-main, .cf-side { padding: 22px 28px 32px; }
 .cf h2, .cf-phone h2 { margin: 0; font: 650 24px/1.2 var(--serif); }
 .cf h3, .cf-phone h3 { margin: 22px 0 4px; font: 650 18px/1.25 var(--serif); }
 .cf-pick { display: block; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font: 400 16px/1.4 var(--sans); text-align: left; cursor: pointer; }
+.cf-group { padding: 18px 16px 6px; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 15px; }
 .cf-pick b { display: block; font: 650 18px/1.3 var(--serif); }
 .cf-pick.on { background: var(--steel-tint); }
 @media (hover: hover) { .cf-pick:hover { background: var(--steel-tint); } button.cf-row:hover { background: var(--paper-2); } }
@@ -520,10 +522,10 @@ p.sl-dim { margin: 6px 0 0; }
 </div>
 </sc-if>
 <sc-if value="{{ byBlock }}"><div style="padding: 10px 32px 40px"><p class="dim" style="margin: 0 0 12px">The last 8 weeks, newest on the right. Squares are sprays, circles are fertigation, diamonds are dry fertiliser.</p><sc-for list="{{ blockRows }}" as="b"><div style="display: grid; grid-template-columns: 104px minmax(0, 1fr) 300px 110px; gap: 20px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line)"><span style="font-family: var(--serif); font-size: 18px; font-weight: 650; line-height: 1.2">{{ b.n }}</span><span style="position: relative; height: 20px; border-radius: 6px; background: var(--paper-3)"><sc-for list="{{ b.marks }}" as="k"><span style="{{ k.style }}"></span></sc-for></span><span class="dim">{{ b.what }}</span><span style="text-align: right">{{ b.last }}</span></div></sc-for></div></sc-if>
-<sc-if value="{{ byCrop }}"><sc-if value="{{ noCrops }}"><p style="padding: 0 32px">No tomatoes, capsicum or cucumbers are in the ground in the planner. This fills in once a planting is entered there.</p></sc-if><div class="cf"><div><sc-for list="{{ cropList }}" as="c"><button class="{{ c.cls }}" onClick="{{ c.open }}" aria-pressed="{{ c.on }}"><b>{{ c.n }}</b><span class="dim">{{ c.w }}</span></button></sc-for></div><div class="cf-main"><sc-if value="{{ cropOpen }}"><h2>{{ cTitle }}</h2><div class="dim" style="margin-top: 4px">{{ cWhere }} {{ cPlants }}</div><div class="cf-tabs"><sc-for list="{{ feedTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.n }}</button></sc-for></div><h3>{{ feedHead }}</h3><div class="dim">{{ feedSub }}</div>
+<sc-if value="{{ byCrop }}"><sc-if value="{{ noCrops }}"><p style="padding: 0 32px">No crops are in the ground in the planner. This fills in once a planting is entered there.</p></sc-if><div class="cf"><div><sc-for list="{{ cropGroups }}" as="cg"><div class="cf-group">{{ cg.n }}</div><sc-for list="{{ cg.list }}" as="c"><button class="{{ c.cls }}" onClick="{{ c.open }}" aria-pressed="{{ c.on }}"><b>{{ c.n }}</b><span class="dim">{{ c.w }}</span></button></sc-for></sc-for><sc-if value="{{ noFigures }}"><div class="dim" style="padding: 12px 16px">{{ noFigureText }}</div></sc-if></div><div class="cf-main"><sc-if value="{{ cropOpen }}"><h2>{{ cTitle }}</h2><div class="dim" style="margin-top: 4px">{{ cWhere }} {{ cPlants }}</div><div class="cf-tabs"><sc-for list="{{ feedTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.n }}</button></sc-for></div><h3>{{ feedHead }}</h3><div class="dim">{{ feedSub }}</div>
 <div class="cf-row head"><span>Nutrient</span><span>Share</span><span></span><span class="r">{{ fedHead }}</span><span class="r">Needed</span></div>
 <sc-for list="{{ feedRows }}" as="r"><button class="{{ r.cls }}" data-key="{{ r.key }}" onClick="{{ r.pick }}" aria-pressed="{{ r.on }}"><b>{{ r.n }}</b><b>{{ r.share }}</b><span class="nu-bar"><i style="{{ r.solid }}"></i><i style="{{ r.range }}"></i></span><span class="r">{{ r.got }}</span><span class="r">{{ r.need }}</span></button></sc-for>
-<div class="cf-kg"><span>Expected pick, whole season<br><b>{{ kgText }}</b><br><span class="dim">{{ kgNote }}</span></span><button onClick="{{ kgLess }}" aria-label="Expect less">−</button><button onClick="{{ kgMore }}" aria-label="Expect more">+</button></div><sc-if value="{{ feedNow }}"><h3>Not in these figures</h3><sc-for list="{{ leftOut }}" as="t"><p class="dim" style="margin: 0 0 8px">{{ t.t }}</p></sc-for></sc-if></sc-if></div><div class="cf-side"><sc-if value="{{ feedNextOn }}"><h2>What would help most</h2><sc-for list="{{ tips }}" as="t"><div class="cf-tip" data-key="{{ t.key }}"><b>{{ t.title }}</b><div>{{ t.what }}</div><div class="dim">{{ t.why }}</div><sc-if value="{{ t.has }}"><div style="font-weight: 650; margin-top: 8px">{{ t.effect }}</div><button class="{{ t.cls }}" onClick="{{ t.toggle }}" aria-pressed="{{ t.on }}">{{ t.label }}</button></sc-if></div></sc-for></sc-if><sc-if value="{{ feedNow }}"><h2>{{ cur.n }}</h2><div style="margin-top: 6px">{{ cur.note }}</div><div class="cf-key dim"><span><i></i>{{ needLabel }}</span><span><i class="line-key"></i>Fed</span></div><svg class="cf-chart" viewBox="0 0 600 222" preserveAspectRatio="none" role="img" aria-label="Amount needed and amount fed since planting"><path d="{{ bandPath }}" fill="var(--ok)" opacity="0.4"></path><path d="{{ fedPath }}" fill="none" stroke="var(--steel)" stroke-width="3" vector-effect="non-scaling-stroke"></path></svg><div class="cf-ends dim"><span>{{ day1 }}</span><span>{{ dayMid }}</span><span>{{ dayNow }}</span></div><h3>Feeds counted</h3><sc-for list="{{ cur.feeds }}" as="f"><div class="cf-feed"><span class="dim">{{ f.d }}</span><span>{{ f.p }}</span><b>{{ f.g }} a plant</b></div></sc-for><sc-if value="{{ cur.noFeeds }}"><div class="dim">None is logged for this crop.</div></sc-if></sc-if></div></div></sc-if>
+<div class="cf-kg"><span>Expected pick, whole season<br><b>{{ kgText }}</b><br><span class="dim">{{ kgNote }}</span></span><button onClick="{{ kgLess }}" aria-label="Expect less">−</button><button onClick="{{ kgMore }}" aria-label="Expect more">+</button></div><sc-if value="{{ feedNow }}"><h3>Not in these figures</h3><sc-for list="{{ leftOut }}" as="t"><p class="dim" style="margin: 0 0 8px">{{ t.t }}</p></sc-for></sc-if></sc-if></div><div class="cf-side"><sc-if value="{{ feedNextOn }}"><h2>What would help most</h2><sc-for list="{{ tips }}" as="t"><div class="cf-tip" data-key="{{ t.key }}"><b>{{ t.title }}</b><div>{{ t.what }}</div><div class="dim">{{ t.why }}</div><sc-if value="{{ t.has }}"><div style="font-weight: 650; margin-top: 8px">{{ t.effect }}</div><button class="{{ t.cls }}" onClick="{{ t.toggle }}" aria-pressed="{{ t.on }}">{{ t.label }}</button></sc-if></div></sc-for></sc-if><sc-if value="{{ feedNow }}"><h2>{{ cur.n }}</h2><div style="margin-top: 6px">{{ cur.note }}</div><div class="cf-key dim"><span><i></i>{{ needLabel }}</span><span><i class="line-key"></i>Fed</span></div><svg class="cf-chart" viewBox="0 0 600 222" preserveAspectRatio="none" role="img" aria-label="Amount needed and amount fed since planting"><path d="{{ bandPath }}" fill="var(--ok)" opacity="0.4"></path><path d="{{ fedPath }}" fill="none" stroke="var(--steel)" stroke-width="3" vector-effect="non-scaling-stroke"></path></svg><div class="cf-ends dim"><span>{{ day1 }}</span><span>{{ dayMid }}</span><span>{{ dayNow }}</span></div><h3>Feeds counted</h3><sc-for list="{{ cur.feeds }}" as="f"><div class="cf-feed"><span class="dim">{{ f.d }}</span><span>{{ f.p }}</span><b>{{ f.g }}</b></div></sc-for><sc-if value="{{ cur.noFeeds }}"><div class="dim">None is logged for this crop.</div></sc-if></sc-if></div></div></sc-if>
 </div>
 </div></sc-if>
 <sc-if value="{{ deskRates }}"><div style="flex: 1; min-height: 0; overflow-y: auto">
@@ -579,7 +581,7 @@ p.sl-dim { margin: 6px 0 0; }
 </sc-for>
 </sc-for>
 </sc-if>
-<sc-if value="{{ byCrop }}"><div style="margin-top: 12px; border-top: 1px solid var(--line)"><sc-for list="{{ cropList }}" as="c"><button class="{{ c.cls }}" onClick="{{ c.open }}" aria-pressed="{{ c.on }}"><b>{{ c.n }}</b><span class="dim">{{ c.w }}</span></button></sc-for></div><sc-if value="{{ noCrops }}"><p style="padding: 0 16px">No tomatoes, capsicum or cucumbers are in the ground in the planner. This fills in once a planting is entered there.</p></sc-if></sc-if>
+<sc-if value="{{ byCrop }}"><div style="margin-top: 12px; border-top: 1px solid var(--line)"><sc-for list="{{ cropGroups }}" as="cg"><div class="cf-group">{{ cg.n }}</div><sc-for list="{{ cg.list }}" as="c"><button class="{{ c.cls }}" onClick="{{ c.open }}" aria-pressed="{{ c.on }}"><b>{{ c.n }}</b><span class="dim">{{ c.w }}</span></button></sc-for></sc-for><sc-if value="{{ noFigures }}"><div class="dim" style="padding: 12px 16px">{{ noFigureText }}</div></sc-if></div><sc-if value="{{ noCrops }}"><p style="padding: 0 16px">No crops are in the ground in the planner. This fills in once a planting is entered there.</p></sc-if></sc-if>
 <sc-if value="{{ byBlock }}">
 <p style="margin: 14px 16px 6px; font-size: 16px; color: var(--ink-2)">The last 8 weeks, newest on the right. Squares are sprays, circles are fertigation, diamonds are dry fertiliser.</p>
 <sc-for list="{{ blockRows }}" as="b">
@@ -596,7 +598,7 @@ p.sl-dim { margin: 6px 0 0; }
 <div style="padding: 0 16px"><div class="dim">{{ cWhere }} {{ cPlants }}</div><div class="cf-tabs"><sc-for list="{{ feedTabs }}" as="t"><button class="{{ t.cls }}" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}">{{ t.n }}</button></sc-for></div></div>
 <sc-if value="{{ feedNextOn }}"><div style="padding: 0 16px"><h3>What would help most</h3><sc-for list="{{ tips }}" as="t"><div class="cf-tip" data-key="{{ t.key }}"><b>{{ t.title }}</b><div>{{ t.what }}</div><div class="dim">{{ t.why }}</div><sc-if value="{{ t.has }}"><div style="font-weight: 650; margin-top: 8px">{{ t.effect }}</div><button class="{{ t.cls }}" onClick="{{ t.toggle }}" aria-pressed="{{ t.on }}">{{ t.label }}</button></sc-if></div></sc-for></div></sc-if>
 <div style="padding: 0 16px 10px"><h3>{{ feedHead }}</h3><div class="dim">{{ feedSub }}</div></div>
-<sc-for list="{{ feedRows }}" as="r"><div data-key="{{ r.key }}" class="{{ r.cls }}" style="display: block; padding: 0"><button onClick="{{ r.pick }}" aria-expanded="{{ r.on }}" style="display: block; width: 100%; padding: 11px 16px 12px; border: 0; background: transparent; color: var(--ink); font: 400 16px/1.4 var(--sans); text-align: left; cursor: pointer"><span style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 7px; font-size: 18px"><b>{{ r.n }}</b><b>{{ r.share }}</b></span><span class="nu-bar"><i style="{{ r.solid }}"></i><i style="{{ r.range }}"></i></span><span class="dim" style="display: block; margin-top: 6px">{{ r.line }}</span></button><sc-if value="{{ r.on }}"><div style="padding: 0 16px 14px"><div style="margin-bottom: 8px">{{ r.note }}</div><sc-for list="{{ r.feeds }}" as="f"><div class="cf-feed"><span class="dim">{{ f.d }}</span><span>{{ f.p }}</span><b>{{ f.g }} a plant</b></div></sc-for><sc-if value="{{ r.noFeeds }}"><div class="dim">None is logged for this crop.</div></sc-if></div></sc-if></div></sc-for>
+<sc-for list="{{ feedRows }}" as="r"><div data-key="{{ r.key }}" class="{{ r.cls }}" style="display: block; padding: 0"><button onClick="{{ r.pick }}" aria-expanded="{{ r.on }}" style="display: block; width: 100%; padding: 11px 16px 12px; border: 0; background: transparent; color: var(--ink); font: 400 16px/1.4 var(--sans); text-align: left; cursor: pointer"><span style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 7px; font-size: 18px"><b>{{ r.n }}</b><b>{{ r.share }}</b></span><span class="nu-bar"><i style="{{ r.solid }}"></i><i style="{{ r.range }}"></i></span><span class="dim" style="display: block; margin-top: 6px">{{ r.line }}</span></button><sc-if value="{{ r.on }}"><div style="padding: 0 16px 14px"><div style="margin-bottom: 8px">{{ r.note }}</div><sc-for list="{{ r.feeds }}" as="f"><div class="cf-feed"><span class="dim">{{ f.d }}</span><span>{{ f.p }}</span><b>{{ f.g }}</b></div></sc-for><sc-if value="{{ r.noFeeds }}"><div class="dim">None is logged for this crop.</div></sc-if></div></sc-if></div></sc-for>
 <div style="padding: 0 16px"><div class="cf-kg"><span>Expected pick, whole season<br><b>{{ kgText }}</b><br><span class="dim">{{ kgNote }}</span></span><button onClick="{{ kgLess }}" aria-label="Expect less">−</button><button onClick="{{ kgMore }}" aria-label="Expect more">+</button></div><sc-if value="{{ feedNow }}"><h3>Not in these figures</h3><sc-for list="{{ leftOut }}" as="t"><p class="dim" style="margin: 0 0 8px">{{ t.t }}</p></sc-for></sc-if></div>
 </div>
 </sc-if>
@@ -883,7 +885,7 @@ const rateGroups = (rates, save) => {
 // Days from spraying to picking, from the labels. Anything the label lists no crop for gets the longest wait.
 const LABEL_WAIT = { 'Naturalure': () => 0, 'Entrust': (c) => /tomato/i.test(c) ? 1 : 3, 'Copper': () => 1, 'BT': () => 0, 'Pyganic': (c) => /bean|empty/i.test(c) ? 1 : 0, 'Sulphur': () => 0 };
 
-/* ---------- Nutrients: what goes in, and what a fruiting crop needs ---------- */
+/* ---------- Nutrients: what goes in, and what a crop needs ---------- */
 // Grams of each nutrient in 1 mL or 1 g, from the labels. kg marks a dry product, 'leafOnly' one ACO restricts, so it is never part of the usual drip feeds.
 // Protein Meal is taken as 12% nitrogen, with 64% of it out in the first 4 weeks (feather meal at 25 degrees). Sulphur, Kocide and the pest sprays are left out: they aren't feeds.
 const ANALYSIS = [
@@ -908,6 +910,28 @@ const FRUITING = [
   { is: /cucumber/i, need: { K: [1.1, 2.8], N: [.8, 1.7], P: [.12, .4], S: [.15, .4], Mn: [.003, .014], B: [.001, .003], Zn: [.002, .004] }, perM: 28.75, season: 112,
     curve: { N: curveOf(CUC_DAYS, [.9, 1.5, .7]) } }
 ];
+// Every other crop, rougher. N, P and K are grams the whole crop takes up for each kg picked: the picked part plus the leaves left behind, from the IGZ offtake tables (Feller and others),
+// at 20% either side. Potatoes are from the University of Idaho (BUL 840), eggplant and chilli from the World Vegetable Center, garlic from Wikifarmer's guide with a higher top end for its leaves.
+// Sulfur is a share of the nitrogen, higher for brassicas and alliums. Traces are too, from usual leaf levels. perM is a typical pick in kg for a metre of bed.
+// All but the fruiting ones are worked out for a whole bed instead of a plant. PACE is nutrient a day through the season: slow, then fast, then easing off.
+const PACE = { N: [[.25, .4], [.5, 1.1], [.8, 1.5], [1, .8]] };
+const guide = (group, is, perM, season, N, P, K, more) => {
+  const two = (v) => Array.isArray(v) ? v : [v * .8, v * 1.2], n = two(N), all = (more || {}).fixes ? n.map((v) => v * 2) : n, part = (a, b) => [all[0] * a, all[1] * b], S = { Brassicas: [.14, .2], 'Garlic and onions': [.12, .2] }[group] || [.07, .1];
+  return { group, is, perM, season, need: { N: n, P: two(P), K: two(K), S: part(...S), Mn: part(.0012, .0035), B: part(...(group === 'Brassicas' || /beet/.test(is.source) ? [.0009, .0018] : [.0005, .0012])), Zn: part(.0008, .0017) }, curve: PACE, bed: group !== 'Fruiting crops', rough: true, ...more };
+};
+const GROUPS = ['Fruiting crops', 'Leafy greens', 'Brassicas', 'Roots', 'Garlic and onions', 'Beans and peas', 'Herbs'];
+const CROPS = [...FRUITING.map((f) => ({ group: GROUPS[0], ...f })),
+  guide(GROUPS[0], /zucchini|squash|courgette/i, 7.2, 91, 4, .58, 4.5), guide(GROUPS[0], /pumpkin/i, 3, 105, 5, 1.7, 10), guide(GROUPS[0], /eggplant/i, 6, 196, [3, 3.5], [.2, .3], [2.5, 3]), guide(GROUPS[0], /chilli/i, 2.25, 203, [3, 3.5], [.8, 1], [5, 6]),
+  guide(GROUPS[2], /broccoli/i, 1.65, 77, 16, 2.8, 20), guide(GROUPS[2], /brussels/i, 2.75, 126, 17, 2.4, 18.5), guide(GROUPS[2], /kale|gai lan/i, 2.5, 105, 9, 1.3, 9.2), guide(GROUPS[2], /ko[hl]+rabi/i, 3.3, 70, 3.9, .62, 4.8), guide(GROUPS[2], /cauliflower/i, 3.3, 90, 6.5, 1.1, 8),
+  guide(GROUPS[1], /bok choi|pak choi|chinese cabbage|wombok|komatsuna|mizuna|mustard|tatsoi/i, 2.8, 42, 2.8, .76, 4.6), guide(GROUPS[2], /cabbage/i, 4.4, 91, 4.8, .64, 5.8),
+  guide(GROUPS[1], /spinach/i, 1.7, 49, 6, .75, 8.2), guide(GROUPS[1], /chard|silverbeet/i, 3, 105, 6, .75, 8.2), guide(GROUPS[1], /lettuce/i, 3, 50, 2.4, .35, 3.7), guide(GROUPS[1], /rocket/i, 1.5, 42, 5, .57, 5.6),
+  guide(GROUPS[3], /beet/i, 4, 98, 4.1, .71, 6.5), guide(GROUPS[3], /carrot/i, 6.6, 112, 2.5, .49, 6.1), guide(GROUPS[3], /daikon/i, 6, 63, 1.8, .38, 4), guide(GROUPS[3], /radish/i, 2.5, 42, 2.7, .4, 4), guide(GROUPS[3], /turnip/i, 3.5, 56, 2.3, .58, 4.5),
+  guide(GROUPS[3], /potato/i, 4, 133, 4.9, .67, 6.7),
+  guide(GROUPS[4], /spring onion/i, 3, 49, 2.2, .3, 2.2), guide(GROUPS[4], /onion|leek/i, 4, 98, 2.9, .5, 2.8), guide(GROUPS[4], /garlic/i, 2, 182, [5, 8], [.65, 1.2], [2.5, 6]),
+  // Beans and peas fix a good part of their own nitrogen, taken here as half.
+  guide(GROUPS[5], /bean/i, 1.3, 77, 4.9, 1.1, 10.8, { fixes: true }), guide(GROUPS[5], /peas?$|snow pea|sugar/i, 1, 119, 8.5, 2.2, 16.7, { fixes: true }),
+  guide(GROUPS[6], /basil|coriander|dill|parsley/i, 2.5, 60, 5.8, .7, 7.8), guide(GROUPS[6], /fennel/i, 3.5, 105, 4, .57, 7)
+];
 const AHEAD = 28, PREP_DAYS = 56, MAIN = ['K', 'N', 'P', 'S', 'Mn', 'B'], TRACE = ['Mn', 'B', 'Zn', 'Cu'];
 const curveSum = (curve, d) => { let t = 0, p = 0; for (const [e, r] of curve) { if (d <= p) break; t += (Math.min(d, e) - p) * r; p = e; } return t; };
 // How much of the season's need falls before a day, as a low and a high, because the guide's season is longer than most here.
@@ -915,7 +939,7 @@ const seasonShare = (g, k, d) => {
   const c = g.kind.curve[k] || g.kind.curve.N, all = c[c.length - 1][0], part = (x) => curveSum(c, x) / curveSum(c, all), scaled = part(d * all / g.season);
   return all < g.season ? [scaled, scaled] : [part(d), scaled].sort((a, b) => a - b);
 };
-// Grams a plant needs from planting to day d, and over the next 4 weeks. y is kg of fruit a plant for the whole season.
+// Grams a plant needs from planting to day d, and over the next 4 weeks. y is kg picked from a plant for the whole season. For a crop worked out by the bed, a metre of bed stands in for a plant.
 const needTo = (g, k, d, y) => { const s = seasonShare(g, k, d); return [g.kind.need[k][0] * y * s[0], g.kind.need[k][1] * y * s[1]]; };
 const needAhead = (g, k, y) => { const s = seasonShare(g, k, g.day), left = Math.max(AHEAD, g.season - g.day); return [g.kind.need[k][0] * y * (1 - s[1]) * AHEAD / left, g.kind.need[k][1] * y * (1 - s[0]) * AHEAD / left]; };
 const gram = (v) => v === 0 ? '0' : v < .005 ? 'under 0.01' : v >= 10 ? String(Math.round(v)) : v >= 1 ? v.toFixed(1) : v.toFixed(2);
@@ -925,7 +949,7 @@ const shareText = (a, b) => pctText(a) === pctText(b) ? pctText(a) + '%' : a < 1
 // A share of a need as text and as a bar, solid up to the sure part and paler over the uncertain part.
 const shareBar = (got, [lo, hi]) => {
   const a = hi ? 100 * got / hi : 100, b = lo ? 100 * got / lo : 100, left = Math.min(a, 96), w = got ? Math.max(Math.min(b, 100) - left, 1.5) : 0;
-  return { share: got ? shareText(a, b) : 'None', solid: { width: left + '%' }, range: { left: left + '%', width: w + '%' }, low: b };
+  return { share: !hi ? '–' : got ? shareText(a, b) : 'None', solid: { width: hi ? left + '%' : 0 }, range: { left: left + '%', width: hi ? w + '%' : 0 }, low: b };
 };
 const listAnd = (l) => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0] || '';
 const dayMonth = (iso) => day(iso).getDate() + ' ' + MONTHS[day(iso).getMonth()].slice(0, 3);
@@ -940,35 +964,35 @@ const nutrientsIn = (n, v, u, kg) => {
   const w = a[2] === 'dry' && u === 'mL' ? v * litreKg(n, kg) : v;
   return w ? Object.fromEntries(Object.entries(a[1]).map(([k, x]) => [k, x * w])) : null;
 };
-// The fruiting crops in the ground, one for each planting in each block.
+// The crops in the ground, one for each planting in each block.
 function feedCrops(yields) {
   const today = todayISO(), out = {};
   (FARM.plantings || []).forEach((p) => {
-    const kind = FRUITING.find((f) => f.is.test(p.crop)), date = p.tpActual || p.tp || p.sowActual || p.sow, c = FARM.crop[p.cropId] || {};
+    const kind = CROPS.find((f) => f.is.test(p.crop)), date = p.tpActual || p.tp || p.sowActual || p.sow, c = FARM.crop[p.cropId] || {};
     if (!kind || !date || date > today) return;
     const beds = p.bedIds.map((id) => bedName[id]).filter(Boolean), told = /(\d[\d,]*)\s+plants\b/i.exec(p.notes || ''), one = new Set(beds.map((b) => BLOCK_OF[b])).size === 1;
     [...new Set(beds.map((b) => BLOCK_OF[b]))].forEach((block) => {
       const here = beds.filter((b) => BLOCK_OF[b] === block), m = here.reduce((t, b) => t + AREA[b] / .75, 0), key = [p.crop, block, date].join('|');
       const plants = one && told ? +told[1].replace(/,/g, '') : Math.round(m * 100 / (num(p.inRow) || num(c['In-row spacing cm']) || 50) * (num(p.rows) || num(c['Rows per bed']) || 1));
-      const g = out[key] ||= { key, crop: p.crop, kind, block, date, beds: [], m: 0, plants: 0, told: true, crops: c };
+      const g = out[key] ||= { key, crop: p.crop, kind, block, date, beds: [], m: 0, plants: 0, told: true, crops: c, sown: !(p.tpActual || p.tp), len: 0 };
       here.forEach((b) => { if (!g.beds.includes(b)) g.beds.push(b); });
-      g.m += m; g.plants += plants; g.told = g.told && one && !!told;
+      g.len = Math.max(g.len, ...here.map((b) => AREA[b] / .75)); g.m += m; g.plants += kind.bed ? m : plants; g.told = g.told && one && !!told;
     });
   });
   return Object.values(out).map((g) => {
-    const c = g.crops, kilos = /^k/i.test(c['Harvest unit'] || 'kg') && num(c['Yield per bed metre']), usual = (kilos || g.kind.perM) * g.m / g.plants;
+    const c = g.crops, kilos = /^k/i.test(c['Harvest unit'] || 'kg') && num(c['Yield per bed metre']), odd = g.kind.rough && kilos > g.kind.perM * 2, usual = (!odd && kilos || g.kind.perM) * g.m / g.plants;
     const season = num(c['Days to maturity']) && num(c['Harvest window days']) ? num(c['Days to maturity']) + num(c['Harvest window days']) : g.kind.season;
-    return { ...g, day: daysTo(today, g.date), season, usual, kg: num((yields || {})[g.key]) || Math.round(usual * 10) / 10, perM: g.plants / g.m };
-  }).sort((a, b) => byName(a.crop, b.crop) || rank(a.block) - rank(b.block) || a.date.localeCompare(b.date));
+    return { ...g, day: daysTo(today, g.date), season, usual, odd: odd ? kilos : 0, fromPlan: !!kilos && !odd, kg: num((yields || {})[g.key]) || Math.round(usual * 10) / 10, perM: g.plants / g.m };
+  }).sort((a, b) => GROUPS.indexOf(a.kind.group) - GROUPS.indexOf(b.kind.group) || byName(a.crop, b.crop) || rank(a.block) - rank(b.block) || a.date.localeCompare(b.date));
 }
 // A mixed drip run writes each block's share in its Location note: "GH2 (with GH4 + GH5): 378 mL Supa K30; GH4 ...".
 const runShares = (note) => (note || '').split(';').map((x) => /^\s*(?:Plot\s+)?([A-Za-z0-9 -]+?)\s*(?:\(with[^)]*\))?\s*:\s*(.+)$/.exec(x)).filter(Boolean).map((m) => ({ block: m[1].replace(/^GH-?(?=\d)/i, 'GH-'), items: [...m[2].matchAll(/([\d.]+)\s*(mL|L)\s+([^,·]+)/g)].map((i) => ({ n: i[3].trim(), v: +i[1] * (i[2] === 'L' ? 1000 : 1) })) }));
-// Every logged feed that reached one crop's beds, as grams for the crop's whole planting. Bed prep counts if it went on in the 8 weeks before planting.
+// Every logged feed that reached one crop's beds, as grams for the crop's whole planting. Bed prep counts if it went on in the 8 weeks before planting, or the week after. Any later and it is for the next crop.
 function feedsFor(g, records, kg) {
   const from = shiftDay(g.date, -PREP_DAYS), out = [], unknown = new Set();
   records.forEach((r) => {
     const on = (r.on || []).filter((b) => g.beds.includes(b));
-    if (!on.length || r.date > todayISO() || r.date < (r.why === 'Bed prep' ? from : g.date)) return;
+    if (!on.length || r.date > todayISO() || r.date < (r.why === 'Bed prep' ? from : g.date) || (r.why === 'Bed prep' && r.date > shiftDay(g.date, 7))) return;
     const area = (l) => l.reduce((t, b) => t + AREA[b], 0), runs = r.each ? [] : runShares(r.spot);
     r.items.forEach(([n, total, u], x) => {
       let v = 0;
@@ -986,7 +1010,7 @@ function feedsFor(g, records, kg) {
   return { list: out.sort((a, b) => a.date.localeCompare(b.date)), unknown: [...unknown] };
 }
 const fedSum = (list, k, plants) => list.reduce((t, f) => t + (f.got[k] || 0), 0) / plants;
-// The crop a set of beds holds, if they all hold the same fruiting one. need(k) is grams a bed metre over the next 4 weeks.
+// The crop a set of beds holds, if they all hold the same one. need(k) is grams a bed metre over the next 4 weeks.
 function cropAt(beds, yields) {
   const all = feedCrops(yields), hits = all.filter((g) => g.beds.some((b) => beds.includes(b)));
   if (!beds.length || !hits.length || new Set(hits.map((g) => g.crop)).size > 1 || beds.some((b) => !hits.some((g) => g.beds.includes(b)))) return null;
@@ -995,7 +1019,7 @@ function cropAt(beds, yields) {
 }
 // The "Nutrients in this" rows. bed is grams of each nutrient on one bed, m the bed's length, weeks how much of the need to compare with.
 const nutrientRows = (bed, m, crop, weeks) => Object.keys(NUTRIENT).filter((k) => bed[k] > 0).map((k) => {
-  const need = crop && crop.need(k), bar = need ? shareBar(bed[k], need.map((v) => v * m * weeks / 4)) : null;
+  const need = crop && crop.need(k), bar = need && need[1] ? shareBar(bed[k], need.map((v) => v * m * weeks / 4)) : null;
   return { k, n: NUTRIENT[k], amount: weigh(bed[k]), known: !!bar, plain: !bar, ...(bar || { share: '' }) };
 });
 const addUp = (list) => list.reduce((t, g) => { Object.entries(g || {}).forEach(([k, v]) => { t[k] = (t[k] || 0) + v; }); return t; }, {});
@@ -1124,40 +1148,43 @@ function fertVals(app, b) {
 
 /* ---------- By crop: fed against needed ---------- */
 function cropVals(app, wide) {
-  const s = app.state, set = (x) => app.setState(x), groups = feedCrops(s.yields), g = groups.find((x) => x.key === s.feedCrop) || (wide ? groups[0] : null);
-  const place = (x) => (x.block.startsWith('GH-') ? 'Greenhouse ' + x.block.slice(3) : /^[A-Z]{1,2}$/.test(x.block) ? 'Plot ' + x.block : x.block), beds = (x) => { const r = bedRange(x.beds).slice(x.beds[0].replace(/\d+$/, '').length); return (x.beds.length > 1 ? 'beds ' : 'bed ') + r; };
-  const v = { byCrop: true, cropList: groups.map((x) => ({ n: x.crop, w: place(x) + ', ' + beds(x) + '. Day ' + x.day, on: x === g, cls: x === g ? 'cf-pick on' : 'cf-pick', open: () => set({ feedCrop: x.key, feedOpen: '', tries: {} }) })), noCrops: !groups.length, cropHome: wide || !g, cropOpen: !!g };
+  const s = app.state, set = (x) => app.setState(x), groups = feedCrops(s.yields), missing = [...new Set((FARM.plantings || []).map((p) => p.crop).filter((n) => n && !CROPS.some((c) => c.is.test(n))))].sort(byName), g = groups.find((x) => x.key === s.feedCrop) || (wide ? groups[0] : null);
+  const place = (x) => (x.block.startsWith('Back ') ? 'Back paddock ' + x.block.slice(5) : x.block.startsWith('GH-') ? 'Greenhouse ' + x.block.slice(3) : /^[A-Z]{1,2}$/.test(x.block) ? 'Plot ' + x.block : x.block), beds = (x) => { const r = bedRange(x.beds).slice(x.beds[0].replace(/\d+$/, '').length); return (x.beds.length > 1 ? 'beds ' : 'bed ') + r; };
+  const v = { byCrop: true, cropGroups: GROUPS.map((n) => ({ n, list: groups.filter((x) => x.kind.group === n).map((x) => ({ n: x.crop, w: place(x) + ', ' + beds(x) + '. Day ' + x.day, on: x === g, cls: x === g ? 'cf-pick on' : 'cf-pick', open: () => set({ feedCrop: x.key, feedOpen: '', tries: {} }) })) })).filter((x) => x.list.length), noFigures: missing.length > 0, noFigureText: 'No figures yet: ' + listAnd(missing) + '.', noCrops: !groups.length, cropHome: wide || !g, cropOpen: !!g };
   if (!g) return v;
   const { list, unknown } = feedsFor(g, app.records(), s.kgL), next = !!s.feedNext, tries = s.tries || {}, today = todayISO(), recent = list.filter((f) => f.date > shiftDay(today, -AHEAD));
+  // Amounts on screen are for a plant, or for the longest bed where the crop is worked out by the bed.
+  const bed = !!g.kind.bed, L = bed ? g.len : 1, per = bed ? 'a bed' : 'a plant', back = /^Back/.test(g.block), late = bed && (g.season - g.day < 21 || g.day > g.season * .7), extraN = g.kind.group === GROUPS[0] ? 'Too much nitrogen gives you leaf instead of fruit.' : g.kind.group === 'Roots' ? 'Too much nitrogen gives you leaf instead of roots.' : 'Too much nitrogen gives you soft growth and aphids.';
+  const unitOf = (k, v) => bed ? (v * L >= 1000 ? [L / 1000, 'kg'] : [L, 'g']) : TRACE.includes(k) ? [1000, 'mg'] : [1, 'g'], show = (k, v) => { const [m, u] = unitOf(k, v); return gram(v * m) + ' ' + u; }, showNeed = (k, [lo, hi]) => { const [m, u] = unitOf(k, hi); return gram(lo * m) + ' to ' + gram(hi * m) + ' ' + u; };
   const usualList = recent.filter((f) => f.drip && !f.limit), dry = list.filter((f) => !f.drip && !f.leaf), sop = 16.5, meal = 15, mL = g.m * .75 * cfg('Manganese Liquid', s.rates).med / 1e4, len = g.m / g.beds.length, TRY = { sop: { K: sop * .41 / g.perM, S: sop * .18 / g.perM }, meal: { N: meal * .12 * .64 / g.perM }, mn: { Mn: mL * .1096 / g.plants, S: mL * .0652 / g.plants } };
   const usual = (k) => fedSum(usualList, k, g.plants), tried = (k) => usual(k) + Object.keys(TRY).reduce((t, x) => t + (tries[x] && TRY[x][k] || 0), 0);
   const NOTE = {
-    K: 'Drip and leaf feeds only cover a small part of the potassium. The soil and any side dressing carry the rest.', N: 'Fish feeds carry little nitrogen. Compost, protein meal and the soil carry the rest.', P: 'The soil usually supplies most of this.', S: 'Gypsum would add far more, once its bag figure is in.',
-    Mn: list.some((f) => f.drip && f.got.Mn) ? 'Some of this went through the drip. Your alkaline soil ties a lot of that up, so the plants got less than this shows.' : 'Your alkaline soil ties manganese up, so the leaf is the way in.', B: 'Too much boron is harmful, so more is not better here.', Zn: 'Your alkaline soil ties zinc up too. The need is a rough estimate.'
+    K: 'Drip and leaf feeds only cover a small part of the potassium. The soil and any side dressing carry the rest.', N: g.kind.fixes ? 'These make about half their own nitrogen. The need shown is the other half.' : 'Fish feeds carry little nitrogen. Compost, protein meal and the soil carry the rest.', P: 'The soil usually supplies most of this.', S: 'Gypsum would add far more, once its bag figure is in.',
+    Mn: back ? 'The soil usually supplies most of this.' : list.some((f) => f.drip && f.got.Mn) ? 'Some of this went through the drip. Your alkaline soil ties a lot of that up, so the plants got less than this shows.' : 'Your alkaline soil ties manganese up, so the leaf is the way in.', B: 'Too much boron is harmful, so more is not better here.', Zn: back ? 'The need is a rough estimate.' : 'Your alkaline soil ties zinc up too. The need is a rough estimate.'
   };
   const keys = [...MAIN, ...(list.some((f) => f.got.Zn) ? ['Zn'] : [])], open = keys.includes(s.feedOpen) ? s.feedOpen : wide ? 'K' : '';
   const rows = keys.map((k) => {
-    const small = TRACE.includes(k), m = small ? 1000 : 1, u = small ? 'mg' : 'g', got = next ? tried(k) : fedSum(list, k, g.plants), need = next ? needAhead(g, k, g.kg) : needTo(g, k, g.day, g.kg), bar = shareBar(got, need), on = k === open && !next;
-    return { k, key: 'feed-' + k, n: NUTRIENT[k], on, ...bar, got: gram(got * m) + ' ' + u, need: gram(need[0] * m) + ' to ' + gram(need[1] * m) + ' ' + u, line: gram(got * m) + ' ' + u + ' of ' + gram(need[0] * m) + ' to ' + gram(need[1] * m) + ' ' + u + ' a plant', cls: on ? 'cf-row on' : 'cf-row', note: NOTE[k], pick: () => set({ feedNext: false, feedOpen: on && !wide ? '' : k }),
-      feeds: list.filter((f) => f.got[k]).map((f) => ({ d: dayMonth(f.date), p: f.n + ', ' + qty(f.v, f.u) + (f.leaf ? ' on the leaf' : ''), g: gram(f.got[k] / g.plants * m) + ' ' + u })), noFeeds: !list.some((f) => f.got[k]) };
+    const got = next ? tried(k) : fedSum(list, k, g.plants), need = next ? needAhead(g, k, g.kg) : needTo(g, k, g.day, g.kg), bar = shareBar(got, need), on = k === open && !next;
+    return { k, key: 'feed-' + k, n: NUTRIENT[k], on, ...bar, got: show(k, got), need: need[1] ? showNeed(k, need) : 'None yet', line: need[1] ? show(k, got) + ' of ' + showNeed(k, need) + ' ' + per : show(k, got) + ' ' + per, cls: on ? 'cf-row on' : 'cf-row', note: NOTE[k], pick: () => set({ feedNext: false, feedOpen: on && !wide ? '' : k }),
+      feeds: list.filter((f) => f.got[k]).map((f) => ({ d: dayMonth(f.date), p: f.n + ', ' + qty(f.v, f.u) + (f.leaf ? ' on the leaf' : ''), g: show(k, f.got[k] / g.plants) + ' ' + per })), noFeeds: !list.some((f) => f.got[k]) };
   });
-  const cur = rows.find((r) => r.k === open) || rows[0], small = TRACE.includes(cur.k), D = Math.max(1, g.day), days = Array.from({ length: 41 }, (_, i) => i * D / 40), fed = (d) => fedSum(list.filter((f) => f.day <= d), cur.k, g.plants), top = Math.max(needTo(g, cur.k, D, g.kg)[1], fed(D)) * 1.08 || 1, X = (d) => (d / D * 600).toFixed(1), Y = (n) => (220 - n / top * 210).toFixed(1);
+  const cur = rows.find((r) => r.k === open) || rows[0], D = Math.max(1, g.day), days = Array.from({ length: 41 }, (_, i) => i * D / 40), fed = (d) => fedSum(list.filter((f) => f.day <= d), cur.k, g.plants), top = Math.max(needTo(g, cur.k, D, g.kg)[1], fed(D)) * 1.08 || 1, X = (d) => (d / D * 600).toFixed(1), Y = (n) => (220 - n / top * 210).toFixed(1);
   const move = (x, k) => { const need = needAhead(g, k, g.kg), was = usual(k); return NUTRIENT[k] + ' for the next 4 weeks: ' + (was ? shareBar(was, need).share : 'none') + ' now, ' + shareBar(was + TRY[x][k], need).share + ' with this.'; };
   const tip = (id, title, what, why, k) => ({ key: 'tip-' + title, title, what, why, has: !!id, effect: id ? move(id, k) : '', on: !!tries[id], label: tries[id] ? 'Take it back out' : 'Try it', toggle: () => set({ tries: { ...tries, [id]: !tries[id] } }), cls: tries[id] ? 'cf-try on' : 'cf-try' });
   const lastDry = (re) => dry.filter((f) => re.test(f.n)).pop(), hadSop = lastDry(/potassium sul|potash|^sop$/i), hadMeal = lastDry(/protein meal/i), fresh = (f) => f && f.date > shiftDay(today, -AHEAD), tunnel = TUNNELS.includes(g.block), short = (k) => shareBar(usual(k), needAhead(g, k, g.kg)).low < 100;
-  const tips = [
+  const tips = late ? [tip('', 'Nearly done', 'Too late for a feed to pay off here.', 'Put it into the next bed prep instead.')] : [
     fresh(hadSop) ? tip('', 'Give the potassium sulphate time', 'It went on ' + dayMonth(hadSop.date) + '. Wait about 4 weeks from then before adding more.', 'It is counted under So far, not in the drip feeds below.') : short('K') ? tip('sop', 'Side dress potassium sulphate', roundAmount(sop * len, 'g') + ' g a bed, banded beside the row and watered in. It adds far more potassium than the drip can, and covers sulfur too.', (hadSop ? 'The last lot went on ' + dayMonth(hadSop.date) + '.' : 'None is logged on these beds since planting.') + ' Use one with papers showing it is a mined source.', 'K') : null,
-    fresh(hadMeal) ? tip('', 'Hold off on more nitrogen', 'Protein meal went on ' + dayMonth(hadMeal.date) + ' and is still coming out.', 'Too much nitrogen gives you leaf instead of fruit.') : short('N') ? tip('meal', 'Check the soil before adding nitrogen', (tunnel ? 'Take a ' + place(g) + ' reading in the Soil tab.' : 'Take a soil reading.') + ' If it reads low, try ' + roundAmount(meal * len, 'g') + ' g of protein meal a bed.', 'The soil may already hold enough. Too much nitrogen gives you leaf instead of fruit.', 'N') : null,
-    short('Mn') ? tip('mn', 'Put manganese on the leaf, not the drip', Math.round(mL) + ' mL of Manganese Liquid for these beds, as its own spray.', 'Only if a leaf test is low, or new leaves yellow between green veins. It is a restricted input, so keep the proof.', 'Mn') : null,
+    fresh(hadMeal) ? tip('', 'Hold off on more nitrogen', 'Protein meal went on ' + dayMonth(hadMeal.date) + ' and is still coming out.', extraN) : g.kind.fixes ? null : short('N') ? tip('meal', 'Check the soil before adding nitrogen', (tunnel ? 'Take a ' + place(g) + ' reading in the Soil tab.' : 'Take a soil reading.') + ' If it reads low, try ' + roundAmount(meal * len, 'g') + ' g of protein meal a bed.', 'The soil may already hold enough. ' + extraN, 'N') : null,
+    short('Mn') && !back ? tip('mn', 'Put manganese on the leaf, not the drip', Math.round(mL) + ' mL of Manganese Liquid for these beds, as its own spray.', 'Only if a leaf test is low, or new leaves yellow between green veins. It is a restricted input, so keep the proof.', 'Mn') : null,
     tip('', list.some((f) => f.got.B) ? 'Leave boron alone' : "Don't guess at boron", list.some((f) => f.got.B) ? 'The feeds you already use put some on, and too much does harm.' : 'None is logged here. Get a leaf or soil test before adding any, because too much does harm.', tunnel ? 'Phosphorus can wait too. It was high in the January tunnel soil test.' : '')
   ].filter(Boolean);
-  const bump = (d) => () => set({ yields: { ...s.yields, [g.key]: Math.max(.5, Math.min(40, Math.round((g.kg + d) * 10) / 10)) } }), mid = shiftDay(g.date, Math.round(g.day / 2)), planted = dayMonth(g.date);
+  const by = g.kind.rough ? Math.max(.1, Math.round(g.usual) / 10) : .5, bump = (d) => () => set({ yields: { ...s.yields, [g.key]: Math.max(by, Math.min(40, Math.round((g.kg + d * by) * 10) / 10)) } }), mid = shiftDay(g.date, Math.round(g.day / 2)), planted = dayMonth(g.date);
   return Object.assign(v, {
-    ...(wide ? {} : { title: g.crop, sub: '', canBack: true, back: () => set({ feedCrop: '' }) }), cTitle: g.crop, cWhere: place(g) + ', ' + beds(g) + '. ' + (g.told ? '' : 'About ') + g.plants + ' plants, day ' + g.day + ' since planting on ' + planted + '.', cPlants: g.told ? '' : "Plant count worked out from the planner's spacing.",
-    feedNow: !next, feedNextOn: next, feedTabs: [['So far', false], ['Next 4 weeks', true]].map(([n, x]) => ({ n, on: next === x, cls: next === x ? 'sl-pick on' : 'sl-pick', pick: () => set({ feedNext: x }) })), feedHead: next ? 'Share of the need your feeds will meet' : 'Share of the need met by logged feeds', feedSub: next ? 'Your last 4 weeks of drip feeds run again, plus anything you try.' : 'From planting to today, for each plant. The paler end is the uncertain part.',
-    feedRows: rows, cur, fedHead: next ? 'Will get' : 'Fed', needLabel: 'Needed, ' + (small ? 'mg' : 'g') + ' a plant', bandPath: 'M' + days.map((d) => X(d) + ' ' + Y(needTo(g, cur.k, d, g.kg)[1])).join('L') + 'L' + days.slice().reverse().map((d) => X(d) + ' ' + Y(needTo(g, cur.k, d, g.kg)[0])).join('L') + 'Z', fedPath: 'M0 220' + [...new Set(list.filter((f) => f.got[cur.k]).map((f) => f.day))].sort((a, b) => a - b).map((d) => 'H' + X(d) + 'V' + Y(fed(d))).join('') + 'H600', day1: planted, dayMid: dayMonth(mid), dayNow: 'Today',
-    tips, kgText: g.kg.toFixed(1) + ' kg a plant', kgLess: bump(-.5), kgMore: bump(.5), kgNote: num((s.yields || {})[g.key]) ? 'Your figure.' : "From the planner's yield for this crop.",
-    leftOut: [dry.length || unknown.length ? '' : 'Nothing dry is logged on these beds for this crop. Log any that went on under Fertiliser and it will count here.', unknown.length ? 'Logged but not counted, because the bag figure or weight is missing: ' + listAnd(unknown) + '.' : '', "The soil supplies a lot as well, but the log can't measure it. A low figure doesn't mean the plants are short. A leaf test tells you that."].filter(Boolean).map((t) => ({ t }))
+    ...(wide ? {} : { title: g.crop, sub: '', canBack: true, back: () => set({ feedCrop: '' }) }), cTitle: g.crop, cWhere: place(g) + ', ' + beds(g) + '. ' + (bed ? 'Day ' : (g.told ? '' : 'About ') + g.plants + ' plants, day ') + g.day + ' since ' + (g.sown ? 'sowing' : 'planting') + ' on ' + planted + '.', cPlants: bed || g.told ? '' : "Plant count worked out from the planner's spacing.",
+    feedNow: !next, feedNextOn: next, feedTabs: [['So far', false], ['Next 4 weeks', true]].map(([n, x]) => ({ n, on: next === x, cls: next === x ? 'sl-pick on' : 'sl-pick', pick: () => set({ feedNext: x }) })), feedHead: next ? 'Share of the need your feeds will meet' : 'Share of the need met by logged feeds', feedSub: next ? 'Your last 4 weeks of drip feeds run again, plus anything you try.' : 'From ' + (g.sown ? 'sowing' : 'planting') + ' to today, for each ' + (bed ? Math.round(g.len) + ' m bed' : 'plant') + '. The paler end is the uncertain part.',
+    feedRows: rows, cur, fedHead: next ? 'Will get' : 'Fed', needLabel: 'Needed, ' + (bed ? 'each bed' : (TRACE.includes(cur.k) ? 'mg' : 'g') + ' a plant'), bandPath: 'M' + days.map((d) => X(d) + ' ' + Y(needTo(g, cur.k, d, g.kg)[1])).join('L') + 'L' + days.slice().reverse().map((d) => X(d) + ' ' + Y(needTo(g, cur.k, d, g.kg)[0])).join('L') + 'Z', fedPath: 'M0 220' + [...new Set(list.filter((f) => f.got[cur.k]).map((f) => f.day))].sort((a, b) => a - b).map((d) => 'H' + X(d) + 'V' + Y(fed(d))).join('') + 'H600', day1: planted, dayMid: dayMonth(mid), dayNow: 'Today',
+    tips, kgText: (bed ? Math.round(g.kg * L) : g.kg.toFixed(1)) + ' kg ' + per, kgLess: bump(-1), kgMore: bump(1), kgNote: num((s.yields || {})[g.key]) ? 'Your figure.' : g.odd ? "Typical figure. The planner's " + g.odd + ' kg a metre looks too high.' : g.kind.rough && !g.fromPlan ? 'Typical figure.' : "From the planner's yield for this crop.",
+    leftOut: [g.kind.rough ? "A rougher guide than for tomatoes. Use it to spot what's running short." : '', dry.length || unknown.length ? '' : 'Nothing dry is logged on these beds for this crop. Log any that went on under Fertiliser and it will count here.', unknown.length ? 'Logged but not counted, because the bag figure or weight is missing: ' + listAnd(unknown) + '.' : '', "The soil supplies a lot as well, but the log can't measure it. A low figure doesn't mean the plants are short. A leaf test tells you that."].filter(Boolean).map((t) => ({ t }))
   });
 }
 
