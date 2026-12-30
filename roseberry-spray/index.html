@@ -213,6 +213,9 @@ p.sl-dim { margin: 6px 0 0; }
 .sl-pair { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; } .sl-pair b { font-weight: 500; text-align: right; }
 .sl-feeds { margin-top: 8px; font-size: 16px; color: var(--ink-2); }
 .sl-feeds div { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.lw { display: grid; grid-template-columns: minmax(0, 1fr) 84px 104px; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 17px; }
+.lw.head { border-top: 0; font-size: 16px; color: var(--ink-2); } .lw b { font-weight: 650; }
+.lw input { box-sizing: border-box; width: 74px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--paper-2); color: var(--ink); font: 500 17px var(--sans); text-align: right; }
 .sl-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
 .sl-picks.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; } .sl-picks.one { grid-template-columns: minmax(0, 1fr); }
 .sl-pick { min-height: 52px; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 17px/1.25 var(--sans); cursor: pointer; }
@@ -296,7 +299,7 @@ p.sl-dim { margin: 6px 0 0; }
 <sc-if value="{{ foodHead }}"><div class="nu head"><span>Nutrient</span><span>Amount</span><span style="grid-column: span 2">{{ foodHead }}</span></div></sc-if>
 <sc-for list="{{ foods }}" as="f"><div class="nu"><b>{{ f.n }}</b><span>{{ f.amount }}</span><sc-if value="{{ f.known }}"><span class="nu-bar"><i style="{{ f.solid }}"></i><i style="{{ f.range }}"></i></span><b class="r">{{ f.share }}</b></sc-if></div></sc-for></sc-if>
 <sc-if value="{{ fertDesk }}">
-<div class="line" style="margin-top: 16px; padding-bottom: 10px"><h2 style="margin: 0">What went on</h2><label class="hint" style="display: flex; align-items: center; gap: 8px">Start from <select class="in" id="fert-start" options="{{ startOptions }}" value="{{ startValue }}" onChange="{{ setStart }}" style="width: 220px"></select></label></div>
+<div class="line" style="margin-top: 16px; padding-bottom: 10px"><h2 style="margin: 0">What went on</h2><span style="display: flex; align-items: center; gap: 16px"><span class="segs" role="group" aria-label="Show amounts in"><sc-for list="{{ unitPicks }}" as="u"><button class="{{ u.cls }}" onClick="{{ u.pick }}" aria-pressed="{{ u.on }}">{{ u.n }}</button></sc-for></span><label class="hint" style="display: flex; align-items: center; gap: 8px">Start from <select class="in" id="fert-start" options="{{ startOptions }}" value="{{ startValue }}" onChange="{{ setStart }}" style="width: 220px"></select></label></span></div>
 <sc-if value="{{ hasFerts }}"><div class="ft head"><span>Product</span><span>Each bed</span><span>Last time</span><span class="r">Total</span><span></span></div></sc-if>
 <sc-for list="{{ ferts }}" as="i"><div class="ft" data-key="{{ i.key }}"><span><b>{{ i.n }}</b><sc-if value="{{ i.split }}"><span class="fine" style="display: block">{{ i.split }}</span></sc-if><sc-if value="{{ i.vol }}"><span class="fine" style="display: block">{{ i.vol }}</span></sc-if></span><span style="display: flex; gap: 6px"><input class="in" id="{{ i.id }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ i.aria }}" value="{{ i.v }}" onChange="{{ i.type }}" style="width: 76px; text-align: right"><select class="in" aria-label="{{ i.uAria }}" options="{{ i.units }}" value="{{ i.u }}" onChange="{{ i.unit }}" style="width: 64px; padding: 0 6px"></select></span><span class="dim">{{ i.last }}</span><b class="r">{{ i.total }}</b><button class="x" onClick="{{ i.drop }}" aria-label="{{ i.xAria }}" title="{{ i.xAria }}">✕</button><sc-if value="{{ i.litres }}"><label class="more">1 L weighs <input class="in" id="{{ i.wid }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ i.wAria }}" value="{{ i.w }}" onChange="{{ i.setW }}" style="width: 64px; height: 32px; text-align: right"> kg. {{ i.worked }}</label></sc-if></div></sc-for>
 <div class="line" style="border-top: 1px solid var(--line); padding-top: 10px; justify-content: flex-start"><select class="in" id="fert-add" aria-label="Add a product" options="{{ dryOptions }}" value="" onChange="{{ addDry }}" style="width: 220px; flex: none"></select><sc-if value="{{ otherOpen }}"><input class="in" id="fert-other" type="text" autocomplete="off" aria-label="Name of the product" placeholder="Name of the product" value="{{ otherName }}" onChange="{{ typeOther }}" style="width: 220px"><button class="link" onClick="{{ addOther }}">Add it</button></sc-if></div>
@@ -414,7 +417,7 @@ p.sl-dim { margin: 6px 0 0; }
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 20px">
 <div class="sl-picks" style="margin: 0"><sc-for list="{{ howsPhone }}" as="h"><button class="{{ h.cls }}" onClick="{{ h.pick }}" aria-pressed="{{ h.on }}">{{ h.n }}</button></sc-for></div>
 <label><span style="display: block; margin: 18px 0 6px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Start from</span><select id="fert-start" options="{{ startOptions }}" value="{{ startValue }}" onChange="{{ setStart }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 100%"></select></label>
-<div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px"><h2 style="margin: 0; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Products</h2><span style="font-size: 16px; color: var(--ink-2)">Each bed</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px"><h2 style="margin: 0; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Each bed</h2><span class="segs" role="group" aria-label="Show amounts in"><sc-for list="{{ unitPicks }}" as="u"><button class="{{ u.cls }}" style="height: 44px" onClick="{{ u.pick }}" aria-pressed="{{ u.on }}">{{ u.n }}</button></sc-for></span></div>
 <sc-for list="{{ ferts }}" as="i"><div data-key="{{ i.key }}" style="border-bottom: 1px solid var(--line)"><button onClick="{{ i.toggle }}" aria-expanded="{{ i.open }}" style="width: 100%; min-height: 54px; padding: 9px 0; border: 0; background: transparent; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; font: 650 18px/1.3 var(--sans); cursor: pointer"><span>{{ i.n }}<sc-if value="{{ i.split }}"><span class="fine" style="display: block; font-weight: 400">{{ i.split }}</span></sc-if></span><span style="flex: none">{{ i.shut }}</span></button>
 <sc-if value="{{ i.open }}"><div style="padding: 0 0 14px"><div style="display: flex; align-items: center; gap: 8px"><button onClick="{{ i.less }}" aria-label="{{ i.lessL }}" style="width: 48px; height: 48px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-size: 24px; cursor: pointer; flex: none">−</button><input id="{{ i.id }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ i.aria }}" value="{{ i.v }}" onChange="{{ i.type }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 84px; text-align: center"><button onClick="{{ i.more }}" aria-label="{{ i.moreL }}" style="width: 48px; height: 48px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font-size: 24px; cursor: pointer; flex: none">+</button><select aria-label="{{ i.uAria }}" options="{{ i.units }}" value="{{ i.u }}" onChange="{{ i.unit }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 76px"></select><button onClick="{{ i.drop }}" aria-label="{{ i.xAria }}" style="margin-left: auto; width: 44px; height: 48px; padding: 0; border: 0; background: transparent; color: var(--ink-2); font-size: 18px; cursor: pointer">✕</button></div>
 <sc-if value="{{ i.litres }}"><label style="display: flex; align-items: center; gap: 8px; margin-top: 10px">1 L weighs <input id="{{ i.wid }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ i.wAria }}" value="{{ i.w }}" onChange="{{ i.setW }}" style="box-sizing: border-box; height: 48px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--paper-2); color: var(--ink); font: 500 18px var(--sans); width: 84px; text-align: center"> kg</label><div class="fine" style="margin-top: 4px">{{ i.worked }}</div></sc-if>
@@ -527,6 +530,10 @@ p.sl-dim { margin: 6px 0 0; }
 <div style="max-width: 1400px; margin: 0 auto; box-sizing: border-box; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.4">
 <div style="background: var(--paper); color: var(--ink); padding: 24px 32px 0"><h1 style="margin: 0; font-family: var(--serif); font-size: 30px; line-height: 1.15; font-weight: 650">Rates</h1></div>
 <div style="padding: 22px 32px 40px">
+<h2 style="margin: 0 0 4px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Fertiliser</h2>
+<div class="lw head" style="max-width: 560px"><span>Product</span><span>100 g is</span><span>1 L weighs</span></div>
+<sc-for list="{{ weights }}" as="w"><div class="lw" style="max-width: 560px"><span><b>{{ w.n }}</b><sc-if value="{{ w.changed }}"><button class="link" onClick="{{ w.reset }}" aria-label="{{ w.resetLabel }}" style="display: block">Put back</button></sc-if></span><span>{{ w.per }}</span><label><input id="{{ w.id }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ w.aria }}" value="{{ w.v }}" onChange="{{ w.put }}" style="height: 40px"> kg</label></div></sc-for>
+<h2 style="margin: 32px 0 8px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Sprays</h2>
 <div style="max-width: 760px">Check each product's low, medium and high here, and type over any that need to change. Changes apply to new sprays, not saved ones. Rates and saved mixes are kept on this device.</div><div style="max-width: 760px; margin-top: 8px">Low is for small plants, hot days or a big mix. Medium is for a healthy crop in full growth. High is for a known shortage, on a cool day. Where a label only gives a limit, Low is half of it and Medium is three quarters.</div>
 <sc-for list="{{ deskRateGroups }}" as="g">
 <div style="display: flex; align-items: baseline; gap: 14px; margin: 28px 0 8px"><h2 style="margin: 0; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">{{ g.name }}</h2><span style="color: var(--ink-2)">{{ g.hint }}</span></div>
@@ -595,6 +602,10 @@ p.sl-dim { margin: 6px 0 0; }
 </sc-if>
 <sc-if value="{{ phoneRates }}">
 <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 20px">
+<h2 style="margin: 0; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Fertiliser</h2>
+<div class="lw head"><span>Product</span><span>100 g is</span><span>1 L weighs</span></div>
+<sc-for list="{{ weights }}" as="w"><div class="lw"><span><b>{{ w.n }}</b><sc-if value="{{ w.changed }}"><button class="link" onClick="{{ w.reset }}" aria-label="{{ w.resetLabel }}" style="display: block">Put back</button></sc-if></span><span>{{ w.per }}</span><label><input id="{{ w.id }}" type="text" inputmode="decimal" autocomplete="off" aria-label="{{ w.aria }}" value="{{ w.v }}" onChange="{{ w.put }}" style="height: 48px"> kg</label></div></sc-for>
+<h2 style="margin: 28px 0 4px; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">Sprays</h2>
 <div style="color: var(--ink-2)">Each product's low, medium and high. Tap one to check it or change it. Changes apply to new sprays, not saved ones. Rates and saved mixes are kept on this device.</div>
 <sc-for list="{{ rateGroups }}" as="g">
 <h2 style="margin: 24px 0 0; font: 650 14px/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2)">{{ g.name }}</h2>
@@ -723,7 +734,7 @@ p.sl-dim { margin: 6px 0 0; }
 /* ---------- Kept on this device ---------- */
 const SESSION_KEY = 'roseberry_sb_session', BY_KEY = 'roseberry_spray_by'; // both shared with the planner
 const PREFS_KEY = 'roseberry_spray_prefs', DRAFT_KEY = 'roseberry_spray_draft', FARM_KEY = 'roseberry_spray_farm', OUTBOX_KEY = 'roseberry_spray_outbox';
-const PREFS = ['mixes', 'rates', 'learnt', 'waits', 'zucBeds', 'kgL', 'yields', 'fertMixes'];
+const PREFS = ['mixes', 'rates', 'learnt', 'waits', 'zucBeds', 'kgL', 'yields', 'fertMixes', 'fertIn'];
 const DRAFT = ['step', 'mix', 'items', 'sprayer', 'sel', 'job', 'covs', 'tanks', 'half', 'why', 'wait', 'date', 'zucOn', 'by', 'soilBlock', 'soilMode', 'soilAt', 'soilDraft', 'fertOn', 'ferts', 'fertFrom', 'how'];
 const stored = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; } };
 const store = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
@@ -859,6 +870,11 @@ const rateRow = (n, rates, save) => {
     reset: () => { const r = { ...(rates || {}) }; delete r[n]; save(r); }, resetLabel: 'Put ' + n + ' back to the starting rates'
   };
 };
+// The fertiliser weights at the top of the rates page: litres for 100 g, from what 1 L weighs.
+const weightRows = (kgL, save) => DRY.map((n) => {
+  const own = (kgL || {})[n], w = litreKg(n, kgL), id = 'litre-' + n.replace(/[^A-Za-z]/g, '');
+  return { n, id, aria: '1 litre of ' + n + ' weighs, kg', v: own !== undefined ? own : w ? String(Math.round(w * 100) / 100) : '', per: w ? (Math.round(10 / w) / 100).toFixed(2) + ' L' : 'Weigh it', put: (e) => save({ ...kgL, [n]: e.target.value.replace(',', '.') }), changed: own !== undefined && !!KG_L[n], reset: () => { const k = { ...kgL }; delete k[n]; save(k); }, resetLabel: 'Put ' + n + " back to the planner's weight" };
+});
 const byName = (a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' });
 const rateGroups = (rates, save) => {
   const rows = Object.keys(PROD).sort(byName).map((n) => ({ ...rateRow(n, rates, save), has: !!RATE[n] }));
@@ -1023,10 +1039,26 @@ function fertVals(app, b) {
   const lastOf = (name) => { const newest = past.find((r) => has(r, name)); if (!newest) return null; const r = nearest(past.filter((x) => x.date === newest.date && has(x, name))); return { r, i: has(r, name) }; };
   const lines = s.ferts || [], edit = (i, x) => set({ ferts: lines.map((l, j) => j === i ? { ...l, ...x } : l) });
   const names = [...new Set([...DRY, ...past.flatMap((r) => r.lines.map((i) => i.n))])].filter((x) => !lines.some((l) => l.n === x)).sort(byName);
-  const add = (name) => { const last = lastOf(name); set({ ferts: [...lines, last ? line(last.r, last.i) : { n: name, u: DRY_UNIT[name] || 'kg', v: '' }], fertOpen: name, fertOther: null }); };
+  const add = (name) => { const last = lastOf(name); set({ ferts: [...lines, toUnit(last ? line(last.r, last.i) : { n: name, u: DRY_UNIT[name] || 'kg', v: '' }, s.fertIn)], fertOpen: name, fertOther: null }); };
   const step = (l) => l.u === 'g' ? 10 : /boron/i.test(l.n) ? .01 : .1, shown = (v, u) => { const [x, y] = small(v, u); return u === 'L' ? roundAmount(v, u) + ' L' : qty(x, y); };
   // The same amount in another unit, or null when the weight of a litre isn't known.
   const convert = (l, v, to) => { const w = litreKg(l.n, s.kgL), kg = l.u === 'g' ? v / 1000 : l.u === 'kg' ? v : l.u === 'L' && w ? v * w : null; return kg === null ? null : to === 'g' ? kg * 1000 : to === 'kg' ? kg : to === 'L' && w ? kg / w : null; };
+  // A line switched to litres ('L') or to weight ('kg', shown in g when small). It stays as it is when the weight of a litre isn't known.
+  const toUnit = (l, want) => {
+    const own = num((s.kgL || {})[l.n]), free = l.v !== undefined;
+    if (want === 'L') {
+      if (!auto(l)) { const L = l.u === 'L' ? null : convert(l, num(l.v), 'L'); return L === null ? l : { ...l, u: 'L', v: L ? String(roundAmount(L, 'L')) : '' }; }
+      const L = own && l.kg ? l.kg / own : l.u === 'L' ? l.base : l.vol || convert(l, l.base, 'L');
+      return L ? { ...l, u: 'L', base: L, ...(l.vol ? { vol: L } : {}) } : l;
+    }
+    if (l.u !== 'L') return l;
+    const kg = free ? convert(l, num(l.v), 'kg') : l.kg || convert(l, l.base, 'kg'), g = kg ? kg * (free ? 1 : len / l.len) < .5 : /boron|protein|sul(ph|f)ate/i.test(l.n), v = kg * (g ? 1000 : 1);
+    return kg === null ? l : { ...l, u: g ? 'g' : 'kg', ...(free ? { v: v ? String(roundAmount(v, g ? 'g' : 'kg')) : '' } : { base: v }) };
+  };
+  const swaps = lines.filter((l) => litreKg(l.n, s.kgL) && ['g', 'kg', 'L'].includes(l.u)), inL = swaps.filter((l) => l.u === 'L').length, unitNow = !swaps.length ? s.fertIn : inL === swaps.length ? 'L' : inL ? '' : 'kg';
+  const unitPicks = [['L', 'Litres'], ['kg', 'Weight']].map(([k, n]) => ({ n, on: unitNow === k, cls: unitNow === k ? 'seg on' : 'seg', pick: () => set({ fertIn: k, ferts: lines.map((l) => toUnit(l, k)) }) }));
+  // A mix is only changed when its products or amounts are, not when it is shown the other way.
+  const gist = (list) => JSON.stringify(list.map((l) => { if (!auto(l)) return [l.n, 'typed']; const kg = l.kg || convert(l, l.base, 'kg'); return kg ? [l.n, Math.round(kg / l.len * 1e4)] : [l.n, l.u, Math.round(l.base / l.len * 1e4)]; }));
   const setUnit = (i, u) => { const l = lines[i], b = !auto(l) ? null : l.vol && u === 'L' ? l.vol : l.kg && u !== 'L' ? l.kg * (u === 'g' ? 1000 : 1) : convert(l, l.base, u); edit(i, b ? { u, base: b } : { u, v: amount(l) }); };
   // The other way to measure it: litres beside a weight, weight beside litres.
   const other = (l) => { const v = val(l), k = len / l.len; if (!v) return ''; if (l.u === 'L') { const kg = auto(l) && l.kg ? l.kg * k : convert(l, v, 'kg'); return kg ? 'About ' + qty(roundAmount(kg * 1000, 'g'), 'g') : ''; } const L = auto(l) && l.vol ? l.vol * k : convert(l, v, 'L'); return L ? 'About ' + litres(L) + ' L' : ''; };
@@ -1035,7 +1067,7 @@ function fertVals(app, b) {
   // The older amount, with its bed length only when that differs from the beds picked now.
   const was = ({ r, i }) => shown(i.per, i.unit) + (n && Math.abs(lenOf(r) - len) > .5 ? ' on ' + Math.round(lenOf(r)) + ' m' : '') + ', ' + dayMonth(r.date);
   const ferts = lines.map((l, i) => {
-    const v = val(l), last = lastOf(l.n), a = analysisOf(l.n), w = (s.kgL || {})[l.n], weighIt = l.u === 'L' && !!a && (w !== undefined || !litreKg(l.n));
+    const v = val(l), last = lastOf(l.n), a = analysisOf(l.n), w = (s.kgL || {})[l.n], weighIt = l.u === 'L' && !!a && !litreKg(l.n);
     return { n: l.n, key: 'fert-' + l.n, u: l.u, v: amount(l), id: 'fert-' + l.n.replace(/\W+/g, '-'), wid: 'weight-' + l.n.replace(/\W+/g, '-'), aria: l.n + ' for each bed', uAria: 'Unit for ' + l.n, wAria: 'Weight of 1 litre of ' + l.n + ', kg', xAria: 'Remove ' + l.n, lessL: 'Less ' + l.n, moreL: 'More ' + l.n,
       last: last ? was(last) : 'Not logged yet', lastLine: last && !(l.kg && auto(l)) ? (l.old && l.v === undefined && Math.abs(l.len - len) > .5 ? 'Scaled from ' : 'Last time ') + was(last) : '', vol: weighIt ? '' : other(l), split: byLength(l), shut: s.fertOpen === l.n ? '' : v ? shown(v, l.u) : 'Set it', total: v && n ? shown(v * n, l.u) : '', each: v ? shown(v, l.u) : 'Set it', units: [['g', 'g'], ['kg', 'kg'], ['L', 'L'], ...(['g', 'kg', 'L'].includes(l.u) ? [] : [[l.u, l.u]])],
       type: (e) => edit(i, { v: e.target.value.replace(',', '.') }), unit: (e) => setUnit(i, e.target.value), less: () => edit(i, { v: String(Math.max(0, roundAmount(v - step(l), l.u === 'g' ? 'kg' : l.u))) }), more: () => edit(i, { v: String(roundAmount(v + step(l), l.u === 'g' ? 'kg' : l.u)) }),
@@ -1047,7 +1079,7 @@ function fertVals(app, b) {
   const how = s.how || 'Side dress';
   // Mixes: Alan's for the blocks picked, then the ones saved on this device. Amounts follow the length of the beds.
   const saved = s.fertMixes || {}, own = Object.keys(saved).sort(byName).map((n) => ({ id: 'mix-' + n, n, how: saved[n].how, items: saved[n].items, own: true })), all = [...ALAN, ...own], from = all.find((x) => x.id === s.fertFrom), picked = [...new Set(s.sel.map((i) => BLOCK_OF[i]))], fits = ALAN.filter((x) => x.blocks.some((k) => picked.includes(k))), mixed = new Set(fits.map((x) => x.for)).size > 1;
-  const list = [...fits, ...(from && !from.own && !fits.includes(from) ? [from] : [])], edited = !!from && (JSON.stringify(from.items) !== JSON.stringify(lines) || from.how !== how), wrong = from && !from.own && picked.some((k) => !from.blocks.includes(k));
+  const list = [...fits, ...(from && !from.own && !fits.includes(from) ? [from] : [])], edited = !!from && (gist(from.items) !== gist(lines) || from.how !== how), wrong = from && !from.own && picked.some((k) => !from.blocks.includes(k));
   const keep = lines.map((l) => ({ n: l.n, u: l.u, ...(l.v === undefined && l.base ? { base: l.base, len: l.len, ...(l.vol ? { vol: l.vol } : {}), ...(l.kg ? { kg: l.kg } : {}) } : { base: val(l), len }) })), typed = (s.fertNewName || '').trim(), clash = own.find((x) => x.n.toLowerCase() === typed.toLowerCase()), saveAs = (n) => set({ fertMixes: { ...saved, [n]: { how, items: keep } }, ferts: keep, fertFrom: 'mix-' + n, fertNaming: false, fertNewName: '', fertGone: null });
   const hint = [wrong ? from.n + ' is for ' + from.for + '.' : '', lens.length > 1 && lines.length ? lines.every(auto) ? 'The box shows the average bed.' : 'Beds are ' + listAnd(lens.map(String)) + ' m, so check the amounts.' : ''].filter(Boolean).join(' ');
   const heavy = lines.reduce((t, l) => t + (l.u === 'g' ? val(l) : l.u === 'kg' ? val(l) * 1000 : 0), 0) * n, bulk = lines.reduce((t, l) => t + (l.u === 'L' ? val(l) * 1000 : 0), 0) * n;
@@ -1072,8 +1104,8 @@ function fertVals(app, b) {
   const text = !n ? (desk ? 'Pick the beds' : 'Pick the beds first') : ready ? 'Save fertiliser' : lines.length ? 'Fill in the amounts' : 'Add a product', where = b.whereText;
   return {
     isFert: true, fertDesk: desk, fertPhone: !desk && onStep, notBait: false, askTanks: false, showWaits: false, showFoods: false, isBaitDesk: false, isBuild: false, isBait: false, isGo: false, isEnd: false, byLabel: 'Put out by', ferts, hasFerts: lines.length > 0, hows: HOWS.map(([x]) => seg(x)), howsPhone: HOWS.map(([x]) => seg(x, true)),
-    startOptions: [['', 'Fresh start'], ...list.map((x) => [x.id, x.n + (mixed || x === from && wrong ? ', ' + x.for : '') + (x === from && edited ? ', changed' : '')]), ...own.map((x) => [x.id, x.n + (x === from && edited ? ', changed' : '')]), ...(n ? [] : [['?', "Pick beds to see Alan's"]])], startValue: from ? from.id : '',
-    setStart: (e) => { if (e.target.value === '?') { draw(); return; } const x = all.find((y) => y.id === e.target.value); set({ fertFrom: x ? x.id : '', ferts: x ? x.items : [], fertOpen: '', fertNaming: false, fertGone: null, ...(x ? { how: x.how } : {}) }); },
+    unitPicks, startOptions: [['', 'Fresh start'], ...list.map((x) => [x.id, x.n + (mixed || x === from && wrong ? ', ' + x.for : '') + (x === from && edited ? ', changed' : '')]), ...own.map((x) => [x.id, x.n + (x === from && edited ? ', changed' : '')]), ...(n ? [] : [['?', "Pick beds to see Alan's"]])], startValue: from ? from.id : '',
+    setStart: (e) => { if (e.target.value === '?') { draw(); return; } const x = all.find((y) => y.id === e.target.value); set({ fertFrom: x ? x.id : '', ferts: x ? x.items.map((l) => toUnit(l, s.fertIn)) : [], fertOpen: '', fertNaming: false, fertGone: null, ...(x ? { how: x.how } : {}) }); },
     canSaveFert: filled, fertOwn: !!from && !!from.own, fertUpdate: !!from && !!from.own && edited, fertUpdateText: from ? 'Save changes to ' + from.n : '', updateFert: () => saveAs(from.n), fertOffer: !from || edited, fertSaveText: from && from.own ? 'Save as a new mix' : 'Save as a mix', nameFert: () => set({ fertNaming: !s.fertNaming, fertNewName: '' }), fertNaming: !!s.fertNaming && (!from || edited),
     fertName: s.fertNewName || '', typeFertName: (e) => set({ fertNewName: e.target.value }), fertNoName: String(!typed), fertNameText: clash ? 'Replace' : 'Save', saveFert: () => { if (typed) saveAs(clash ? clash.n : typed); },
     deleteFert: () => { const left = { ...saved }; delete left[from.n]; set({ fertMixes: left, fertFrom: '', fertNaming: false, fertGone: { n: from.n, mix: saved[from.n] } }); }, fertGone: !!s.fertGone, fertGoneText: s.fertGone ? s.fertGone.n + ' deleted.' : '', undoFert: () => set({ fertMixes: { ...saved, [s.fertGone.n]: s.fertGone.mix }, fertFrom: 'mix-' + s.fertGone.n, fertGone: null }),
@@ -1281,7 +1313,7 @@ class SprayApp {
     this.state = {
       step: 'where', mix: '', items: [], picking: false, naming: false, newName: '', gone: null, adding: false, openItem: '', openRate: '', block: null,
       sprayer: '', sel: [], job: null, covs: {}, tanks: 1, half: false, why: null, wait: null, date: '', zucOn: false, zucBeds: 12,
-      mixes: MIXES, rates: {}, learnt: {}, waits: {}, by: localStorage.getItem(BY_KEY) || '',
+      fertIn: 'L', mixes: MIXES, rates: {}, learnt: {}, waits: {}, by: localStorage.getItem(BY_KEY) || '',
       ...stored(PREFS_KEY, {}), ...this.draft()
     };
   }
@@ -1465,6 +1497,7 @@ class SprayApp {
       sub: { build: nb ? pl(nb, 'bed') : whereText, where: '', go: s.sprayer, end: '', records: rec.byBlock ? 'Last 8 weeks' : '', rates: '' }[step],
       isBuild: !desk && step === 'build' && !bait, isBait: !desk && step === 'build' && bait, baitHead: bottles > 1 ? 'Mix ' + bottles + ' bottles, each with' : 'Mix in your 1 L bottle', baitProduct: perBottle(baitNow), baitWater: perBottle(baitMix - baitNow), baitTotal: (bottles > 1 ? qty(baitMix, 'mL') + ' of mix in all, for ' : 'Makes ' + Math.round(baitMix) + ' mL, for ') + Math.round(baitArea) + ' m² of beds and paths.', baitAreas: baitList, baitSpots: pl(spotCount, 'spot') + ' in all', zucText: pl(s.zucBeds, 'bed'), fewerZuc: act({ zucBeds: Math.max(1, s.zucBeds - 1) }), moreZuc: act({ zucBeds: s.zucBeds + 1 }),
       jobs: [box('Tank spray', !bait && !fert, act({ fertOn: false, mix: bait ? '' : s.mix, items: bait ? [] : this.state.items, why: null })), box('Fruit fly bait', bait, act(bait ? {} : { fertOn: false, mix: 'Fruit fly bait', items: lvl(['Naturalure']), why: null, job: null, openItem: '' })), box('Fertiliser', fert, act({ fertOn: true, mix: bait ? '' : s.mix, items: bait ? [] : this.state.items }))].map((j) => ({ ...j, style: { ...j.style, padding: '4px 6px', font: '500 17px/1.2 var(--sans)' } })), isWhere: !desk && step === 'where', isGo: !desk && step === 'go', isEnd: !desk && step === 'end', phoneRates: step === 'rates' && !wide, phoneRecords: step === 'records' && !wide,
+      weights: step !== 'rates' ? [] : weightRows(s.kgL, (kgL) => set({ kgL })),
       rateGroups: step !== 'rates' ? [] : rateGroups(s.rates, (rates) => set({ rates })).map((g) => ({ ...g, rows: g.rows.map((r) => ({ ...r, open: s.openRate === r.n, toggle: act({ openRate: s.openRate === r.n ? '' : r.n }), unitText: 'All in ' + r.unit + '.', means: r.bed || r.tank, from: r.src + (r.split ? '. ' + r.split : '.') })) })),
       canBack: !!prev[step] || (step === 'where' && !!cur), notBait: !bait, jobText: area ? tk(planned) : 'No beds', fewer: act({ job: Math.max(0.5, planned - 0.5) }), extra: act({ job: planned + 0.5 }),
       groups: [...new Set(s.sel.map(groupOf))].map((g) => { const beds = s.sel.filter((i) => groupOf(i) === g), now = kindOf(beds[0]); return { n: g, m: Math.round(beds.reduce((t, i) => t + AREA[i], 0) / 0.75) + ' m', covers: Object.entries(COVER).map(([n, v]) => { const b = box(n, now === n, act({ covs: { ...s.covs, [g]: n }, job: desk ? s.job : null })); return { ...b, cls: now === n ? 'seg on' : 'seg', title: (n === 'Ground' ? 'About ' : '') + Math.round(tank / v.l * 28 / 5) * 5 + ' m of row per tank', aria: g + ': ' + n, m: (n === 'Ground' ? 'about ' : '') + Math.round(tank / v.l * 28 / 5) * 5 + ' m', style: { ...b.style, minHeight: '62px', padding: '6px 4px' } }; }) }; }),
